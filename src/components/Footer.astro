@@ -1,0 +1,69 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../../brand/logo-white.png';
+import { org, asOf } from '../lib/data';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<footer class="on-ink">
+  <div class="wrap">
+    <div class="cta">
+      <h2>When a little goes a long way, you just help.</h2>
+      <div class="actions">
+        <a href={`${base}/donate`} class="btn">Donate</a>
+        <a href={`${base}/fund`} class="btn ghost">Fund a project</a>
+      </div>
+    </div>
+    <hr class="rule" />
+    <div class="cols">
+      <div>
+        <Image src={logo} alt="Just Help Africa" width={160} height={50} />
+        <p class="small muted" style="margin-top:14px">{org.legalLine}</p>
+        <p class="small muted">© {new Date().getFullYear()} {org.legalName}. All rights reserved. Photography: {org.photographer}.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href={`${base}/our-work`}>Our work</a></li>
+          <li><a href={`${base}/projects`}>Every project</a></li>
+          <li><a href={`${base}/impact`}>Impact dashboard</a></li>
+          <li><a href={`${base}/events`}>Events</a></li>
+          <li><a href={org.storeUrl}>Just Help store</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Organisation</h4>
+        <ul>
+          <li><a href={`${base}/about`}>About and team</a></li>
+          <li><a href={`${base}/about#documents`}>501(c)(3) documents</a></li>
+          <li><a href={`${base}/contact`}>Contact</a></li>
+          <li><a href={`${base}/terms`}>Terms and privacy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <ul>
+          <li><a href={org.instagram}>Instagram</a></li>
+          <li><a href={`mailto:${org.email}`}>{org.email}</a></li>
+        </ul>
+        <p class="small muted">Data on this site as of {asOf}. Every number links to its source or says "not stated".</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  footer { padding: 64px 0 40px; margin-top: 64px; }
+  .cta { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; padding-bottom: 40px; }
+  .cta h2 { max-width: 620px; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .rule { border-color: var(--paper-20); }
+  .cols { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 32px; padding-top: 40px; }
+  .cols img { height: 36px; width: auto; }
+  h4 { color: var(--paper-60); margin-bottom: 12px; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { padding: 5px 0; }
+  li a { text-decoration: none; }
+  li a:hover { text-decoration: underline; }
+  @media (max-width: 800px) { .cols { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 480px) { .cols { grid-template-columns: 1fr; } }
+</style>

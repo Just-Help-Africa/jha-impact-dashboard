@@ -1,0 +1,22 @@
+---
+import { Image } from 'astro:assets';
+import { photo } from '../lib/data';
+interface Props { files: string[]; alt: string; }
+const { files, alt } = Astro.props;
+const imgs = files.map((f) => ({ f, img: photo(f) })).filter((x) => x.img);
+---
+{imgs.length > 0 && (
+  <div class="gallery">
+    {imgs.map(({ f, img }) => (
+      <figure>
+        <Image src={img!} alt={alt} width={900} height={600} class="photo" loading="lazy" />
+      </figure>
+    ))}
+  </div>
+)}
+
+<style>
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  .gallery figure:first-child { grid-column: 1 / -1; }
+  .gallery figure:first-child img { aspect-ratio: 16 / 9; }
+</style>

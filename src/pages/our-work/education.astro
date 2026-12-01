@@ -1,0 +1,55 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import Gallery from '../../components/Gallery.astro';
+import { completed, proposed, photo } from '../../lib/data';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const schools = completed.filter((p) => p.area === 'education').sort((a, b) => b.year - a.year);
+const next = proposed.filter((p) => p.area === 'education');
+const hero = photo('rural-nigerian-school.jpg');
+---
+<Base title="Education">
+  <section class="wrap">
+    <div class="kicker">Education</div>
+    <h1>This school represents the average. Many are worse.</h1>
+    <p class="lead">Many schools in sub-Saharan Africa, particularly in rural areas and outlying villages, are in severe need of structural improvements and safety upgrades. Our approach is simple: we ask the community what they need the most, and we find a way to provide as much of that list as we can.</p>
+    {hero && <Image src={hero} alt="A rural school outside Ibadan, Nigeria, before renovation" class="photo-wide" width={1800} height={1012} loading="eager" />}
+  </section>
+
+  <section class="wrap">
+    <div class="grid-3">
+      <div class="card">
+        <h3>Infrastructure</h3>
+        <p class="small" style="margin-top:8px">Sometimes it is minor, like repairing wear and tear. Sometimes it is major, like roofs or safe walkways. Some schools simply need more space, desks, or their first bathroom. Every school is different, so every project is targeted.</p>
+      </div>
+      <div class="card">
+        <h3>Supplies</h3>
+        <p class="small" style="margin-top:8px">Notebooks, pencils and textbooks, and also shoes, because the walk to school is part of the school day. We source with the local community and outfit the children with what they need most.</p>
+      </div>
+      <div class="card">
+        <h3>Lasting commitment</h3>
+        <p class="small" style="margin-top:8px">Since 2024 we have shifted to prolonged involvement in the communities we enter. Araromi Aperin got two classrooms in 2024 and the whole school in 2025. That is the model.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="kicker">Every school</div>
+    <h2>Nigeria and Kenya</h2>
+    <div class="grid-3" style="margin-top:20px">{schools.map((p) => <ProjectCard p={p} />)}</div>
+  </section>
+
+  <section class="wrap">
+    <div class="kicker">2027</div>
+    <h2>One school looking for a funder</h2>
+    <div class="grid-2" style="margin-top:20px">{next.map((p) => <ProjectCard p={p} />)}</div>
+    <p style="margin-top:20px"><a href={`${base}/fund`} class="btn">Fund a school</a></p>
+  </section>
+
+  <section class="wrap">
+    <div class="kicker">Before and after</div>
+    <h2>What a renovation looks like</h2>
+    <Gallery files={['xt5f8487.jpg', 'photo-2022-02-10-10-28-04.jpg', 'dsc-0638.jpg']} alt="Rural school improvements, Ibadan" />
+  </section>
+</Base>

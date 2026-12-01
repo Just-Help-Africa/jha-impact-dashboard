@@ -1,0 +1,65 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import Gallery from '../../components/Gallery.astro';
+import { completed, proposed, photo, fmt } from '../../lib/data';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const wells = completed.filter((p) => p.area === 'water').sort((a, b) => b.year - a.year);
+const next = proposed.filter((p) => p.area === 'water');
+const people = wells.reduce((a, p) => a + (p.people || 0), 0);
+const hero = photo('clean-water-solar-borehole-amurire-village-community-celebration-2024.jpg');
+---
+<Base title="Clean water">
+  <section class="wrap">
+    <div class="kicker">Clean water</div>
+    <h1>Everyone deserves access to clean water.</h1>
+    <p class="lead">Water insecurity and scarcity are leading drivers of school absence in sub-Saharan Africa, especially among girls. In some outlying villages, women and children spend as much as six hours a day walking to and from a water source. In the most at-risk villages, that source is contaminated by human or animal waste.</p>
+    {hero && <Image src={hero} alt="Community celebration at the Amurire Village solar borehole, 2024" class="photo-wide" width={1800} height={1012} loading="eager" />}
+  </section>
+
+  <section class="wrap">
+    <div class="grid-4">
+      <div class="stat"><div class="l">Boreholes running</div><div class="v">{wells.length}</div><div class="s">Arinkinkin, Amurire, Lana</div></div>
+      <div class="stat"><div class="l">People with clean water</div><div class="v">{fmt(people)}+</div><div class="s">As stated per project</div></div>
+      <div class="stat"><div class="l">Planned for 2027</div><div class="v">{next.length}</div><div class="s">Looking for funders</div></div>
+      <div class="stat"><div class="l">Grid power needed</div><div class="v">0</div><div class="s">Every pump is solar</div></div>
+    </div>
+  </section>
+
+  <section class="wrap-narrow">
+    <h2>How a Just Help well works</h2>
+    <ol class="steps">
+      <li><b>The community chooses.</b> Our Nigeria team, led by the director of site selection, works with local leaders to pick the village and the spot.</li>
+      <li><b>We drill a borehole</b> deep enough to reach clean groundwater, away from surface contamination.</li>
+      <li><b>Solar panels power the pump.</b> The well runs even where there is no electrical grid, with no fuel to buy.</li>
+      <li><b>A handwashing station</b> stands beside the spigot.</li>
+      <li><b>The community is trained</b> to service the panel, pump and plumbing, so the authority and the agency stay with the people who use it.</li>
+      <li><b>We come back.</b> From 2027 every well gets a published twelve-month check-in: still flowing, people using it, repairs made.</li>
+    </ol>
+  </section>
+
+  <section class="wrap">
+    <div class="kicker">Every well</div>
+    <h2>Three communities, three boreholes</h2>
+    <div class="grid-3" style="margin-top:20px">{wells.map((p) => <ProjectCard p={p} />)}</div>
+  </section>
+
+  <section class="wrap">
+    <div class="kicker">2027</div>
+    <h2>Two more wells looking for funders</h2>
+    <div class="grid-2" style="margin-top:20px">{next.map((p) => <ProjectCard p={p} />)}</div>
+    <p style="margin-top:20px"><a href={`${base}/fund`} class="btn">Fund a well</a></p>
+  </section>
+
+  <section class="wrap">
+    <div class="kicker">From the field</div>
+    <h2>Drilling, testing, first water</h2>
+    <p class="lead">Photos from the water wells page, 2023.</p>
+    <Gallery files={['dsc-0090-132.jpg', 'xt5f9092-281-29.jpg', 'photo-2023-01-22-10-29-25.jpg', 'photo-2023-01-08-14-07-09.jpg', 'photo-2023-01-08-05-26-47-2.jpg']} alt="Borehole drilling and water testing, Ibadan, 2023" />
+  </section>
+</Base>
+
+<style>
+  .steps { padding-left: 20px; display: grid; gap: 12px; }
+</style>

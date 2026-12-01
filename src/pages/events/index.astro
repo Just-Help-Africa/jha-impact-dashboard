@@ -1,0 +1,66 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import { events, photo, fmtDate } from '../../lib/data';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const today = new Date().toISOString().slice(0, 10);
+const upcoming = events.filter((e) => e.date >= today);
+const past = events.filter((e) => e.date < today);
+const dreams = photo('mg-4554.jpg');
+---
+<Base title="Events">
+  <section class="wrap">
+    <div class="kicker">Events</div>
+    <h1>Come and be part of it</h1>
+    <p class="lead">Golf in Virginia, dinners in Charlottesville, and the Dreams Tournament in Ibadan. Every event funds a project you can find on this site afterwards.</p>
+  </section>
+
+  <section class="wrap" style="padding-top:0">
+    <h2>Upcoming</h2>
+    {upcoming.length === 0 ? <p class="muted">No dates announced yet. Follow Instagram or email us for the next one.</p> : (
+      <div class="grid-2" style="margin-top:16px">
+        {upcoming.map((e) => (
+          <a class="card ev" href={`${base}/events/${e.slug}`}>
+            <span class="tag">{e.kind}</span>
+            <h3 style="margin-top:10px;text-transform:none">{e.title}</h3>
+            <div class="meta">{fmtDate(e.date)} · {e.venue}</div>
+            <p class="small" style="margin:10px 0 0">{e.summary}</p>
+          </a>
+        ))}
+      </div>
+    )}
+  </section>
+
+  <section class="wrap">
+    <a class="dreams on-ink" href={`${base}/events/dreams-tournament`}>
+      {dreams && <Image src={dreams} alt="3-on-3 basketball at the Dreams Tournament, Ibadan" class="photo-wide" width={1800} height={1012} />}
+      <div class="dbody">
+        <div class="kicker">Every year, Ibadan</div>
+        <h2>The Dreams Tournament</h2>
+        <p class="lead">Where Just Help started in 2021, and where every project year ends.</p>
+        <span class="btn">The story</span>
+      </div>
+    </a>
+  </section>
+
+  <section class="wrap">
+    <h2>Past events</h2>
+    <div class="grid-3" style="margin-top:16px">
+      {past.map((e) => (
+        <a class="card ev" href={`${base}/events/${e.slug}`}>
+          <span class="tag">{e.kind}</span>
+          <h3 style="margin-top:10px;text-transform:none">{e.title}</h3>
+          <div class="meta">{fmtDate(e.date)} · {e.venue}</div>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .ev { text-decoration: none; display: block; }
+  .dreams { display: grid; grid-template-columns: 1fr 1fr; gap: 0; text-decoration: none; border-radius: var(--radius); overflow: hidden; }
+  .dreams img { height: 100%; aspect-ratio: auto; }
+  .dbody { padding: 40px; }
+  @media (max-width: 760px) { .dreams { grid-template-columns: 1fr; } .dreams img { aspect-ratio: 16/9; } .dbody { padding: 24px; } }
+</style>

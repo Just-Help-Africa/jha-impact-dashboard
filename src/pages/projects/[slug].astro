@@ -1,0 +1,117 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Gallery from '../../components/Gallery.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { projects, completed, areas, photo, fmt, money, stageLabel, years, type Project } from '../../lib/data';
+
+export function getStaticPaths() {
+  const yearPages = years.map((y) => ({ params: { slug: String(y) }, props: { year: y } }));
+  const projectPages = projects.map((p) => ({ params: { slug: p.slug }, props: { project: p } }));
+  return [...yearPages, ...projectPages];
+}
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const { project, year } = Astro.props as { project?: Project; year?: number };
+const list = year ? completed.filter((p) => p.year === year) : [];
+const p = project;
+const hero = p ? photo(p.hero) : undefined;
+const stages = ['proposed', 'funding', 'in-progress', 'launched', 'verified'] as const;
+const stageIdx = p ? stages.indexOf(p.stage) : -1;
+const related = p ? completed.filter((q) => q.slug !== p.slug && (q.place === p.place || q.area === p.area)).slice(0, 3) : [];
+---
+{year && (
+  <Base title={`${year} projects`}>
+    <section class="wrap">
+      <div class="kicker">Projects</div>
+      <h1>{year}</h1>
+      <p class="lead">{list.length} {list.length === 1 ? 'project' : 'projects'} completed in {year}. <a href={`${base}/projects`}>All years</a>.</p>
+      <div class="grid-3">{list.map((q) => <ProjectCard p={q} />)}</div>
+    </section>
+  </Base>
+)}
+
+{p && (
+  <Base title={p.name} description={p.summary}>
+    <section class="wrap head">
+      <div class="crumbs meta"><a href={`${base}/projects`}>Projects</a> / <a href={`${base}/projects/${p.year}`}>{p.year}</a> / {areas[p.area].label}</div>
+      <h1>{p.name}</h1>
+      <p class="lead">{p.summary}</p>
+      <div class="facts">
+        <div class="stat"><div class="l">Where</div><div class="v" style="font-size:1.3rem">{p.place}</div><div class="s">{p.country}</div></div>
+        <div class="stat"><div class="l">People served</div><div class="v">{p.people ? fmt(p.people) : '—'}</div><div class="s">{p.peopleNote}</div></div>
+        <div class="stat"><div class="l">Cost</div><div class="v">{p.cost ? money(p.cost) : '—'}</div><div class="s">{p.cost ? 'Total project cost' : 'Not yet published'}</div></div>
+        <div class="stat"><div class="l">Year</div><div class="v">{p.year}</div><div class="s">{areas[p.area].label}</div></div>
+      </div>
+    </section>
+
+    {hero && (
+      <div class="wrap">
+        <Image src={hero} alt={`${p.name}, ${p.place}, ${p.year}`} class="photo-wide" width={1800} height={1012} loading="eager" />
+      </div>
+    )}
+
+    <section class="wrap-narrow">
+      <div class="kicker">Stage</div>
+      <ol class="stages">
+        {stages.map((s, i) => (
+          <li class:list={[{ done: i <= stageIdx, now: i === stageIdx }]}>{stageLabel[s]}</li>
+        ))}
+      </ol>
+      <p class="small muted">Proposed → funding → in progress → launched → verified. "Verified" means a published check-in, at least twelve months on, confirming the project is still in use.</p>
+    </section>
+
+    <section class="wrap-narrow story">
+      <div class="kicker">The story</div>
+      {p.story.map((para) => <p>{para}</p>)}
+      {p.note && <p class="small muted"><b>Note:</b> {p.note}</p>}
+    </section>
+
+    {p.photos.length > 0 && (
+      <section class="wrap">
+        <div class="kicker">Gallery</div>
+        <h2>Photos from {p.place}</h2>
+        {p.photoNote && <p class="small muted">{p.photoNote}</p>}
+        <div style="margin-top:16px"><Gallery files={p.photos} alt={`${p.name}, ${p.place}, ${p.year}`} /></div>
+      </section>
+    )}
+
+    <section class="wrap-narrow">
+      <div class="kicker">Check-ins</div>
+      {p.checkins.length === 0 ? (
+        <p class="muted">No check-in published yet. The first twelve-month check-ins are scheduled for 2027.</p>
+      ) : (
+        <ul>{p.checkins.map((c) => <li><b>{c.date}</b> {c.note}</li>)}</ul>
+      )}
+    </section>
+
+    <section class="wrap-narrow">
+      <div class="kicker">Sources</div>
+      {p.source ? (
+        <p class="small">Figures and story from <a href={p.source}>{p.source.replace('https://www.', '')}</a>. Where a figure was not published it is shown as "not stated".</p>
+      ) : (
+        <p class="small muted">Proposed project. Targets and budget will be published here before fundraising begins.</p>
+      )}
+    </section>
+
+    {related.length > 0 && (
+      <section class="wrap">
+        <div class="kicker">Related</div>
+        <h2>Nearby and similar</h2>
+        <div class="grid-3" style="margin-top:20px">{related.map((q) => <ProjectCard p={q} />)}</div>
+      </section>
+    )}
+  </Base>
+)}
+
+<style>
+  .head h1 { text-transform: none; font-size: clamp(2rem, 5vw, 3rem); }
+  .crumbs { margin-bottom: 14px; }
+  .crumbs a { text-decoration: none; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px; margin-bottom: 32px; }
+  .stages { list-style: none; padding: 0; margin: 0 0 12px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+  .stages li { border-top: 4px solid var(--ink-20); padding-top: 8px; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-40); }
+  .stages li.done { border-color: var(--ink); color: var(--ink); }
+  .stages li.now { font-weight: 700; }
+  .story p { font-size: 1.05rem; }
+  @media (max-width: 520px) { .stages li { font-size: 10px; } }
+</style>

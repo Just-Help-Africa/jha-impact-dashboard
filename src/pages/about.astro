@@ -1,0 +1,78 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { org, photo, totals } from '../lib/data';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const hero = photo('clean-water-solar-borehole-amurire-village-just-help-team-2024.jpg');
+---
+<Base title="About">
+  <section class="wrap">
+    <div class="kicker">About Just Help Africa</div>
+    <h1>We believe it's simple. When a little goes a long way, you just help.</h1>
+    <p class="lead">Just Help exists to support communities with the basics that unlock everything else: clean water, safe schools, and opportunity for children. We listen first. We build what's needed. And we stay involved long after the project is complete.</p>
+    {hero && <Image src={hero} alt="The Just Help team at the Amurire Village borehole, 2024" class="photo-wide" width={1800} height={1012} loading="eager" />}
+  </section>
+
+  <section class="wrap-narrow">
+    <h2>Our roots</h2>
+    <p>Just Help was founded by Tunji Soroye, a Nigerian who saw first-hand how small, practical support creates real change. What might be considered "very little" elsewhere can transform entire communities at home. That belief still guides everything we do.</p>
+    <p>It began as a sports-based youth programme in Ibadan. After listening to families and seeing daily realities, it became clear that coaching alone was not enough. So the mission grew: rural water access, school renovations, and the basic infrastructure that supports long-term growth. We don't chase numbers. We respond to need.</p>
+    <h2 style="margin-top:32px">How we work</h2>
+    <ul class="how">
+      <li><b>We go ourselves.</b> The founders are on the ground for every launch. There is no field office to fund.</li>
+      <li><b>Local leadership.</b> Our Nigeria team, a chief engineer and a director of site selection and community engagement, chooses sites with the community and stays after we leave.</li>
+      <li><b>We publish the work.</b> Every project since {totals.firstYear} is on this site with photos, people reached and, as they are confirmed, costs. Where a figure is not published, we say "not stated" rather than estimate.</li>
+      <li><b>We come back.</b> From 2027, every project gets a published twelve-month check-in.</li>
+    </ul>
+  </section>
+
+  <section class="wrap" id="team">
+    <div class="kicker">The founders</div>
+    <h2>Children of Africa</h2>
+    <div class="grid-2" style="margin-top:20px">
+      {org.founders.map((f) => {
+        const img = photo(f.photo);
+        return (
+          <a class="card person" href={`${base}/stories/${f.slug}`}>
+            {img && <Image src={img} alt={f.name} width={600} height={800} class="portrait" />}
+            <div>
+              <h3 style="text-transform:none">{f.name}</h3>
+              <div class="meta">{f.title}</div>
+              <div class="meta">From {f.from}. Lives in {f.lives}.</div>
+              <p class="small" style="margin:10px 0 0">{f.short}</p>
+            </div>
+          </a>
+        );
+      })}
+    </div>
+    <div class="kicker" style="margin-top:40px">Team and board</div>
+    <div class="grid-4">
+      {org.team.map((t) => (
+        <div class="stat">
+          <div class="v" style="font-size:1.1rem;text-transform:none">{t.name}</div>
+          <div class="s">{t.title}</div>
+          <div class="s">{t.where}</div>
+        </div>
+      ))}
+    </div>
+    <p class="small muted" style="margin-top:20px">Want to join? We are growing and only expect to get bigger. Email <a href={`mailto:${org.email}`}>{org.email}</a>.</p>
+  </section>
+
+  <section class="wrap-narrow" id="documents">
+    <div class="kicker">Transparency</div>
+    <h2>501(c)(3) documents</h2>
+    <p>{org.legalLine} {org.ein ? `EIN ${org.ein}.` : 'The EIN appears on every donation receipt.'}</p>
+    <ul class="docs">
+      {org.documents.map((d) => (
+        <li>{d.url ? <a href={d.url}>{d.label}</a> : <span class="muted">{d.label}: being prepared for publication</span>}</li>
+      ))}
+    </ul>
+    <p class="small muted">Corporate and foundation donors: the determination letter, Form 990 and board list will be downloadable here. Until then, request them at <a href={`mailto:${org.email}`}>{org.email}</a>.</p>
+  </section>
+</Base>
+
+<style>
+  .how, .docs { padding-left: 20px; display: grid; gap: 10px; }
+  .person { display: grid; grid-template-columns: 120px 1fr; gap: 18px; text-decoration: none; align-items: start; }
+  .portrait { width: 120px; aspect-ratio: 3 / 4; object-fit: cover; }
+</style>

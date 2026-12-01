@@ -1,0 +1,38 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import { org, photo } from '../../lib/data';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Base title="Stories">
+  <section class="wrap">
+    <div class="kicker">Stories</div>
+    <h1>Two founders. Two home towns. One idea.</h1>
+    <p class="lead">Tunji is from Ibadan, Nigeria. Zikki is from Nairobi, Kenya. Both found their way to the University of Virginia and to Charlottesville, and both came from places where a little goes a very long way. Just Help is what they do about it.</p>
+    <div class="grid-2">
+      {org.founders.map((f) => {
+        const img = photo(f.photo);
+        return (
+          <a class="card person" href={`${base}/stories/${f.slug}`}>
+            {img && <Image src={img} alt={f.name} width={900} height={1200} class="portrait" />}
+            <h2 style="margin-top:16px;text-transform:none">{f.name}</h2>
+            <div class="meta">{f.title} · from {f.from} · lives in {f.lives}</div>
+            <p style="margin-top:12px">{f.short}</p>
+            <span class="btn ghost">Read {f.name.split(' ')[0]}'s story</span>
+          </a>
+        );
+      })}
+    </div>
+  </section>
+  <section class="wrap-narrow">
+    <div class="kicker">Field notes</div>
+    <h2>Coming soon</h2>
+    <p class="muted">Short dispatches from launch trips, written on the ground, will live here. Until then, every <a href={`${base}/projects`}>project record</a> carries its own story.</p>
+  </section>
+</Base>
+
+<style>
+  .person { text-decoration: none; display: flex; flex-direction: column; }
+  .portrait { aspect-ratio: 3 / 4; object-fit: cover; width: 100%; max-height: 520px; }
+  .person .btn { align-self: flex-start; margin-top: 12px; }
+</style>

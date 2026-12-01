@@ -1,0 +1,125 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Newsletter from '../components/Newsletter.astro';
+import { org, completed, proposed, totals, photo, fmt, areas } from '../lib/data';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const hero = photo('children-clean-water-solar-borehole-lana-village-2025.jpg');
+const recent = [...completed].sort((a, b) => b.year - a.year).filter((p) => p.hero).slice(0, 3);
+const work = [
+  { key: 'water', title: 'Clean water', text: 'Solar-powered boreholes that give whole communities safe water, with the people trained to keep them running.', href: '/our-work/clean-water', img: 'solar-borehole-water-flow-lana-village-2025.jpg' },
+  { key: 'education', title: 'Education', text: 'Classrooms rebuilt, laboratories equipped, and pupils outfitted with what they need for the walk to school and the day inside it.', href: '/our-work/education', img: 'community-grammar-school-students-staff-renovation-completion-2025.jpg' },
+  { key: 'health', title: 'Healthcare', text: 'New for 2027: a community medical facility, so the illnesses water alone cannot prevent are treated close to home.', href: '/our-work/healthcare', img: 'xt5f6698.jpg' },
+];
+---
+<Base title="Home">
+  <section class="hero on-ink">
+    {hero && <Image src={hero} alt="Children drinking clean water at the Lana Village solar borehole, Nigeria, 2025" class="hero-img" width={1800} height={1200} loading="eager" />}
+    <div class="hero-shade"></div>
+    <div class="wrap hero-body">
+      <div class="kicker">{org.tagline}</div>
+      <h1>We show you the well.<br />Then we show you it still works.</h1>
+      <p class="lead">Just Help Africa is a 501(c)(3) run by two founders from Ibadan and Nairobi. Every project we have built since 2021 is on this site with its photos, its people and its cost. Fund the next one and watch it happen.</p>
+      <div class="actions">
+        <a href={`${base}/fund`} class="btn">Fund a 2027 project</a>
+        <a href={`${base}/projects`} class="btn ghost">See every project</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="grid-4 stats">
+      <div class="stat"><div class="l">People reached</div><div class="v">{fmt(totals.people)}+</div><div class="s">Sum of figures stated per project</div></div>
+      <div class="stat"><div class="l">Solar boreholes</div><div class="v">{totals.boreholes}</div><div class="s">Clean water, running today</div></div>
+      <div class="stat"><div class="l">School projects</div><div class="v">{totals.schools}</div><div class="s">Nigeria and Kenya</div></div>
+      <div class="stat"><div class="l">Years on the ground</div><div class="v">{totals.lastYear - totals.firstYear + 1}</div><div class="s">{totals.firstYear} to {totals.lastYear}, founders at every launch</div></div>
+    </div>
+  </div>
+
+  <section class="wrap">
+    <div class="kicker">What your support makes possible</div>
+    <h2>Three things that unlock everything else</h2>
+    <p class="lead">Millions of families still walk long distances for unsafe water. Children learn in damaged classrooms or not at all. We work directly with communities in Nigeria and Kenya on practical solutions that last.</p>
+    <div class="grid-3">
+      {work.map((w) => {
+        const img = photo(w.img);
+        return (
+          <a class="work card" href={`${base}${w.href}`}>
+            {img && <Image src={img} alt={w.title} class="photo" width={720} height={480} />}
+            <h3 style="margin-top:14px">{w.title}</h3>
+            <p class="small" style="margin:8px 0 0">{w.text}</p>
+          </a>
+        );
+      })}
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="kicker">Proof, not promises</div>
+    <h2>The latest projects, finished and in use</h2>
+    <p class="lead">Each card links to the full record: the story, the gallery, the source of every number, and the check-ins as they come in.</p>
+    <div class="grid-3">{recent.map((p) => <ProjectCard p={p} />)}</div>
+    <p style="margin-top:20px"><a href={`${base}/projects`} class="btn ghost">All projects since 2021</a></p>
+  </section>
+
+  <section class="on-ink next">
+    <div class="wrap">
+      <div class="kicker">2027</div>
+      <h2>Four projects looking for funders</h2>
+      <p class="lead">Two wells, a school and Just Help's first medical facility. Each has a place, a plan and a target. Fund one whole or give toward it, and it moves across this site from proposed to verified.</p>
+      <div class="grid-4">
+        {proposed.map((p) => (
+          <a class="next-card" href={`${base}/fund#${p.slug}`}>
+            <span class="tag">{areas[p.area].label}</span>
+            <h3 style="margin-top:10px">{p.name}</h3>
+            <p class="small muted" style="margin:8px 0 0">{p.summary}</p>
+          </a>
+        ))}
+      </div>
+      <p style="margin-top:28px"><a href={`${base}/fund`} class="btn">Fund a project</a></p>
+    </div>
+  </section>
+
+  <section class="wrap founders">
+    <div class="kicker">Who we are</div>
+    <h2>Children of Africa, with a circle of friends in Virginia</h2>
+    <div class="grid-2">
+      {org.founders.map((f) => {
+        const img = photo(f.photo);
+        return (
+          <a class="founder" href={`${base}/stories/${f.slug}`}>
+            {img && <Image src={img} alt={f.name} width={600} height={800} class="portrait" />}
+            <div>
+              <h3>{f.name}</h3>
+              <div class="meta">{f.title} · from {f.from}</div>
+              <p class="small" style="margin:10px 0 0">{f.short}</p>
+            </div>
+          </a>
+        );
+      })}
+    </div>
+  </section>
+
+  <Newsletter />
+</Base>
+
+<style>
+  .hero { position: relative; min-height: 78vh; display: flex; align-items: flex-end; overflow: hidden; }
+  .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.6; }
+  .hero-shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.85) 0%, rgba(0,0,0,.45) 45%, rgba(0,0,0,.1) 100%); }
+  .hero-body { position: relative; padding-top: 80px; padding-bottom: 72px; max-width: var(--max); width: 100%; }
+  .hero h1 { max-width: 820px; }
+  .hero .lead { max-width: 640px; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .stats { margin-top: 48px; }
+  .work { text-decoration: none; display: block; }
+  .work h3 { text-transform: none; }
+  .next { margin-top: 64px; padding: 72px 0; }
+  .next-card { display: block; text-decoration: none; border-top: 1px solid var(--paper-20); padding-top: 18px; }
+  .next-card h3 { text-transform: none; font-size: 1.05rem; }
+  .founder { display: grid; grid-template-columns: 140px 1fr; gap: 20px; text-decoration: none; align-items: start; }
+  .founder h3 { text-transform: none; }
+  .portrait { width: 140px; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--radius); }
+  @media (max-width: 640px) { .hero { min-height: 70vh; } .founder { grid-template-columns: 100px 1fr; } .portrait { width: 100px; } }
+</style>

@@ -1,0 +1,218 @@
+---
+import Base from '../layouts/Base.astro';
+import { completed, proposed, years, totals, areas, rates, fmt, money, asOf, goals } from '../lib/data';
+import nigeria from '../../data/geo/nigeria.json';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+// Year-over-year series, computed at build time.
+const allYears = Array.from({ length: totals.lastYear - totals.firstYear + 1 }, (_, i) => totals.firstYear + i);
+const areaKeys = ['water', 'education', 'youth'] as const;
+const countBy = (a: string) => allYears.map((y) => completed.filter((p) => p.year === y && p.area === a).length);
+const peopleBy = allYears.map((y) => completed.filter((p) => p.year === y).reduce((s, p) => s + (p.people || 0), 0));
+const chartData = {
+  years: allYears,
+  series: areaKeys.map((k) => ({ key: k, label: areas[k].label, data: countBy(k) })),
+  people: peopleBy,
+  goalLabel: `${goals.year} goal`,
+  goalCounts: { water: 2, education: 1, youth: 0 },
+};
+
+// Nigeria outline as an SVG path (Mercator), no client library needed.
+const W = 520, H = 400;
+const merc = ([lng, lat]: number[]) => [(lng * Math.PI) / 180, Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360))];
+const coords: number[][] = nigeria.features[0].geometry.coordinates[0] as number[][];
+const pts = coords.map(merc);
+const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
+const scale = Math.min((W - 40) / (maxX - minX), (H - 40) / (maxY - minY));
+const proj = (lnglat: number[]) => { const [x, y] = merc(lnglat); return [20 + (x - minX) * scale + ((W - 40) - (maxX - minX) * scale) / 2, 20 + (maxY - y) * scale + ((H - 40) - (maxY - minY) * scale) / 2]; };
+const outline = pts.map((_, i) => { const [x, y] = proj(coords[i]); return `${i ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)}`; }).join('') + 'Z';
+const ibadan = proj([3.947, 7.3775]);
+const nigeriaPins = completed.filter((p) => p.country === 'Nigeria' && p.lat != null && p.area !== 'youth');
+const kenyaPins = completed.filter((p) => p.country === 'Kenya');
+const spread = nigeriaPins.map((p, i) => { const a = (i / nigeriaPins.length) * Math.PI * 2 - Math.PI / 2; return { p, x: ibadan[0] + Math.cos(a) * 34, y: ibadan[1] + Math.sin(a) * 34 }; });
+
+const srcRows = [...completed].sort((a, b) => a.year - b.year);
+---
+<Base title="Impact">
+  <section class="wrap">
+    <div class="kicker">Impact dashboard</div>
+    <h1>What your giving has built, year by year</h1>
+    <p class="lead">Every number on this page comes from a published project record and links back to it. Data as of {asOf}.</p>
+    <div class="grid-4">
+      <div class="stat"><div class="l">People reached</div><div class="v">{fmt(totals.people)}+</div><div class="s">Sum of figures stated per project</div></div>
+      <div class="stat"><div class="l">Solar boreholes</div><div class="v">{totals.boreholes}</div><div class="s">Clean water, running today</div></div>
+      <div class="stat"><div class="l">School projects</div><div class="v">{totals.schools}</div><div class="s">Renovations, a lab, supplies</div></div>
+      <div class="stat"><div class="l">Communities</div><div class="v">{totals.communities}</div><div class="s">In {totals.countries} countries</div></div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="kicker">Year over year</div>
+    <h2>From one tournament to a growing footprint</h2>
+    <div class="grid-2" style="margin-top:20px">
+      <div class="card">
+        <h3>Projects completed by focus area</h3>
+        <div class="meta" style="margin-bottom:12px">Published projects {totals.firstYear} to {totals.lastYear}; the hatched column is the {goals.year} target</div>
+        <div class="chart"><canvas id="yoy" aria-label="Projects completed per year by focus area"></canvas></div>
+        <div class="legend"><span class="sw solid"></span>Clean water <span class="sw mid"></span>Education <span class="sw light"></span>Youth</div>
+      </div>
+      <div class="card">
+        <h3>People reached each year</h3>
+        <div class="meta" style="margin-bottom:12px">Residents and pupils served, as stated on each project record</div>
+        <div class="chart"><canvas id="people" aria-label="People reached per year"></canvas></div>
+        <div class="meta">Years with no stated figure show zero, not an estimate.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="kicker">Where the work is</div>
+    <h2>Ibadan, Nigeria, and Wamunyu, Kenya</h2>
+    <p class="lead">Every pin is a place where a project is finished and in use. Pin positions are approximate until the field team supplies GPS points.</p>
+    <div class="grid-2">
+      <div class="card map">
+        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Map of Nigeria with project pins around Ibadan">
+          <path d={outline} fill="var(--paper)" stroke="var(--ink)" stroke-width="1.2" />
+          {spread.map(({ p, x, y }) => (
+            <g>
+              <line x1={ibadan[0]} y1={ibadan[1]} x2={x} y2={y} stroke="var(--ink-40)" />
+              <a href={`${base}/projects/${p.slug}`}><circle cx={x} cy={y} r="7" fill={p.area === 'water' ? 'var(--ink)' : 'var(--white)'} stroke="var(--ink)" stroke-width="2"><title>{p.name}</title></circle></a>
+            </g>
+          ))}
+          <circle cx={ibadan[0]} cy={ibadan[1]} r="3" fill="var(--ink)" />
+          <text x={ibadan[0] + 44} y={ibadan[1] + 5} font-size="13" font-weight="700" fill="var(--ink)">Ibadan</text>
+          <text x={W - 20} y={H - 12} font-size="11" text-anchor="end" fill="var(--ink-60)">Nigeria · filled pin = water, open pin = school</text>
+        </svg>
+      </div>
+      <div class="card">
+        <h3>Communities served</h3>
+        <div class="pins">
+          {[...nigeriaPins, ...kenyaPins].map((p) => (
+            <a href={`${base}/projects/${p.slug}`}><b>{p.place}, {p.country}</b><span class="meta">{p.name} · {p.year} · {p.peopleNote}</span></a>
+          ))}
+        </div>
+        <p class="small muted" style="margin:16px 0 0">A Kenya outline joins the map when the Kenya project list grows beyond Wamunyu.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="kicker">What your gift becomes</div>
+    <h2>Move the slider. See a household change.</h2>
+    <p class="lead">Dollars into people served, using Just Help's cost per project. <span class="tag">Placeholder rates until project costs are published</span></p>
+    <div class="card gift">
+      <div class="slider">
+        <div class="amt" id="amt">$250</div>
+        <input type="range" id="giftrange" min="25" max="10000" step="25" value="250" aria-label="Gift amount" />
+        <div class="presets">{[50, 100, 500, 1000, 5000].map((v) => <button type="button" data-v={v}>${v.toLocaleString()}</button>)}</div>
+      </div>
+      <div class="becomes" id="becomes"></div>
+      <div class="small muted">How this is calculated: gift ÷ (project cost ÷ people served). Costs are entered once per project; the page does the rest.</div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="kicker">Looking ahead</div>
+    <h2>{goals.year} goals</h2>
+    <div class="grid-4" style="margin-top:20px">
+      {proposed.map((p) => (
+        <a class="card goal" href={`${base}/fund#${p.slug}`}>
+          <span class="tag">{areas[p.area].label}</span>
+          <h3 style="margin-top:10px;text-transform:none">{p.name}</h3>
+          <div class="row small"><span>Raised</span><span>{p.budget ? `${money(p.raised || 0)} of ${money(p.budget)}` : 'Budget not yet set'}</span></div>
+          <div class="bar"><i style={`width:${p.budget ? Math.min(100, Math.round(((p.raised || 0) / p.budget) * 100)) : 0}%`}></i></div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="kicker">Sources and method</div>
+    <h2>Where every number comes from</h2>
+    <p class="lead">Nothing on this page is estimated. If a figure is not published, it shows as "not stated" rather than a guess.</p>
+    <div class="card" style="overflow:auto">
+      <table>
+        <tr><th>Year</th><th>Project</th><th>People served</th><th>Cost</th><th>Source</th></tr>
+        {srcRows.map((p) => (
+          <tr><td>{p.year}</td><td><a href={`${base}/projects/${p.slug}`}>{p.name}</a></td><td>{p.peopleNote}</td><td>{p.cost ? money(p.cost) : 'not stated'}</td><td>{p.source ? <a href={p.source}>{p.source.replace('https://www.', '')}</a> : '—'}</td></tr>
+        ))}
+      </table>
+    </div>
+  </section>
+
+  <script type="application/json" id="impact-data" set:html={JSON.stringify({ chartData, rates })} />
+  <script>
+    import { Chart, BarController, BarElement, CategoryScale, LinearScale, Tooltip } from 'chart.js';
+    Chart.register(BarController, BarElement, CategoryScale, LinearScale, Tooltip);
+    const { chartData, rates } = JSON.parse(document.getElementById('impact-data')!.textContent!);
+    const fonts = getComputedStyle(document.documentElement).getPropertyValue('--font-body');
+    Chart.defaults.font.family = fonts;
+    Chart.defaults.color = 'rgba(0,0,0,.6)';
+    const labels = [...chartData.years, chartData.goalLabel];
+    const shades: Record<string, string> = { water: '#000', education: 'rgba(0,0,0,.55)', youth: 'rgba(0,0,0,.25)' };
+
+    const hatch = (() => {
+      const c = document.createElement('canvas'); c.width = c.height = 8; const x = c.getContext('2d')!;
+      x.strokeStyle = 'rgba(0,0,0,.5)'; x.lineWidth = 1.5; x.beginPath(); x.moveTo(0, 8); x.lineTo(8, 0); x.stroke();
+      return x.createPattern(c, 'repeat')!;
+    })();
+
+    const yoy = document.getElementById('yoy') as HTMLCanvasElement;
+    new Chart(yoy, {
+      type: 'bar',
+      data: { labels, datasets: chartData.series.map((s: any) => ({
+        label: s.label,
+        data: [...s.data, chartData.goalCounts[s.key] || 0],
+        backgroundColor: (ctx: any) => (ctx.dataIndex === labels.length - 1 ? hatch : shades[s.key]),
+        borderColor: '#fff', borderWidth: { top: 2, bottom: 0, left: 0, right: 0 }, maxBarThickness: 44,
+      })) },
+      options: { responsive: true, maintainAspectRatio: false,
+        plugins: { tooltip: { callbacks: { label: (i: any) => ` ${i.dataset.label}: ${i.raw} project${i.raw === 1 ? '' : 's'}` } } },
+        scales: { x: { stacked: true, grid: { display: false }, border: { display: false } }, y: { stacked: true, beginAtZero: true, ticks: { stepSize: 1 }, grid: { color: 'rgba(0,0,0,.08)' }, border: { display: false } } } },
+    });
+
+    const people = document.getElementById('people') as HTMLCanvasElement;
+    new Chart(people, {
+      type: 'bar',
+      data: { labels: chartData.years, datasets: [{ label: 'People reached', data: chartData.people, backgroundColor: '#000', maxBarThickness: 44 }] },
+      options: { responsive: true, maintainAspectRatio: false,
+        plugins: { tooltip: { callbacks: { label: (i: any) => ` ${Number(i.raw).toLocaleString()} people` } } },
+        scales: { x: { grid: { display: false }, border: { display: false } }, y: { beginAtZero: true, grid: { color: 'rgba(0,0,0,.08)' }, border: { display: false }, ticks: { callback: (v: any) => (v >= 1000 ? v / 1000 + 'k' : v) } } } },
+      plugins: [{ id: 'labels', afterDatasetsDraw(c: any) { const x = c.ctx; x.save(); x.fillStyle = '#000'; x.font = '700 12px ' + fonts; x.textAlign = 'center';
+        c.getDatasetMeta(0).data.forEach((b: any, i: number) => { const v = c.data.datasets[0].data[i]; if (v > 0) x.fillText(Number(v).toLocaleString(), b.x, b.y - 6); }); x.restore(); } }],
+    });
+
+    const money = (n: number) => '$' + Math.round(n).toLocaleString('en-US');
+    const amt = document.getElementById('amt')!, range = document.getElementById('giftrange') as HTMLInputElement, becomes = document.getElementById('becomes')!;
+    const render = (v: number) => { amt.textContent = money(v); range.value = String(v);
+      becomes.innerHTML = rates.map((r: any) => `<div class="t"><div class="n">${Math.floor(v / r.perPerson).toLocaleString()}</div><div class="d">${r.label}${r.placeholder ? ' <span class="meta">(placeholder rate)</span>' : ''}</div></div>`).join(''); };
+    range.addEventListener('input', (e) => render(+(e.target as HTMLInputElement).value));
+    document.querySelectorAll<HTMLButtonElement>('.presets button').forEach((b) => b.addEventListener('click', () => render(+b.dataset.v!)));
+    render(250);
+  </script>
+</Base>
+
+<style>
+  .chart { position: relative; height: 280px; }
+  .legend { display: flex; gap: 8px 14px; align-items: center; flex-wrap: wrap; font-size: 13px; margin-top: 10px; }
+  .sw { display: inline-block; width: 12px; height: 12px; border-radius: 2px; border: 1px solid var(--ink); }
+  .sw.solid { background: #000; } .sw.mid { background: rgba(0,0,0,.55); } .sw.light { background: rgba(0,0,0,.25); }
+  .map svg { width: 100%; height: auto; display: block; }
+  .pins { display: grid; gap: 10px; margin-top: 12px; }
+  .pins a { text-decoration: none; display: grid; }
+  .pins a:hover b { text-decoration: underline; }
+  .gift { display: grid; gap: 18px; }
+  .slider { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .slider input[type=range] { flex: 1; min-width: 200px; accent-color: #000; }
+  .amt { font-family: var(--font-heading); font-size: 2.4rem; min-width: 120px; }
+  .presets { display: flex; gap: 8px; flex-wrap: wrap; }
+  .presets button { font-family: var(--font-body); font-weight: 400; border: 1px solid var(--ink); background: var(--white); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+  .presets button:hover { background: var(--ink); color: var(--white); }
+  .becomes { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .becomes :global(.t) { border-top: 2px solid var(--ink); padding: 12px 0; }
+  .becomes :global(.n) { font-family: var(--font-heading); font-size: 2rem; line-height: 1; }
+  .becomes :global(.d) { font-size: 0.9rem; margin-top: 6px; }
+  .goal { text-decoration: none; display: block; }
+  .goal .row { display: flex; justify-content: space-between; margin: 14px 0 8px; gap: 8px; }
+</style>

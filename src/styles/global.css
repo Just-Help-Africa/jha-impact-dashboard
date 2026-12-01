@@ -1,0 +1,153 @@
+/* Just Help Africa design tokens. See docs/STYLE.md. */
+:root {
+  --ink: #000000;
+  --paper: #f3f5f7;
+  --white: #ffffff;
+  --ink-60: rgba(0, 0, 0, 0.6);
+  --ink-40: rgba(0, 0, 0, 0.4);
+  --ink-20: rgba(0, 0, 0, 0.2);
+  --ink-8: rgba(0, 0, 0, 0.08);
+  --paper-60: rgba(255, 255, 255, 0.6);
+  --paper-20: rgba(255, 255, 255, 0.2);
+
+  /* Cubano and Fenwick arrive via the Adobe Fonts kit; Lilita One and Nunito stand in until then. */
+  --font-heading: "cubano", "Lilita One", system-ui, sans-serif;
+  --font-body: "fenwick", "Nunito", system-ui, sans-serif;
+
+  --max: 1140px;
+  --gutter: 20px;
+  --radius: 4px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 17px;
+  line-height: 1.55;
+  letter-spacing: 0.02em;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+strong, b { font-weight: 700; }
+
+h1, h2, h3, h4, .display {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  margin: 0;
+  text-transform: uppercase;
+}
+h1 { font-size: clamp(2.4rem, 6vw, 3.5rem); }
+h2 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); }
+h3 { font-size: 1.15rem; }
+h4 { font-size: 0.9rem; letter-spacing: 0.06em; }
+p { margin: 0 0 1em; }
+
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+.wrap-narrow { max-width: 760px; margin: 0 auto; padding: 0 var(--gutter); }
+section { padding: 64px 0 24px; }
+@media (max-width: 640px) { section { padding: 44px 0 16px; } :root { --gutter: 16px; } }
+
+.kicker {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-60);
+  margin-bottom: 10px;
+}
+.lead { font-size: 1.15rem; color: var(--ink-60); max-width: 720px; margin: 12px 0 28px; }
+.muted { color: var(--ink-60); }
+.small { font-size: 0.85rem; }
+.meta { font-weight: 400; font-size: 0.8rem; letter-spacing: 0.01em; color: var(--ink-60); }
+
+/* Buttons: ink on paper or paper on ink, Cubano, uppercase. */
+.btn {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 14px 26px;
+  border: 2px solid var(--ink);
+  background: var(--ink);
+  color: var(--white);
+  border-radius: var(--radius);
+  cursor: pointer;
+  line-height: 1;
+}
+.btn:hover { background: var(--white); color: var(--ink); }
+.btn.ghost { background: transparent; color: var(--ink); }
+.btn.ghost:hover { background: var(--ink); color: var(--white); }
+.on-ink .btn { background: var(--white); color: var(--ink); border-color: var(--white); }
+.on-ink .btn:hover { background: transparent; color: var(--white); }
+.on-ink .btn.ghost { background: transparent; color: var(--white); }
+.on-ink .btn.ghost:hover { background: var(--white); color: var(--ink); }
+
+/* Surfaces */
+.on-ink { background: var(--ink); color: var(--white); }
+.on-ink .kicker, .on-ink .muted, .on-ink .lead, .on-ink .meta { color: var(--paper-60); }
+.card { background: var(--white); border: 1px solid var(--ink-20); border-radius: var(--radius); padding: 24px; }
+.rule { border: 0; border-top: 1px solid var(--ink-20); margin: 0; }
+
+/* Grids */
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+
+/* Stat tiles */
+.stat { padding: 20px 0; border-top: 2px solid var(--ink); }
+.stat .l { font-weight: 400; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-60); }
+.stat .v { font-family: var(--font-heading); font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1.05; margin-top: 6px; }
+.stat .s { font-size: 0.8rem; color: var(--ink-60); margin-top: 6px; }
+.on-ink .stat { border-color: var(--white); }
+.on-ink .stat .l, .on-ink .stat .s { color: var(--paper-60); }
+
+/* Tags and badges */
+.tag {
+  display: inline-block;
+  font-weight: 400;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  padding: 4px 10px;
+  line-height: 1;
+}
+.tag.fill { background: var(--ink); color: var(--white); }
+.on-ink .tag { border-color: var(--white); }
+
+/* Progress bar */
+.bar { height: 10px; background: var(--ink-8); border: 1px solid var(--ink-20); border-radius: 999px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--ink); }
+
+/* Photo treatments */
+.photo { aspect-ratio: 3 / 2; object-fit: cover; width: 100%; background: var(--ink-8); }
+.photo-wide { aspect-ratio: 16 / 9; object-fit: cover; width: 100%; }
+figure { margin: 0; }
+figcaption { font-size: 0.8rem; color: var(--ink-60); padding: 8px 0; }
+
+/* Tables */
+table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--ink-20); vertical-align: top; }
+th { font-weight: 400; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-60); }
+
+/* Project cards */
+.proj { background: var(--white); border: 1px solid var(--ink-20); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; text-decoration: none; }
+.proj:hover { border-color: var(--ink); }
+.proj .body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.proj .ppl { font-family: var(--font-heading); font-size: 1.5rem; line-height: 1; }
+.proj .ppl small { font-family: var(--font-body); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-60); margin-left: 6px; }
+
+/* Accessibility */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }

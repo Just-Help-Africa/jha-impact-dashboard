@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import { Content } from '../../content/squarespace/terms-privacy.md';
+---
+<Base title="Terms and privacy">
+  <section class="wrap-narrow terms">
+    <div class="kicker">Legal</div>
+    <Content />
+  </section>
+</Base>
+
+<style>
+  .terms :global(h2) { margin-bottom: 16px; }
+  .terms :global(h3) { margin: 28px 0 8px; text-transform: none; }
+</style>

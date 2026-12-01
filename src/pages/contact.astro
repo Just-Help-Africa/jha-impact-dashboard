@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import { org } from '../lib/data';
+---
+<Base title="Contact">
+  <section class="wrap-narrow">
+    <div class="kicker">Contact</div>
+    <h1>We'd love to hear from you.</h1>
+    <p class="lead">Donors, partners, schools, volunteers, press: one address reaches both founders.</p>
+    <p><a class="btn" id="mail" href={`mailto:${org.email}`}>{org.email}</a></p>
+    <div class="grid-3" style="margin-top:32px">
+      <div class="stat"><div class="l">Fund a project</div><div class="s">Companies and families who want to fund a whole well, school or clinic: tell us which, and we will send the plan and budget.</div></div>
+      <div class="stat"><div class="l">Visit</div><div class="s">Donors are welcome on launch trips to Nigeria and Kenya. Ask about the next one.</div></div>
+      <div class="stat"><div class="l">Join</div><div class="s">We are growing and only expect to get bigger. If the work speaks to you, write to us.</div></div>
+    </div>
+    <p class="small muted" style="margin-top:32px">Just Help, Inc. is based in {org.base}.</p>
+  </section>
+  <script>
+    const s = new URLSearchParams(location.search).get('subject');
+    const a = document.getElementById('mail') as HTMLAnchorElement;
+    if (s && a) a.href = a.href + '?subject=' + encodeURIComponent(s);
+  </script>
+</Base>

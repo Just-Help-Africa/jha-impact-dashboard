@@ -1,0 +1,39 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Gallery from '../../components/Gallery.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { completed, photo } from '../../lib/data';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const tournaments = completed.filter((p) => p.area === 'youth').sort((a, b) => b.year - a.year);
+const hero = photo('mg-5154.jpg');
+---
+<Base title="Dreams Tournament">
+  <section class="wrap">
+    <div class="kicker">Ibadan, every year since 2021</div>
+    <h1>The Dreams Tournament</h1>
+    <p class="lead">In Nigeria, especially in rural communities, there are no organised sports. Kids play for fun on whatever ground they can find and practise relentlessly, but they lack the structure to test their skills, get coaching, or be seen by someone who can change their lives.</p>
+    {hero && <Image src={hero} alt="Dreams Tournament competitors relaxing with their player packages" class="photo-wide" width={1800} height={1012} loading="eager" />}
+  </section>
+
+  <section class="wrap-narrow">
+    <p>Nigeria is one of the ten most athletic countries in the world, and you can see it in how many Nigerian athletes reach the professional level. What is missing is the pathway. By combining the structure of an organised tournament with the experience of a founder who played on a nationally ranked college team, the Dreams Tournament gives passionate players the chance to showcase their talent, get critical feedback, and be recognised for scholarships and other life-changing help from outside Nigeria.</p>
+    <h2 style="margin-top:28px">The first year</h2>
+    <p>In 2021 we hosted the first tournament at Lekan Salami Stadium, with 30 to 40 players and many more spectators. Day one was 3-on-3 to gauge skill. Day two was a full-court elimination with evenly matched teams of five. Referees, coaches, photographers and technicians were hired from the local community, and the University of Virginia sent donations for the host community. At times the arena was packed, and every spectator walked away with something.</p>
+    <h2 style="margin-top:28px">Looking forward</h2>
+    <p>The second annual tournament added a day for female athletes. While clean water and schools now lead the mission, the Dreams Tournament stays in Ibadan, for now, and closes every project year as a celebration of community, progress and hope.</p>
+  </section>
+
+  <section class="wrap">
+    <div class="kicker">Gallery</div>
+    <h2>On the court</h2>
+    <Gallery files={['mg-4554.jpg', 'mg-5844.jpg', 'mg-3571.jpg', 'mg-4903.jpg', 'mg-4013.jpg', 'mg-5247.jpg', 'mg-5241.jpg']} alt="Dreams Tournament, Ibadan" />
+  </section>
+
+  <section class="wrap">
+    <div class="kicker">Every tournament</div>
+    <h2>Year by year</h2>
+    <div class="grid-3" style="margin-top:20px">{tournaments.map((p) => <ProjectCard p={p} />)}</div>
+    <p style="margin-top:20px"><a class="btn ghost" href={`${base}/events`}>All events</a></p>
+  </section>
+</Base>

@@ -1,0 +1,9 @@
+{
+  "year": 2027,
+  "intro": "Four projects. Each has a target, a place and a plan. Fund one directly and watch it move from proposed to verified on this site.",
+  "areas": [
+    { "key": "water", "label": "Clean water", "target": 2, "unit": "solar boreholes", "note": "Two communities near the existing wells, chosen with local leaders." },
+    { "key": "education", "label": "Education", "target": 1, "unit": "school", "note": "One school rebuilt or equipped, scope set with the school's teachers." },
+    { "key": "health", "label": "Healthcare", "target": 1, "unit": "medical facility", "note": "Just Help's first health project. Scope being defined with the community." }
+  ]
+}

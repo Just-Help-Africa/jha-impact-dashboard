@@ -1,0 +1,54 @@
+[
+  {
+    "slug": "2026-golf-tournament",
+    "title": "2026 Charity Golf Tournament",
+    "date": "2026-10-29",
+    "time": "Registration 9:30 AM, shotgun start 11:00 AM",
+    "venue": "Old Trail Golf Club, Crozet, Virginia",
+    "kind": "Golf",
+    "summary": "18 holes of captain's choice at Old Trail, breakfast included, prizes for the top three teams and sponsored hole challenges. Every dollar raised funds the 2026 and 2027 projects: new wells and more than double the educational impact.",
+    "registrationUrl": "https://www.justhelpafrica.org/store/p/annual-golf-tournament-registration",
+    "price": 125,
+    "source": "https://www.justhelpafrica.org/events/2026-golf-tournament"
+  },
+  {
+    "slug": "2025-evening-at-the-vault",
+    "title": "An Evening to Support Just Help Africa",
+    "date": "2025-05-21",
+    "time": "6:00 to 9:00 PM",
+    "venue": "The Vault, 300 East Main Street, Charlottesville",
+    "kind": "Dinner",
+    "summary": "A fundraising dinner with stories and updates from the field, including the launch of the science lab in Wamunyu, Kenya.",
+    "source": "https://www.justhelpafrica.org/events/7fmk6u8dmjpdzxd5xlvzmog7hijma6"
+  },
+  {
+    "slug": "2025-common-house",
+    "title": "Common House Happy Hour",
+    "date": "2025-05-08",
+    "time": "5:30 to 7:30 PM",
+    "venue": "Common House, Charlottesville",
+    "kind": "Gathering",
+    "summary": "Hosted by Tunji Soroye, Zikki Munyao and Eze Amos: a drink, stories from the field, and an open conversation about the work in Kenya and Nigeria.",
+    "source": "https://www.justhelpafrica.org/events/common-house-happy-hour"
+  },
+  {
+    "slug": "2025-donor-dinner",
+    "title": "Donor Appreciation Dinner",
+    "date": "2025-03-06",
+    "time": "6:30 to 10:00 PM",
+    "venue": "Old Metropolitan Hall, Charlottesville",
+    "kind": "Dinner",
+    "summary": "A dinner to thank the donors who funded the 2024 projects.",
+    "source": "https://www.justhelpafrica.org/events/donor-appreciation-dinner"
+  },
+  {
+    "slug": "2024-golf-tournament",
+    "title": "2024 Golf Tournament",
+    "date": "2024-10-28",
+    "time": "8:00 AM to 4:00 PM",
+    "venue": "The Club at Glenmore, Keswick, Virginia",
+    "kind": "Golf",
+    "summary": "The first annual Just Help Africa golf tournament.",
+    "source": "https://www.justhelpafrica.org/events/2024-golf-tournament"
+  }
+]

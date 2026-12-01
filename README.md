@@ -1,24 +1,57 @@
-# Just Help Africa — Impact Dashboard
+# justhelpafrica.org
 
-Public impact dashboard for [Just Help Africa](https://www.justhelpafrica.org), a 501(c)(3) delivering clean water, safe schools, and lasting change in underserved communities across Africa.
+The website of [Just Help Africa](https://www.justhelpafrica.org), a 501(c)(3) delivering clean water, safe schools and healthcare in Nigeria and Kenya. The site is a public ledger: every project since 2021 with its photos, its people and its cost, and a marketplace for funding the next one.
 
-**Live site:** https://just-help-africa.github.io/jha-impact-dashboard/
+**Preview (GitHub Pages):** https://just-help-africa.github.io/jha-impact-dashboard/
 
-## What it shows
-- Every completed project since 2023, with photos, people served, and a link to its source page
-- Impact year over year, with a 2027 goals column
-- Where the work is (map)
-- A gift translator (dollars to people served)
-- 2027 goals by focus area: clean water, education, healthcare
-- Community pulse (newsletter and giving signals, once connected)
+## Read first
 
-## How it works
-`index.html` is a single self-contained page. All project data lives in the `DATA` block near the bottom of the file; edit that block (or, in the next version, `data.json`) and the page redraws itself. No build step. Every push to `main` deploys to GitHub Pages.
+- `docs/VISION.md`: what we are building and why, donor questions, the project lifecycle, phases, open decisions.
+- `docs/STYLE.md`: fonts (Cubano, Fenwick via Adobe Fonts), the black-and-white palette, logo rules, voice.
+- `docs/CONTENT-INVENTORY.md`: every old Squarespace URL and where it now redirects.
 
-## Roadmap
-1. Move `DATA` to `data.json` and add real project costs and 2027 targets
-2. Nightly GitHub Action: pull Stripe totals and newsletter stats
-3. Donor sign-in: each donor sees the project their gift funded
-4. Custom domain: impact.justhelpafrica.org
+## How the site is built
 
-Photos by Eze Amos. Brand colours and typography follow justhelpafrica.org.
+Astro, static output, no server. Pages render from JSON in `data/`:
+
+| File | What it holds |
+|---|---|
+| `data/projects.json` | One record per project: year, area, place, people, cost, stage, story, photos, source, check-ins. Also the 2027 proposed projects. |
+| `data/org.json` | Legal line, contact, founders and their bios, team, documents. |
+| `data/events.json` | Events, past and upcoming. |
+| `data/goals.json` | 2027 targets by area. |
+
+Photos live in `src/assets/photos/` (resized to 1800px) and are referenced by file name from the JSON. `src/assets/photos/index.json` lists every photo with its original Squarespace URL and the page it came from. Astro resizes and converts them at build time.
+
+To add a project: add a record to `data/projects.json`, drop its photos in `src/assets/photos/`, push. The ledger, the dashboard, the map, the year pages and the fund page all update.
+
+## Develop
+
+```bash
+npm install
+npm run dev
+```
+
+```bash
+npm run build
+```
+
+Environment variables:
+
+- `SITE_BASE`: `/jha-impact-dashboard` while served from the GitHub Pages project URL, `/` once the custom domain is attached. The workflow sets it.
+- `PUBLIC_ADOBE_FONTS_KIT`: the Adobe Fonts web project id that serves Cubano and Fenwick. Without it the site falls back to Lilita One and Nunito. Set it as the repository variable `ADOBE_FONTS_KIT`.
+
+Every push to `main` builds and deploys to GitHub Pages.
+
+## Migration status
+
+- [x] Content, photos and copy exported from Squarespace (`content/squarespace/`)
+- [x] New site: home, our work, projects ledger and project pages, fund a project, impact dashboard, stories, events, about, donate, store, contact, terms
+- [x] Redirects for every old URL
+- [ ] Adobe Fonts kit id
+- [ ] Project costs, 2027 budgets, EIN and documents from the founders
+- [ ] Payment processor for per-project giving and nightly totals
+- [ ] Newsletter sign-up form
+- [ ] Custom domain and DNS cutover
+
+Photos by Eze Amos.

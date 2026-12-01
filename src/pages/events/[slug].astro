@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import { events, org, fmtDate } from '../../lib/data';
+export function getStaticPaths() {
+  return events.map((e) => ({ params: { slug: e.slug }, props: { e } }));
+}
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const { e } = Astro.props;
+const upcoming = e.date >= new Date().toISOString().slice(0, 10);
+---
+<Base title={e.title} description={e.summary}>
+  <section class="wrap-narrow">
+    <div class="crumbs meta"><a href={`${base}/events`}>Events</a> / {e.kind}</div>
+    <h1 style="text-transform:none">{e.title}</h1>
+    <div class="when">
+      <div class="stat"><div class="l">When</div><div class="v" style="font-size:1.3rem">{fmtDate(e.date)}</div><div class="s">{e.time}</div></div>
+      <div class="stat"><div class="l">Where</div><div class="v" style="font-size:1.3rem">{e.venue}</div></div>
+    </div>
+    <p style="font-size:1.1rem">{e.summary}</p>
+    {upcoming && 'registrationUrl' in e && e.registrationUrl && (
+      <p><a class="btn" href={e.registrationUrl}>Register{'price' in e && e.price ? ` · $${e.price} per player` : ''}</a> <a class="btn ghost" href={`mailto:${org.email}?subject=${encodeURIComponent(e.title)}`}>Ask a question</a></p>
+    )}
+    {upcoming && !('registrationUrl' in e && e.registrationUrl) && (
+      <p><a class="btn" href={`mailto:${org.email}?subject=${encodeURIComponent('RSVP: ' + e.title)}`}>RSVP by email</a></p>
+    )}
+    {!upcoming && <p class="muted">This event has taken place. The projects it funded are in the <a href={`${base}/projects`}>ledger</a>.</p>}
+    <p class="small muted" style="margin-top:32px">Source: <a href={e.source}>{e.source.replace('https://www.', '')}</a></p>
+  </section>
+</Base>
+
+<style>
+  .crumbs { margin-bottom: 14px; } .crumbs a { text-decoration: none; }
+  .when { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 24px 0; }
+  @media (max-width: 520px) { .when { grid-template-columns: 1fr; } }
+</style>

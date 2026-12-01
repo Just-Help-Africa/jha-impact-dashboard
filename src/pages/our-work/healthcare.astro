@@ -1,0 +1,38 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { proposed, photo } from '../../lib/data';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const next = proposed.filter((p) => p.area === 'health');
+const hero = photo('xt5f6698.jpg');
+---
+<Base title="Healthcare">
+  <section class="wrap">
+    <div class="kicker">Healthcare · new for 2027</div>
+    <h1>Water cut the illness. A clinic closes the loop.</h1>
+    <p class="lead">Just Help's theory of change is a sequence. Water first, because it changes health, time and school attendance at once. Schools next, because the time freed goes to learning. Healthcare is the third leg: a community facility so the illnesses that water alone cannot prevent are treated close to home.</p>
+    {hero && <Image src={hero} alt="Community members at a Just Help project, Nigeria, 2025" class="photo-wide" width={1800} height={1012} loading="eager" />}
+  </section>
+
+  <section class="wrap-narrow">
+    <h2>What we know so far</h2>
+    <ul class="facts">
+      <li>The first facility is planned for 2027 in a community already served by a Just Help well, so water and care reinforce each other.</li>
+      <li>Scope is being defined with the community and the Nigeria team: what is treated on site, who staffs it, how it is supplied, and who owns it long term.</li>
+      <li>The budget, the target and the location will be published here before a dollar is raised against them, and will not be estimated in the meantime.</li>
+      <li>Like every Just Help project it will carry its cost breakdown, its launch photos and its twelve-month check-in on this site.</li>
+    </ul>
+  </section>
+
+  <section class="wrap">
+    <div class="kicker">2027</div>
+    <h2>The first medical facility</h2>
+    <div class="grid-2" style="margin-top:20px">{next.map((p) => <ProjectCard p={p} />)}</div>
+    <p style="margin-top:20px"><a href={`${base}/fund`} class="btn">Fund the facility</a> <a href={`${base}/contact`} class="btn ghost">Talk to the founders</a></p>
+  </section>
+</Base>
+
+<style>
+  .facts { padding-left: 20px; display: grid; gap: 10px; }
+</style>

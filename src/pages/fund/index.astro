@@ -1,0 +1,67 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import { proposed, goals, areas, photo, money, org } from '../../lib/data';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Base title="Fund a project">
+  <section class="wrap">
+    <div class="kicker">Fund a project · {goals.year}</div>
+    <h1>Pick the well. Watch it get built.</h1>
+    <p class="lead">{goals.intro}</p>
+    <div class="grid-3">
+      {goals.areas.map((a) => (
+        <div class="stat"><div class="l">{a.label}</div><div class="v">{a.target} <small style="font-family:var(--font-body);font-size:0.9rem;font-weight:400">{a.unit}</small></div><div class="s">{a.note}</div></div>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="list">
+      {proposed.map((p) => {
+        const img = photo(p.hero);
+        const pct = p.budget ? Math.min(100, Math.round(((p.raised || 0) / p.budget) * 100)) : 0;
+        return (
+          <article class="fund card" id={p.slug}>
+            {img && <Image src={img} alt={`${areas[p.area].label}: ${p.name}`} class="photo" width={900} height={600} />}
+            <div class="body">
+              <span class="tag">{areas[p.area].label}</span>
+              <h2 style="margin-top:10px;text-transform:none;font-size:1.5rem">{p.name}</h2>
+              <div class="meta">{p.place} · {p.country} · {p.peopleNote}</div>
+              <p style="margin-top:12px">{p.summary}</p>
+              <div class="row"><span>Raised</span><span>{p.budget ? `${money(p.raised || 0)} of ${money(p.budget)}` : 'Budget to be published before fundraising opens'}</span></div>
+              <div class="bar"><i style={`width:${pct}%`}></i></div>
+              <div class="actions">
+                <a class="btn" href={`${base}/donate?project=${p.slug}`}>Give toward this</a>
+                <a class="btn ghost" href={`${base}/contact?subject=${encodeURIComponent('Funding ' + p.name)}`}>Fund it whole</a>
+                <a class="small" href={`${base}/projects/${p.slug}`}>Full record →</a>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+
+  <section class="wrap-narrow">
+    <h2>How funding a project works</h2>
+    <ol class="how">
+      <li><b>Give toward a project</b> at any amount, or <b>fund it whole</b> as a company, a family or a group. Whole-project funders are named on the plaque and on the project page, if they wish.</li>
+      <li><b>Progress shows here.</b> The bar fills as gifts arrive. Once the new payment processor is connected, totals update nightly without anyone touching the site.</li>
+      <li><b>You get the proof.</b> Dated launch photos, the cost breakdown, and the twelve-month check-in, on the project page and in your inbox.</li>
+      <li><b>Tax receipt.</b> Just Help is a 501(c)(3). Every gift gets a receipt with the EIN on it.</li>
+    </ol>
+    <p class="small muted">Until the new giving platform is live, gifts go through the existing <a href={org.donateUrl}>donate page</a>; email <a href={`mailto:${org.email}`}>{org.email}</a> with the project name to restrict your gift.</p>
+  </section>
+</Base>
+
+<style>
+  .list { display: grid; gap: 24px; }
+  .fund { display: grid; grid-template-columns: 2fr 3fr; gap: 24px; padding: 0; overflow: hidden; scroll-margin-top: 90px; }
+  .fund .photo { height: 100%; aspect-ratio: auto; min-height: 260px; }
+  .body { padding: 24px 24px 24px 0; }
+  .row { display: flex; justify-content: space-between; font-size: 0.85rem; margin: 16px 0 8px; gap: 12px; }
+  .actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 18px; }
+  .how { padding-left: 20px; display: grid; gap: 12px; }
+  @media (max-width: 760px) { .fund { grid-template-columns: 1fr; } .body { padding: 20px; } .fund .photo { aspect-ratio: 3/2; min-height: 0; } }
+</style>

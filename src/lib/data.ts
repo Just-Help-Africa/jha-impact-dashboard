@@ -1,0 +1,75 @@
+import projectsJson from '../../data/projects.json';
+import orgJson from '../../data/org.json';
+import eventsJson from '../../data/events.json';
+import goalsJson from '../../data/goals.json';
+import type { ImageMetadata } from 'astro';
+
+export type AreaKey = 'water' | 'education' | 'youth' | 'health';
+export type Stage = 'proposed' | 'funding' | 'in-progress' | 'launched' | 'verified';
+
+export interface Project {
+  slug: string;
+  year: number;
+  area: AreaKey;
+  stage: Stage;
+  name: string;
+  place: string;
+  country: string;
+  lat: number | null;
+  lng: number | null;
+  people: number | null;
+  peopleNote: string;
+  cost: number | null;
+  budget?: number | null;
+  raised?: number;
+  summary: string;
+  story: string[];
+  note?: string;
+  hero: string | null;
+  photos: string[];
+  photoNote?: string;
+  source: string | null;
+  checkins: { date: string; note: string; photo?: string }[];
+}
+
+export const org = orgJson;
+export const events = eventsJson;
+export const goals = goalsJson;
+export const areas = projectsJson.areas as Record<AreaKey, { label: string; plural: string; icon: string }>;
+export const projects = projectsJson.projects as Project[];
+export const rates = projectsJson.rates;
+export const asOf = projectsJson.asOf;
+
+export const completed = projects.filter((p) => p.stage !== 'proposed' && p.stage !== 'funding');
+export const proposed = projects.filter((p) => p.stage === 'proposed' || p.stage === 'funding');
+export const years = [...new Set(completed.map((p) => p.year))].sort();
+
+export const totals = {
+  people: completed.reduce((a, p) => a + (p.people || 0), 0),
+  boreholes: completed.filter((p) => p.area === 'water').length,
+  schools: completed.filter((p) => p.area === 'education').length,
+  tournaments: completed.filter((p) => p.area === 'youth').length,
+  communities: new Set(completed.filter((p) => p.area !== 'youth').map((p) => p.place)).size,
+  countries: new Set(completed.map((p) => p.country)).size,
+  firstYear: Math.min(...completed.map((p) => p.year)),
+  lastYear: Math.max(...completed.map((p) => p.year)),
+};
+
+// Every photo in src/assets/photos, keyed by file name, as Astro image metadata.
+const glob = import.meta.glob<{ default: ImageMetadata }>('/src/assets/photos/*.jpg', { eager: true });
+export const photos: Record<string, ImageMetadata> = Object.fromEntries(
+  Object.entries(glob).map(([path, mod]) => [path.split('/').pop() as string, mod.default]),
+);
+export const photo = (name: string | null | undefined) => (name ? photos[name] : undefined);
+
+export const fmt = (n: number | null | undefined) => (n == null ? 'not stated' : n.toLocaleString('en-US'));
+export const money = (n: number) => '$' + Math.round(n).toLocaleString('en-US');
+export const stageLabel: Record<Stage, string> = {
+  proposed: 'Proposed',
+  funding: 'Funding',
+  'in-progress': 'In progress',
+  launched: 'Launched',
+  verified: 'Verified',
+};
+export const fmtDate = (iso: string) =>
+  new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });

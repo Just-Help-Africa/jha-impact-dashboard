@@ -1,0 +1,50 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../../brand/logo-white.png';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const nav = [
+  ['Our work', '/our-work'],
+  ['Projects', '/projects'],
+  ['Fund a project', '/fund'],
+  ['Impact', '/impact'],
+  ['Stories', '/stories'],
+  ['Events', '/events'],
+  ['About', '/about'],
+];
+const path = Astro.url.pathname.replace(base, '') || '/';
+---
+<header class="site-header on-ink">
+  <div class="wrap bar">
+    <a href={`${base}/`} class="logo" aria-label="Just Help Africa home">
+      <Image src={logo} alt="Just Help Africa" width={180} height={56} densities={[1, 2]} loading="eager" />
+    </a>
+    <input type="checkbox" id="nav-toggle" class="sr-only" />
+    <label for="nav-toggle" class="burger" aria-label="Menu"><span></span><span></span><span></span></label>
+    <nav>
+      {nav.map(([label, href]) => (
+        <a href={`${base}${href}`} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</a>
+      ))}
+      <a href={`${base}/donate`} class="btn">Donate</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--paper-20); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 72px; }
+  .logo img { height: 40px; width: auto; }
+  nav { display: flex; align-items: center; gap: 22px; }
+  nav a { color: var(--white); text-decoration: none; font-weight: 400; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.85; }
+  nav a:hover, nav a[aria-current] { opacity: 1; text-decoration: underline; text-underline-offset: 6px; }
+  nav a.btn { opacity: 1; padding: 10px 18px; font-size: 0.8rem; text-decoration: none; color: var(--ink); background: var(--white); border-color: var(--white); }
+  nav a.btn:hover { color: var(--white); background: transparent; }
+  .burger { display: none; width: 28px; height: 22px; flex-direction: column; justify-content: space-between; cursor: pointer; }
+  .burger span { display: block; height: 2px; background: var(--white); }
+  @media (max-width: 900px) {
+    .burger { display: flex; }
+    nav { display: none; position: absolute; left: 0; right: 0; top: 72px; background: var(--ink); flex-direction: column; align-items: stretch; padding: 12px 20px 20px; gap: 0; border-bottom: 1px solid var(--paper-20); }
+    nav a { padding: 12px 0; border-top: 1px solid var(--paper-20); }
+    nav a.btn { margin-top: 12px; text-align: center; border-top: 0; }
+    #nav-toggle:checked ~ nav { display: flex; }
+  }
+</style>

@@ -1,0 +1,38 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { org, photo } from '../lib/data';
+const products = [
+  { name: 'Golf tournament registration', price: 125, img: 'golf-tournament-promo-variant-2.jpg', url: 'https://www.justhelpafrica.org/store/p/annual-golf-tournament-registration' },
+  { name: 'Logo hat', price: null, img: 'just-help-hoodie-front-center.jpg', url: 'https://www.justhelpafrica.org/store/p/logo-hat' },
+  { name: 'Borders tee', price: null, img: 'screenshot-2024-10-27-at-11-15-54-e2-80-afpm.jpg', url: 'https://www.justhelpafrica.org/store/p/borders-tee' },
+  { name: 'Golf towel', price: null, img: 'screenshot-2024-10-27-at-11-26-15-e2-80-afpm.jpg', url: 'https://www.justhelpafrica.org/store/p/golf-towel' },
+  { name: 'Handmade African clutch', price: null, img: 'photo-3.jpg', url: 'https://www.justhelpafrica.org/store/p/handmade-african-clutch' },
+  { name: 'Logo tee', price: null, img: 'screen-shot-2022-11-21-at-2-17-16-pm.jpg', url: 'https://www.justhelpafrica.org/store/p/style-02-bettf' },
+];
+---
+<Base title="Store">
+  <section class="wrap">
+    <div class="kicker">Just Help store</div>
+    <h1>Wear the mantra</h1>
+    <p class="lead">Every purchase funds the projects on this site. Checkout happens on our secure store.</p>
+    <div class="grid-3">
+      {products.map((p) => {
+        const img = photo(p.img);
+        return (
+          <a class="card prod" href={p.url}>
+            {img && <Image src={img} alt={p.name} width={720} height={720} class="sq" />}
+            <h3 style="margin-top:12px;text-transform:none">{p.name}</h3>
+            <div class="meta">{p.price ? `$${p.price}` : 'See price'} · opens the store</div>
+          </a>
+        );
+      })}
+    </div>
+    <p class="small muted" style="margin-top:20px">Prices and availability are on the <a href={org.storeUrl}>store</a>. Processing fees apply to online purchases; to pay by check email <a href={`mailto:${org.email}`}>{org.email}</a>.</p>
+  </section>
+</Base>
+
+<style>
+  .prod { text-decoration: none; display: block; }
+  .sq { aspect-ratio: 1; object-fit: cover; width: 100%; background: var(--white); }
+</style>

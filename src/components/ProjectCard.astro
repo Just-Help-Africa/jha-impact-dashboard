@@ -1,0 +1,35 @@
+---
+import { Image } from 'astro:assets';
+import { areas, photo, fmt, stageLabel, type Project } from '../lib/data';
+interface Props { p: Project; }
+const { p } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const img = photo(p.hero);
+---
+<a class="proj" href={`${base}/projects/${p.slug}`}>
+  {img ? (
+    <Image src={img} alt={`${p.name}, ${p.place}, ${p.year}`} class="photo" width={720} height={480} />
+  ) : (
+    <div class="photo nophoto"><span class="meta">No photo published</span></div>
+  )}
+  <div class="body">
+    <div class="row">
+      <span class="tag">{areas[p.area].label}</span>
+      <span class="meta">{p.year} · {p.country}</span>
+    </div>
+    <h3>{p.name}</h3>
+    <div class="meta">{p.place}</div>
+    <div class="ppl">{p.people ? fmt(p.people) : '—'}<small>{p.people ? 'people served' : p.peopleNote}</small></div>
+    <p class="small" style="margin:0">{p.summary}</p>
+    <div class="row small muted" style="margin-top:auto;padding-top:8px">
+      <span>{p.cost ? 'Cost ' + fmt(p.cost) : 'Cost not yet published'}</span>
+      <span class="tag">{stageLabel[p.stage]}</span>
+    </div>
+  </div>
+</a>
+
+<style>
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  h3 { text-transform: none; font-size: 1.05rem; line-height: 1.2; }
+  .nophoto { display: grid; place-items: center; }
+</style>
