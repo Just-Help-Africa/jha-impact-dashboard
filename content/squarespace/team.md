@@ -21,9 +21,7 @@ Board Member, USA
 
 Philanthropy Director
 
-###           Eze Amos
 
-Advocacy Director & Dhotographer
 
 ##
 

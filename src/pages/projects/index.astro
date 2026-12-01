@@ -1,28 +1,35 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
-import { completed, years, totals, fmt, asOf } from '../../lib/data';
+import { completed, years, totals, fmt, asOf, milestones } from '../../lib/data';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const byYear = [...years].reverse().map((y) => ({ y, list: completed.filter((p) => p.year === y) }));
+const allYears = [...new Set([...years, ...milestones.map((m) => m.year)])].sort().reverse();
+const byYear = allYears.map((y) => ({ y, list: completed.filter((p) => p.year === y), notes: milestones.filter((m) => m.year === y) }));
 ---
 <Base title="Projects">
   <section class="wrap">
     <div class="kicker">The ledger</div>
     <h1>Every project, with proof</h1>
-    <p class="lead">Everything Just Help has built since {totals.firstYear}, newest first. Each card opens the full record. Where a figure was never published it says "not stated"; nothing here is estimated. Data as of {asOf}.</p>
+    <p class="lead">Everything Just Help has built since it formed in May {totals.firstYear}, newest first. Each card opens the full record. Where a figure was never published it says "not stated"; nothing here is estimated. Data as of {asOf}.</p>
     <div class="yearbar">
       {byYear.map(({ y }) => <a href={`#${y}`}>{y}</a>)}
       <a href={`${base}/fund`} class="next">2027 →</a>
     </div>
   </section>
 
-  {byYear.map(({ y, list }) => (
+  {byYear.map(({ y, list, notes }) => (
     <section class="wrap year" id={String(y)}>
       <div class="yhead">
         <h2>{y}</h2>
-        <div class="meta">{list.length} {list.length === 1 ? 'project' : 'projects'} · {fmt(list.reduce((a, p) => a + (p.people || 0), 0))} people where stated</div>
+        {list.length > 0 && <div class="meta">{list.length} {list.length === 1 ? 'project' : 'projects'} · {fmt(list.reduce((a, p) => a + (p.people || 0), 0))} people where stated</div>}
       </div>
-      <div class="grid-3">{list.map((p) => <ProjectCard p={p} />)}</div>
+      {notes.map((m) => (
+        <div class="milestone">
+          <h3>{m.title}</h3>
+          <p style="margin:6px 0 0">{m.text}</p>
+        </div>
+      ))}
+      {list.length > 0 && <div class="grid-3">{list.map((p) => <ProjectCard p={p} />)}</div>}
     </section>
   ))}
 </Base>
@@ -33,4 +40,5 @@ const byYear = [...years].reverse().map((y) => ({ y, list: completed.filter((p) 
   .yearbar a:hover, .yearbar a.next { background: var(--ink); color: var(--white); }
   .year { padding-top: 40px; scroll-margin-top: 90px; }
   .yhead { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; border-top: 2px solid var(--ink); padding-top: 16px; margin-bottom: 20px; }
+  .milestone { max-width: 760px; margin-bottom: 20px; }
 </style>

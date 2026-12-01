@@ -77,7 +77,7 @@ Every existing Squarespace URL gets a permanent redirect; the full map is in `do
 ## 5. Design direction
 
 - **Black and white only.** Ink on paper. No brand accent colour. The current dashboard's lime and the four area colours go; area is shown by an icon and a label.
-- **Photography is the colour.** Full-bleed, unretouched field photos (Eze Amos). Every project card leads with a photo.
+- **Photography is the colour.** Full-bleed, unretouched field photos, each credited to its photographer. Every project card leads with a photo.
 - **The typefaces, kept.** Cubano for headings, buttons and the wordmark; Fenwick at weight 300 for body. Both are Adobe Fonts served today through Squarespace, so the new site needs its own licence (see `docs/STYLE.md`). The logo is never retyped.
 - **Numbers are large and sourced.** Every statistic carries a footnote link. Where a figure is not published, the page says "not stated" rather than estimating.
 - **Simple, fast, honest.** No carousels, no stock imagery, no pop-ups. One call to action per screen.
@@ -117,7 +117,7 @@ Principle: a two-founder organisation should not run servers. Everything below i
 7. GPS points for every completed project.
 8. Who owns the domain registration and the Squarespace account.
 9. Newsletter tool in use and roughly how many subscribers.
-10. Photo rights: confirmation that Eze Amos's photographs may be used across the new site.
+10. Photo rights: confirm the per-photo credits in src/assets/photos/index.json are right and that each credited photographer has agreed to use on the new site.
 11. Arinkinkin: 7,000 or 10,000 people (the site says both).
 12. Zikki's title: Philanthropy Director or Managing Director (the site says both).
 13. Keep the store? Keep golf registration online, and through which processor?

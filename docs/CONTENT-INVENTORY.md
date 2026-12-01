@@ -24,7 +24,7 @@ There is **no blog** on the current site. What exists to migrate is: project wri
 | `/events` | Five events 2024 to 2026 | `/events` | Migrate |
 | `/events/2024-golf-tournament` | Club at Glenmore, Oct 2024 | `/events/2024-golf-tournament` | Migrate |
 | `/events/donor-appreciation-dinner` | Old Metropolitan Hall, Mar 2025 | `/events/2025-donor-dinner` | Migrate |
-| `/events/common-house-happy-hour` | May 2025, hosted by Tunji, Zikki and Eze | `/events/2025-common-house` | Migrate |
+| `/events/common-house-happy-hour` | May 2025, hosted by Tunji and Zikki | `/events/2025-common-house` | Migrate |
 | `/events/7fmk6u8dmjpdzxd5xlvzmog7hijma6` | "An Evening to Support JHA", The Vault, May 2025 | `/events/2025-evening-at-the-vault` | Migrate |
 | `/events/2026-golf-tournament` | Old Trail Golf Course, Crozet, 29 Oct 2026 | `/events/2026-golf-tournament` | Migrate |
 | `/2025-golf-registration` | Registration product page ($125) | `/events/golf` | Decide: keep registration in the new payment flow |
@@ -42,8 +42,8 @@ Redirects are permanent (301). The event with the random slug is the only URL wh
 - **The Dreams Tournament dates from 2021**, at Lekan Salami Stadium, Ibadan, with 30 to 40 players; a female athletes' day was added in the second year. The dashboard starts the youth programme at 2024.
 - **Events are a real programme.** Annual charity golf tournament (2024 Glenmore, 2026 Old Trail), donor dinners, a Common House gathering. The 2026 golf page states the 2026 goal: new wells and "more than double our educational impact".
 - **Arinkinkin people-served figure conflicts.** The 2023 projects page says a community of over 10,000; the water wells page says over 7,000 villagers. The new site needs one number with a source.
-- **Team on the site:** Tunji Soroye (Founder and Executive Director), Zikki Munyao (Philanthropy Director on the team page, Managing Director on the bio page: pick one), Jennifer King (Board Member, USA), Eze Amos (Advocacy Director and Photographer), Olufemi Donald (Chief Engineer, Nigeria), Muhammed Nurudeen (Director of Site Selection and Community Engagement, Nigeria). The team page has a typo, "Dhotographer".
-- **Legal line in use:** "Just Help is a 501c(3) Nonprofit Public Charity. © 2026. Just Help, Inc. All Rights Reserved. Photography: Eze Amos." No EIN is published anywhere on the site.
+- **Team on the site:** Tunji Soroye (Founder and Executive Director), Zikki Munyao (Philanthropy Director on the team page, Managing Director on the bio page: pick one), Jennifer King (Board Member, USA), Olufemi Donald (Chief Engineer, Nigeria), Muhammed Nurudeen (Director of Site Selection and Community Engagement, Nigeria).
+- **Legal line in use:** "Just Help is a 501c(3) Nonprofit Public Charity. © 2026. Just Help, Inc. All Rights Reserved." No EIN is published anywhere on the site.
 - **Donations** run through Squarespace's donation block. The processor underneath is Stripe or PayPal, set in the Squarespace commerce settings; it is not visible from outside. Donation history exports from there.
 - **A "Founding Partners" graphic** on the home page shows Four Corners Real Estate Solutions. Confirm the partner list before it goes on the new site.
 - **Newsletter** sign-up ("See Your Impact. Clear, honest progress. Sent occasionally.") is a Squarespace form block; the list lives in Squarespace Email Campaigns or wherever the form forwards. Needs confirming.

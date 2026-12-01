@@ -54,4 +54,4 @@ Every push to `main` builds and deploys to GitHub Pages.
 - [ ] Newsletter sign-up form
 - [ ] Custom domain and DNS cutover
 
-Photos by Eze Amos.
+Photographs are credited per image in `src/assets/photos/index.json`.

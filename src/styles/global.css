@@ -38,21 +38,26 @@ strong, b { font-weight: 700; }
 h1, h2, h3, h4, .display {
   font-family: var(--font-heading);
   font-weight: 400;
-  line-height: 1.05;
-  letter-spacing: 0.01em;
+  line-height: 1.08;
+  letter-spacing: 0.015em;
+  word-spacing: 0.12em;
   margin: 0;
   text-transform: uppercase;
+  text-wrap: balance;
 }
-h1 { font-size: clamp(2.4rem, 6vw, 3.5rem); }
-h2 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); }
-h3 { font-size: 1.15rem; }
-h4 { font-size: 0.9rem; letter-spacing: 0.06em; }
+h1 { font-size: clamp(2.2rem, 5.5vw, 3.4rem); }
+h2 { font-size: clamp(1.5rem, 3.2vw, 2.1rem); }
+h3 { font-size: 1.1rem; text-transform: none; letter-spacing: 0; word-spacing: 0.04em; }
+h4 { font-size: 0.85rem; letter-spacing: 0.08em; }
 p { margin: 0 0 1em; }
+[id] { scroll-margin-top: 92px; }
 
-.wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
-.wrap-narrow { max-width: 760px; margin: 0 auto; padding: 0 var(--gutter); }
-section { padding: 64px 0 24px; }
-@media (max-width: 640px) { section { padding: 44px 0 16px; } :root { --gutter: 16px; } }
+.wrap { max-width: var(--max); margin: 0 auto; padding-left: var(--gutter); padding-right: var(--gutter); }
+/* Narrow reading column that keeps the same left edge as .wrap. */
+.wrap-narrow { max-width: var(--max); margin: 0 auto; padding-left: var(--gutter); padding-right: var(--gutter); }
+.wrap-narrow > * { max-width: 760px; }
+section { padding-top: 56px; padding-bottom: 16px; }
+@media (max-width: 640px) { section { padding-top: 40px; padding-bottom: 8px; } :root { --gutter: 16px; } }
 
 .kicker {
   font-family: var(--font-body);
@@ -63,7 +68,7 @@ section { padding: 64px 0 24px; }
   color: var(--ink-60);
   margin-bottom: 10px;
 }
-.lead { font-size: 1.15rem; color: var(--ink-60); max-width: 720px; margin: 12px 0 28px; }
+.lead { font-size: 1.15rem; color: var(--ink-60); max-width: 720px; margin: 14px 0 28px; letter-spacing: 0.01em; }
 .muted { color: var(--ink-60); }
 .small { font-size: 0.85rem; }
 .meta { font-weight: 400; font-size: 0.8rem; letter-spacing: 0.01em; color: var(--ink-60); }

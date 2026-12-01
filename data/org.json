@@ -9,7 +9,6 @@
   "storeUrl": "https://www.justhelpafrica.org/store",
   "donateUrl": "https://www.justhelpafrica.org/donate",
   "newsletterUrl": "https://www.justhelpafrica.org/#newsletter",
-  "photographer": "Eze Amos",
   "mantra": "When a little goes a long way, you just help.",
   "tagline": "Every drop. Every brick. Every child.",
   "base": "Charlottesville, Virginia",
@@ -23,7 +22,7 @@
       "photo": "tunji-new-headshot.jpg",
       "short": "Tunji grew up in Ibadan, Nigeria, where a local basketball tournament at 17 opened a path to the University of Virginia. Just Help began as his way of opening that same door for children back home.",
       "bio": [
-        "I started playing basketball for fun at about 15, in my home town of Ibadan, in Oyo State, Nigeria. I practised whenever I could, and a local tournament put me in front of one of the best teams in the country. That led to the African Championship in Egypt and the Junior World Championship in Argentina at 17, where a coach spoke to high school coaches in the United States on my behalf. I was in America playing high school basketball that same year.",
+        "I started playing basketball for fun at about 15, in my home town of Ibadan, in Oyo State, Nigeria. I practiced whenever I could, and a local tournament put me in front of one of the best teams in the country. That led to the African Championship in Egypt and the Junior World Championship in Argentina at 17, where a coach spoke to high school coaches in the United States on my behalf. I was in America playing high school basketball that same year.",
         "I went on to play for the University of Virginia, where our team won the regular season championship in 2005-06 and reached the NCAA tournament more than once. I am beyond privileged to have played at and graduated from UVA.",
         "Today I am a father to two daughters, and when I think about their lives growing up in the United States I cannot help thinking how different mine would have been if nobody had been watching that first tournament. Just Help started as a basketball tournament in Ibadan so other kids would be seen. Listening to the families there showed us that a court is not enough when there is no clean water and the classroom has no roof. So we build those first.",
         "Charlottesville is home. The friends and relationships we have built in Virginia are the reason these projects exist, and we are excited to grow that circle far beyond Virginia. Just help."
@@ -52,12 +51,6 @@
       "where": "United States"
     },
     {
-      "name": "Eze Amos",
-      "title": "Advocacy Director and Photographer",
-      "where": "United States",
-      "photo": "eze-headshot.jpg"
-    },
-    {
       "name": "Olufemi Donald",
       "title": "Chief Engineer",
       "where": "Nigeria"
@@ -81,5 +74,8 @@
       "label": "Annual report",
       "url": null
     }
-  ]
+  ],
+  "founded": "2022-05",
+  "foundedLabel": "May 2022",
+  "photoCreditNote": "Photographs are credited to their photographer beneath each image."
 }

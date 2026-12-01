@@ -20,7 +20,7 @@ const work = [
     <div class="wrap hero-body">
       <div class="kicker">{org.tagline}</div>
       <h1>We show you the well.<br />Then we show you it still works.</h1>
-      <p class="lead">Just Help Africa is a 501(c)(3) run by two founders from Ibadan and Nairobi. Every project we have built since 2021 is on this site with its photos, its people and its cost. Fund the next one and watch it happen.</p>
+      <p class="lead">Just Help Africa is a 501(c)(3) run by two founders from Ibadan and Nairobi. Every project we have built since we formed in May 2022 is on this site with its photos, its people and its cost. Fund the next one and watch it happen.</p>
       <div class="actions">
         <a href={`${base}/fund`} class="btn">Fund a 2027 project</a>
         <a href={`${base}/projects`} class="btn ghost">See every project</a>
@@ -33,7 +33,7 @@ const work = [
       <div class="stat"><div class="l">People reached</div><div class="v">{fmt(totals.people)}+</div><div class="s">Sum of figures stated per project</div></div>
       <div class="stat"><div class="l">Solar boreholes</div><div class="v">{totals.boreholes}</div><div class="s">Clean water, running today</div></div>
       <div class="stat"><div class="l">School projects</div><div class="v">{totals.schools}</div><div class="s">Nigeria and Kenya</div></div>
-      <div class="stat"><div class="l">Years on the ground</div><div class="v">{totals.lastYear - totals.firstYear + 1}</div><div class="s">{totals.firstYear} to {totals.lastYear}, founders at every launch</div></div>
+      <div class="stat"><div class="l">Years on the ground</div><div class="v">{totals.lastYear - totals.firstYear + 1}</div><div class="s">Formed May 2022, founders at every launch</div></div>
     </div>
   </div>
 
@@ -60,7 +60,7 @@ const work = [
     <h2>The latest projects, finished and in use</h2>
     <p class="lead">Each card links to the full record: the story, the gallery, the source of every number, and the check-ins as they come in.</p>
     <div class="grid-3">{recent.map((p) => <ProjectCard p={p} />)}</div>
-    <p style="margin-top:20px"><a href={`${base}/projects`} class="btn ghost">All projects since 2021</a></p>
+    <p style="margin-top:20px"><a href={`${base}/projects`} class="btn ghost">All projects since 2022</a></p>
   </section>
 
   <section class="on-ink next">

@@ -8,7 +8,7 @@ const blocks = [
   { key: 'water', href: '/our-work/clean-water', img: 'solar-borehole-water-testing-arinkinkin-ibadan-2023.jpg', why: 'Water insecurity is a leading driver of school absence in sub-Saharan Africa, especially for girls. In some villages women and children spend six hours a day walking to a water source that is contaminated when they reach it.' },
   { key: 'education', href: '/our-work/education', img: 'araromi-aperin-school-aerial-before-renovation-2024.jpg', why: 'Many rural schools need structural repair, safe walkways, a first bathroom, desks, or a laboratory. We ask each school what it needs most, then provide as much of that list as we can.' },
   { key: 'health', href: '/our-work/healthcare', img: 'xt5f6698.jpg', why: 'Clean water prevents much illness, but not all of it. A community medical facility treats the rest close to home. It is Just Help\'s first health project, planned for 2027.' },
-  { key: 'youth', href: '/events/dreams-tournament', img: 'mg-4554.jpg', why: 'Just Help began as a basketball tournament in Ibadan. The Dreams Tournament still closes every project year, and it is where players get seen.' },
+  { key: 'youth', href: '/events/dreams-tournament', img: 'mg-4554.jpg', why: 'Just Help grew out of a basketball tournament in Ibadan. The Dreams Tournament still closes every project year, and it is where players get seen.' },
 ];
 ---
 <Base title="Our work">
@@ -25,7 +25,7 @@ const blocks = [
           <a class="block" href={`${base}${b.href}`} style={i % 2 ? 'direction:rtl' : ''}>
             {img && <Image src={img} alt={areas[b.key].label} class="photo-wide" width={1200} height={675} />}
             <div style="direction:ltr">
-              <span class="tag">{count(b.key)} {count(b.key) === 1 ? 'project' : 'projects'} since 2021</span>
+              <span class="tag">{count(b.key)} {count(b.key) === 1 ? 'project' : 'projects'} since 2022</span>
               <h2 style="margin-top:12px">{areas[b.key].label}</h2>
               <p style="margin-top:12px">{b.why}</p>
               <span class="btn ghost">Read more</span>

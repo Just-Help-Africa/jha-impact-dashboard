@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Gallery from '../../components/Gallery.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
-import { projects, completed, areas, photo, fmt, money, stageLabel, years, type Project } from '../../lib/data';
+import { projects, completed, areas, photo, photoCredit, fmt, money, stageLabel, years, type Project } from '../../lib/data';
 
 export function getStaticPaths() {
   const yearPages = years.map((y) => ({ params: { slug: String(y) }, props: { year: y } }));
@@ -45,9 +45,10 @@ const related = p ? completed.filter((q) => q.slug !== p.slug && (q.place === p.
     </section>
 
     {hero && (
-      <div class="wrap">
+      <figure class="wrap">
         <Image src={hero} alt={`${p.name}, ${p.place}, ${p.year}`} class="photo-wide" width={1800} height={1012} loading="eager" />
-      </div>
+        {photoCredit(p.hero) && <figcaption>Photo: {photoCredit(p.hero)}</figcaption>}
+      </figure>
     )}
 
     <section class="wrap-narrow">

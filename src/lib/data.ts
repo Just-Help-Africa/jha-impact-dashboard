@@ -39,6 +39,12 @@ export const areas = projectsJson.areas as Record<AreaKey, { label: string; plur
 export const projects = projectsJson.projects as Project[];
 export const rates = projectsJson.rates;
 export const asOf = projectsJson.asOf;
+export const firstYear: number = projectsJson.firstYear;
+export const milestones = projectsJson.milestones as { year: number; title: string; text: string }[];
+
+import photoIndex from '../assets/photos/index.json';
+const credits: Record<string, string | null> = Object.fromEntries(photoIndex.map((r: any) => [r.file, r.credit ?? null]));
+export const photoCredit = (name: string | null | undefined) => (name ? credits[name] || null : null);
 
 export const completed = projects.filter((p) => p.stage !== 'proposed' && p.stage !== 'funding');
 export const proposed = projects.filter((p) => p.stage === 'proposed' || p.stage === 'funding');
@@ -51,7 +57,7 @@ export const totals = {
   tournaments: completed.filter((p) => p.area === 'youth').length,
   communities: new Set(completed.filter((p) => p.area !== 'youth').map((p) => p.place)).size,
   countries: new Set(completed.map((p) => p.country)).size,
-  firstYear: Math.min(...completed.map((p) => p.year)),
+  firstYear: projectsJson.firstYear as number,
   lastYear: Math.max(...completed.map((p) => p.year)),
 };
 

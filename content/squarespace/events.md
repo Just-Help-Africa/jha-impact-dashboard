@@ -95,7 +95,7 @@ Thursday, May 8, 2025
 
 Common House
 
-Join us for a special gathering hosted by members Tunji Soroye, Zikki Munyao, and Eze Amos to learn more about the vital work of Just Help Africa, a grassroots nonprofit advancing clean water access and education in Sub-Saharan Africa.
+Join us for a special gathering hosted by members Tunji Soroye and Zikki Munyao to learn more about the vital work of Just Help Africa, a grassroots nonprofit advancing clean water access and education in Sub-Saharan Africa.
 
 With active projects in Kenya and Nigeria, Just Help Africa is building wells and strengthening schools in rural communities—creating sustainable environments where children and families can thrive. Come enjoy a drink, hear stories from the field, and take part in an open conversation about how we can collectively support this work.
 
