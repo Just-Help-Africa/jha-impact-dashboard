@@ -38,7 +38,7 @@ Redirects are permanent (301). The event with the random slug is the only URL wh
 
 ## Facts learned that change the plan
 
-- **Kenya is already live, not future.** The site names a lab project at Mbaikini Girls' High School in Wamunyu, Kenya, with a visit in 2024 and a launch referenced in 2025. The v1 dashboard says "all in Ibadan, Nigeria so far", which is wrong. Kenya needs its own project records and map pins.
+- **Kenya is already live, not future.** The site names a lab project at Mbaikini Girls' High School in Wamunyu, Kenya, with the lab finished in 2024 and a dining facility completed in August 2025 (per the founders). The v1 dashboard says "all in Ibadan, Nigeria so far", which is wrong. Kenya needs its own project records and map pins.
 - **The Dreams Tournament dates from 2021**, at Lekan Salami Stadium, Ibadan, with 30 to 40 players; a female athletes' day was added in the second year. The dashboard starts the youth programme at 2024.
 - **Events are a real programme.** Annual charity golf tournament (2024 Glenmore, 2026 Old Trail), donor dinners, a Common House gathering. The 2026 golf page states the 2026 goal: new wells and "more than double our educational impact".
 - **Arinkinkin people-served figure conflicts.** The 2023 projects page says a community of over 10,000; the water wells page says over 7,000 villagers. The new site needs one number with a source.

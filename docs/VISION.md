@@ -4,7 +4,7 @@
 
 ## 1. What we are building, in one paragraph
 
-Just Help Africa (JHA) is a 501(c)(3) founded by two children of Africa: Tunji Soroye, who grew up in Ibadan, Nigeria and played his way from a local tournament to the University of Virginia, and Zikki Munyao, who came to the US from Kenya, served in the US Army and has built teams and nonprofits since. Since 2021 JHA has run the Dreams basketball tournament in Ibadan; since 2023 it has put solar boreholes, renovated classrooms and school supplies into communities around Ibadan, and a science lab into Mbaikini Girls' High School in Wamunyu, Kenya, with the founders on the ground at every launch. The new justhelpafrica.org turns that record into the organisation's core asset: a public, running ledger that shows every project funded, what it cost, who it reached, and whether it is still working, and that lets a donor fund the *next* well, school or clinic directly and watch it happen. The site replaces Squarespace, keeps the black-and-white identity and the Squarespace typefaces, and lets photography carry the colour.
+Just Help Africa (JHA) is a 501(c)(3) founded by two children of Africa: Tunji Soroye, who grew up in Ibadan, Nigeria and played his way from a local tournament to the University of Virginia, and Zikki Munyao, who came to the US from Kenya, served in the US Army and has built teams and nonprofits since. Since 2021 JHA has run the Dreams basketball tournament in Ibadan; since 2023 it has put solar boreholes, renovated classrooms and school supplies into communities around Ibadan, and a science lab (2024) and dining facility (2025) into Mbaikini Girls' High School in Wamunyu, Kenya, with the founders on the ground at every launch. The new justhelpafrica.org turns that record into the organisation's core asset: a public, running ledger that shows every project funded, what it cost, who it reached, and whether it is still working, and that lets a donor fund the *next* well, school or clinic directly and watch it happen. The site replaces Squarespace, keeps the black-and-white identity and the Squarespace typefaces, and lets photography carry the colour.
 
 The thesis: **a small nonprofit that shows its work beats a large one that describes it.** Trust is the product. Projects are the proof.
 
@@ -112,7 +112,7 @@ Principle: a two-founder organisation should not run servers. Everything below i
 2. The processor under the Squarespace donation block (Stripe or PayPal, visible in Squarespace commerce settings), and an export of 2023 to 2026 donations.
 3. EIN, 501(c)(3) determination letter, latest Form 990, board members.
 4. Cost of each completed project (even approximate) so the gift translator uses real rates.
-5. 2026 projects completed or underway, with photos. The Kenya lab project: year, cost, pupils, photos.
+5. 2026 projects completed or underway, with photos. Mbaikini Girls' High School: cost and pupils for the lab (2024) and the dining facility (August 2025), plus photos of the dining facility.
 6. 2027 targets and budgets: Well 1, Well 2, the school, the medical facility; locations if known.
 7. GPS points for every completed project.
 8. Who owns the domain registration and the Squarespace account.

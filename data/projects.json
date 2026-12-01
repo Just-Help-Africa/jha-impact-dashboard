@@ -1,12 +1,34 @@
 {
   "asOf": "2026-12-01",
   "areas": {
-    "water": { "label": "Clean water", "plural": "Clean water projects", "icon": "drop" },
-    "education": { "label": "Education", "plural": "Education projects", "icon": "book" },
-    "youth": { "label": "Youth", "plural": "Youth programmes", "icon": "ball" },
-    "health": { "label": "Healthcare", "plural": "Health projects", "icon": "cross" }
+    "water": {
+      "label": "Clean water",
+      "plural": "Clean water projects",
+      "icon": "drop"
+    },
+    "education": {
+      "label": "Education",
+      "plural": "Education projects",
+      "icon": "book"
+    },
+    "youth": {
+      "label": "Youth",
+      "plural": "Youth programmes",
+      "icon": "ball"
+    },
+    "health": {
+      "label": "Healthcare",
+      "plural": "Health projects",
+      "icon": "cross"
+    }
   },
-  "stages": ["proposed", "funding", "in-progress", "launched", "verified"],
+  "stages": [
+    "proposed",
+    "funding",
+    "in-progress",
+    "launched",
+    "verified"
+  ],
   "projects": [
     {
       "slug": "dreams-tournament-2021",
@@ -16,8 +38,10 @@
       "name": "The first Dreams Tournament",
       "place": "Lekan Salami Stadium, Ibadan",
       "country": "Nigeria",
-      "lat": 7.3775, "lng": 3.947,
-      "people": 40, "peopleNote": "30 to 40 players, plus spectators",
+      "lat": 7.3775,
+      "lng": 3.947,
+      "people": 40,
+      "peopleNote": "30 to 40 players, plus spectators",
       "cost": null,
       "summary": "Just Help's first project: a two-day basketball tournament giving players in Ibadan organised games, coaching and a chance to be seen.",
       "story": [
@@ -26,7 +50,15 @@
         "At times the arena was packed. Every spectator walked away with something."
       ],
       "hero": "mg-4554.jpg",
-      "photos": ["mg-5844.jpg", "mg-3571.jpg", "mg-4903.jpg", "mg-5154.jpg", "mg-4013.jpg", "mg-5247.jpg", "mg-5241.jpg"],
+      "photos": [
+        "mg-5844.jpg",
+        "mg-3571.jpg",
+        "mg-4903.jpg",
+        "mg-5154.jpg",
+        "mg-4013.jpg",
+        "mg-5247.jpg",
+        "mg-5241.jpg"
+      ],
       "photoNote": "Photos from the Dreams Tournament page; year of each photo not stated.",
       "source": "https://www.justhelpafrica.org/dreams-tournament",
       "checkins": []
@@ -39,8 +71,10 @@
       "name": "Dreams Tournament, second year",
       "place": "Ibadan",
       "country": "Nigeria",
-      "lat": 7.3775, "lng": 3.947,
-      "people": null, "peopleNote": "not stated",
+      "lat": 7.3775,
+      "lng": 3.947,
+      "people": null,
+      "peopleNote": "not stated",
       "cost": null,
       "summary": "The second annual tournament added a day for female athletes to showcase their talent.",
       "story": [
@@ -60,8 +94,10 @@
       "name": "Arinkinkin Village solar borehole",
       "place": "Arinkinkin Village, Ibadan",
       "country": "Nigeria",
-      "lat": 7.52, "lng": 3.98,
-      "people": 10000, "peopleNote": "community of over 10,000 (the water wells page says over 7,000)",
+      "lat": 7.52,
+      "lng": 3.98,
+      "people": 10000,
+      "peopleNote": "community of over 10,000 (the water wells page says over 7,000)",
       "cost": null,
       "summary": "A community that drew water from a seasonally contaminated river now has a solar-powered borehole with safe drinking water.",
       "story": [
@@ -70,7 +106,27 @@
         "It cannot be overstated what a difference this well makes."
       ],
       "hero": "solar-borehole-water-testing-arinkinkin-ibadan-2023.jpg",
-      "photos": ["arinkinkin-water-project-before.jpg", "dji-0560.jpg", "dji-0566.jpg", "dsc-0086.jpg", "dsc-0090.jpg", "dsc-0116.jpg", "dsc-0844.jpg", "xt5f5969.jpg", "xt5f6013.jpg", "xt5f6032.jpg", "xt5f6079.jpg", "xt5f6186.jpg", "xt5f6202.jpg", "xt5f6252-2a.jpg", "dsc-0864.jpg", "dsc-0476.jpg", "photo-2023-01-23-13-29-23.jpg", "photo-2023-01-14-08-52-14-2.jpg", "photo-2023-01-12-07-55-12.jpg"],
+      "photos": [
+        "arinkinkin-water-project-before.jpg",
+        "dji-0560.jpg",
+        "dji-0566.jpg",
+        "dsc-0086.jpg",
+        "dsc-0090.jpg",
+        "dsc-0116.jpg",
+        "dsc-0844.jpg",
+        "xt5f5969.jpg",
+        "xt5f6013.jpg",
+        "xt5f6032.jpg",
+        "xt5f6079.jpg",
+        "xt5f6186.jpg",
+        "xt5f6202.jpg",
+        "xt5f6252-2a.jpg",
+        "dsc-0864.jpg",
+        "dsc-0476.jpg",
+        "photo-2023-01-23-13-29-23.jpg",
+        "photo-2023-01-14-08-52-14-2.jpg",
+        "photo-2023-01-12-07-55-12.jpg"
+      ],
       "source": "https://www.justhelpafrica.org/jah-2023-projects",
       "checkins": []
     },
@@ -82,8 +138,10 @@
       "name": "I.M.G Primary School, Eleta: school supplies",
       "place": "Eleta, Ibadan",
       "country": "Nigeria",
-      "lat": 7.36, "lng": 3.92,
-      "people": 400, "peopleNote": "over 400 pupils",
+      "lat": 7.36,
+      "lng": 3.92,
+      "people": 400,
+      "peopleNote": "over 400 pupils",
       "cost": null,
       "summary": "Over 400 pupils received school bags, books, writing materials, sandals and other essentials.",
       "story": [
@@ -91,7 +149,15 @@
         "Supplies are the expected things, notebooks, pencils and textbooks, but we also count shoes for the walk to school as a necessary supply. We source as much as we can locally."
       ],
       "hero": "school-supplies-distribution-pupils-backpacks-img-primary-school-eleta-2023-05.jpg",
-      "photos": ["dsc-0341.jpg", "dsc-0547.jpg", "dsc-0567.jpg", "photo-895eab69.jpg", "photo-91f68cee.jpg", "photo-40f71c5f.jpg", "photo-d2623642.jpg"],
+      "photos": [
+        "dsc-0341.jpg",
+        "dsc-0547.jpg",
+        "dsc-0567.jpg",
+        "photo-895eab69.jpg",
+        "photo-91f68cee.jpg",
+        "photo-40f71c5f.jpg",
+        "photo-d2623642.jpg"
+      ],
       "photoNote": "Gallery split between the two 2023 projects by hand; re-sort as needed.",
       "source": "https://www.justhelpafrica.org/jah-2023-projects",
       "checkins": []
@@ -104,8 +170,10 @@
       "name": "Amurire Village solar borehole",
       "place": "Amurire Village, Ibadan",
       "country": "Nigeria",
-      "lat": 7.47, "lng": 3.85,
-      "people": 15000, "peopleNote": "about 15,000 residents",
+      "lat": 7.47,
+      "lng": 3.85,
+      "people": 15000,
+      "peopleNote": "about 15,000 residents",
       "cost": null,
       "summary": "A village of about 15,000 facing severe water shortages gained a lasting clean-water source, with a handwashing station.",
       "story": [
@@ -113,7 +181,24 @@
         "The 2024 outreach in Amurire brought renewed hope: clean water to save lives, and education restored at the school next door."
       ],
       "hero": "clean-water-solar-borehole-amurire-village-community-celebration-2024.jpg",
-      "photos": ["clean-water-solar-borehole-amurire-village-just-help-team-2024.jpg", "clean-water-solar-borehole-amurire-village-handwashing-2024.jpg", "xt5f8863.jpg", "xt5f8689.jpg", "xt5f8892.jpg", "xt5f8949.jpg", "xt5f8960.jpg", "xt5f8992.jpg", "xt5f9092.jpg", "xt5f9147.jpg", "xt5f9204.jpg", "xt5f9238.jpg", "xt5f9253.jpg", "xt5f9311.jpg", "xt5f9332.jpg", "xt5f9377.jpg"],
+      "photos": [
+        "clean-water-solar-borehole-amurire-village-just-help-team-2024.jpg",
+        "clean-water-solar-borehole-amurire-village-handwashing-2024.jpg",
+        "xt5f8863.jpg",
+        "xt5f8689.jpg",
+        "xt5f8892.jpg",
+        "xt5f8949.jpg",
+        "xt5f8960.jpg",
+        "xt5f8992.jpg",
+        "xt5f9092.jpg",
+        "xt5f9147.jpg",
+        "xt5f9204.jpg",
+        "xt5f9238.jpg",
+        "xt5f9253.jpg",
+        "xt5f9311.jpg",
+        "xt5f9332.jpg",
+        "xt5f9377.jpg"
+      ],
       "source": "https://www.justhelpafrica.org/jah-2024-projects",
       "checkins": []
     },
@@ -125,8 +210,10 @@
       "name": "Community Grammar School, Araromi Aperin: two classrooms rebuilt",
       "place": "Araromi Aperin, Ibadan",
       "country": "Nigeria",
-      "lat": 7.33, "lng": 3.95,
-      "people": 350, "peopleNote": "about 350 students, plus teachers",
+      "lat": 7.33,
+      "lng": 3.95,
+      "people": 350,
+      "peopleNote": "about 350 students, plus teachers",
       "cost": null,
       "summary": "Storms had left classrooms roofless with trees growing through them. Two were rebuilt into safe learning space.",
       "story": [
@@ -134,7 +221,18 @@
         "The needs were overwhelming. With the resources available in 2024, Just Help renovated two classrooms, creating a safe and functional learning space for students and teachers, and made a promise to come back."
       ],
       "hero": "araromi-aperin-school-aerial-before-renovation-2024.jpg",
-      "photos": ["classroom-renovation-araromi-aperin-before-2024.jpg", "xt5f8489.jpg", "xt5f8381.jpg", "xt5f8413.jpg", "xt5f8201.jpg", "xt5f5973-enhanced-nr.jpg", "xt5f6084.jpg", "xt5f6467.jpg", "xt5f8002.jpg", "xt5f8009.jpg"],
+      "photos": [
+        "classroom-renovation-araromi-aperin-before-2024.jpg",
+        "xt5f8489.jpg",
+        "xt5f8381.jpg",
+        "xt5f8413.jpg",
+        "xt5f8201.jpg",
+        "xt5f5973-enhanced-nr.jpg",
+        "xt5f6084.jpg",
+        "xt5f6467.jpg",
+        "xt5f8002.jpg",
+        "xt5f8009.jpg"
+      ],
       "source": "https://www.justhelpafrica.org/jah-2024-projects",
       "checkins": []
     },
@@ -146,8 +244,10 @@
       "name": "Dreams Tournament 2024",
       "place": "Ibadan",
       "country": "Nigeria",
-      "lat": 7.3775, "lng": 3.947,
-      "people": null, "peopleNote": "not stated",
+      "lat": 7.3775,
+      "lng": 3.947,
+      "people": null,
+      "peopleNote": "not stated",
       "cost": null,
       "summary": "The annual tournament that closes each year's projects: a celebration of community, progress and hope.",
       "story": [
@@ -160,6 +260,34 @@
       "checkins": []
     },
     {
+      "slug": "mbaikini-girls-lab-2024",
+      "year": 2024,
+      "area": "education",
+      "stage": "launched",
+      "name": "Mbaikini Girls' High School science lab",
+      "place": "Wamunyu, Machakos County",
+      "country": "Kenya",
+      "lat": -1.42,
+      "lng": 37.53,
+      "people": null,
+      "peopleNote": "not stated",
+      "cost": null,
+      "summary": "Just Help's first project in Kenya: a science laboratory so students at Mbaikini Girls' High School can complete the practical work their graduation depends on.",
+      "story": [
+        "Mbaikini Girls' High School sits in Wamunyu, Machakos County, close to Zikki's family home. When Just Help visited in 2024 and asked the teachers what the school needed most, the answer was a laboratory: without one, students could not complete the practical science work their graduation depends on.",
+        "The lab was finished in 2024, Just Help's first project in Kenya and the start of the organisation's work in Zikki's home country. Just Help returned the following year to build the school's dining facility."
+      ],
+      "note": "Pupils served and cost to be confirmed by the founders.",
+      "hero": "whatsapp-image-2025-03-03-at-17-01-07-283-29.jpg",
+      "photos": [
+        "photo-2024-07-08-09-54-59-3.jpg",
+        "photo-2024-07-08-09-54-47.jpg",
+        "screen-shot-2025-03-10-at-7-21-00-pm.jpg"
+      ],
+      "source": "https://www.justhelpafrica.org/projects",
+      "checkins": []
+    },
+    {
       "slug": "araromi-aperin-renovation-2025",
       "year": 2025,
       "area": "education",
@@ -167,8 +295,10 @@
       "name": "Community Grammar School, Araromi Aperin: full renovation",
       "place": "Araromi Aperin, Ibadan",
       "country": "Nigeria",
-      "lat": 7.33, "lng": 3.95,
-      "people": null, "peopleNote": "whole school; enrolment not stated (about 350 in 2024)",
+      "lat": 7.33,
+      "lng": 3.95,
+      "people": null,
+      "peopleNote": "whole school; enrolment not stated (about 350 in 2024)",
       "cost": null,
       "summary": "The promise kept: renovated and new classrooms, new toilets, a teachers' lounge and new chemistry and physics laboratories.",
       "story": [
@@ -176,7 +306,20 @@
         "What was a severely damaged and unsafe structure is now a place of learning, dignity and opportunity. Children who once learned in unsafe conditions have an environment that supports growth and curiosity, laying the foundation for a more promising future."
       ],
       "hero": "renovated-school-building-community-grammar-school-araromi-aperin-2025.jpg",
-      "photos": ["aerial-view-community-grammar-school-renovation-araromi-aperin-2025.jpg", "community-grammar-school-students-staff-renovation-completion-2025.jpg", "school-toilet-facility-renovation-araromi-aperin-2025.jpg", "classroom-renovation-community-grammar-school-araromi-aperin-before-2024.jpg", "xt5f5822.jpg", "xt5f5836.jpg", "xt5f5774.jpg", "xt5f8262.jpg", "xt5f7475.jpg", "xt5f7534.jpg", "xt5f7298.jpg", "photo-img-3575.jpg"],
+      "photos": [
+        "aerial-view-community-grammar-school-renovation-araromi-aperin-2025.jpg",
+        "community-grammar-school-students-staff-renovation-completion-2025.jpg",
+        "school-toilet-facility-renovation-araromi-aperin-2025.jpg",
+        "classroom-renovation-community-grammar-school-araromi-aperin-before-2024.jpg",
+        "xt5f5822.jpg",
+        "xt5f5836.jpg",
+        "xt5f5774.jpg",
+        "xt5f8262.jpg",
+        "xt5f7475.jpg",
+        "xt5f7534.jpg",
+        "xt5f7298.jpg",
+        "photo-img-3575.jpg"
+      ],
       "source": "https://www.justhelpafrica.org/jah-2025-projects",
       "checkins": []
     },
@@ -188,8 +331,10 @@
       "name": "Lana Village solar borehole",
       "place": "Lana Village, near Amurire",
       "country": "Nigeria",
-      "lat": 7.49, "lng": 3.82,
-      "people": 10000, "peopleNote": "nearly 10,000 residents",
+      "lat": 7.49,
+      "lng": 3.82,
+      "people": 10000,
+      "peopleNote": "nearly 10,000 residents",
       "cost": null,
       "summary": "A solar-powered borehole bringing reliable clean water to a neighbouring community of nearly 10,000.",
       "story": [
@@ -197,30 +342,26 @@
         "This sustainable solution will significantly improve health outcomes, reduce water scarcity and support daily life for families in the community."
       ],
       "hero": "children-clean-water-solar-borehole-lana-village-2025.jpg",
-      "photos": ["community-engagement-clean-water-project-lana-village-2025.jpg", "xt5f6698.jpg", "xt5f6710.jpg", "xt5f6814.jpg", "clean-drinking-water-lana-village-solar-borehole-impact-2025.jpg", "solar-borehole-water-flow-lana-village-2025.jpg", "clean-water-solar-borehole-lana-village-community-address-2025.jpg", "xt5f6594.jpg", "dscf8737.jpg", "dscf8734.jpg", "dscf8779.jpg", "dscf8783.jpg", "dscf8791.jpg", "dscf8805.jpg", "dscf8813.jpg", "dscf8759.jpg", "dscf8795.jpg"],
-      "source": "https://www.justhelpafrica.org/jah-2025-projects",
-      "checkins": []
-    },
-    {
-      "slug": "mbaikini-girls-lab-2025",
-      "year": 2025,
-      "area": "education",
-      "stage": "launched",
-      "name": "Mbaikini Girls' High School science lab",
-      "place": "Wamunyu, Machakos County",
-      "country": "Kenya",
-      "lat": -1.42, "lng": 37.53,
-      "people": null, "peopleNote": "not stated",
-      "cost": null,
-      "summary": "Just Help's first project in Kenya: a laboratory to help students at Mbaikini Girls' High School reach graduation.",
-      "story": [
-        "Just Help visited Mbaikini Girls' High School in Wamunyu, Kenya, in 2024, meeting students and teachers and listening to what the school needed most. The answer was a laboratory: without one, students cannot complete the practical science work their graduation depends on.",
-        "The lab was launched in 2025, Just Help's first project in Kenya and the start of the organisation's work in Zikki's home country."
+      "photos": [
+        "community-engagement-clean-water-project-lana-village-2025.jpg",
+        "xt5f6698.jpg",
+        "xt5f6710.jpg",
+        "xt5f6814.jpg",
+        "clean-drinking-water-lana-village-solar-borehole-impact-2025.jpg",
+        "solar-borehole-water-flow-lana-village-2025.jpg",
+        "clean-water-solar-borehole-lana-village-community-address-2025.jpg",
+        "xt5f6594.jpg",
+        "dscf8737.jpg",
+        "dscf8734.jpg",
+        "dscf8779.jpg",
+        "dscf8783.jpg",
+        "dscf8791.jpg",
+        "dscf8805.jpg",
+        "dscf8813.jpg",
+        "dscf8759.jpg",
+        "dscf8795.jpg"
       ],
-      "note": "Year, pupils and cost to be confirmed by the founders; the site records a 2024 visit and a 2025 launch.",
-      "hero": "whatsapp-image-2025-03-03-at-17-01-07-283-29.jpg",
-      "photos": ["photo-2024-07-08-09-54-59-3.jpg", "photo-2024-07-08-09-54-47.jpg", "screen-shot-2025-03-10-at-7-21-00-pm.jpg"],
-      "source": "https://www.justhelpafrica.org/projects",
+      "source": "https://www.justhelpafrica.org/jah-2025-projects",
       "checkins": []
     },
     {
@@ -231,8 +372,10 @@
       "name": "Dreams Tournament 2025",
       "place": "Ibadan",
       "country": "Nigeria",
-      "lat": 7.3775, "lng": 3.947,
-      "people": null, "peopleNote": "not stated",
+      "lat": 7.3775,
+      "lng": 3.947,
+      "people": null,
+      "peopleNote": "not stated",
       "cost": null,
       "summary": "Competition and celebration of community progress, bringing young people together at the close of the 2025 projects.",
       "story": [
@@ -244,6 +387,31 @@
       "checkins": []
     },
     {
+      "slug": "mbaikini-girls-dining-2025",
+      "year": 2025,
+      "area": "education",
+      "stage": "launched",
+      "name": "Mbaikini Girls' High School dining facility",
+      "place": "Wamunyu, Machakos County",
+      "country": "Kenya",
+      "lat": -1.42,
+      "lng": 37.53,
+      "people": null,
+      "peopleNote": "whole school; enrolment not stated",
+      "cost": null,
+      "summary": "Completed in August 2025: a dining facility for the school where Just Help built its first Kenyan project, the science lab, the year before.",
+      "story": [
+        "A year after the science lab, Just Help came back to Mbaikini Girls' High School. The next need on the school's list was somewhere for the students to eat: a dining facility, completed in August 2025.",
+        "Returning to the same school is the Just Help model. A first project earns trust; the second is built on what the school already knows we will deliver. Wamunyu is close to Zikki's family home, which is why Kenya's first two projects are here."
+      ],
+      "note": "Photos, cost and pupils served to be added by the founders.",
+      "hero": null,
+      "photos": [],
+      "source": null,
+      "checkins": [],
+      "completedOn": "2025-08"
+    },
+    {
       "slug": "well-one-2027",
       "year": 2027,
       "area": "water",
@@ -251,9 +419,13 @@
       "name": "2027 solar borehole, community one",
       "place": "To be selected with local leaders",
       "country": "Nigeria",
-      "lat": null, "lng": null,
-      "people": null, "peopleNote": "target community of around 10,000",
-      "cost": null, "budget": null, "raised": 0,
+      "lat": null,
+      "lng": null,
+      "people": null,
+      "peopleNote": "target community of around 10,000",
+      "cost": null,
+      "budget": null,
+      "raised": 0,
       "summary": "The first of two wells planned for 2027: a solar-powered borehole, a handwashing station, and a trained local caretaker.",
       "story": [
         "Every Just Help well follows the same pattern: a community chosen with local leaders, a solar-powered pump that works without the grid, a handwashing station, and training so the community services the panel, pump and plumbing itself. Then we come back at twelve months to check the water is still flowing."
@@ -271,9 +443,13 @@
       "name": "2027 solar borehole, community two",
       "place": "To be selected with local leaders",
       "country": "Nigeria",
-      "lat": null, "lng": null,
-      "people": null, "peopleNote": "target community of around 10,000",
-      "cost": null, "budget": null, "raised": 0,
+      "lat": null,
+      "lng": null,
+      "people": null,
+      "peopleNote": "target community of around 10,000",
+      "cost": null,
+      "budget": null,
+      "raised": 0,
       "summary": "The second 2027 well. Fund it whole and it carries your name on the plaque and on this page.",
       "story": [
         "A second community, the same proven design. Corporate and family donors who fund a whole well receive dated launch photos, the cost breakdown, and the twelve-month check-in on this page."
@@ -291,9 +467,13 @@
       "name": "2027 school project",
       "place": "To be selected with the school",
       "country": "Nigeria",
-      "lat": null, "lng": null,
-      "people": null, "peopleNote": "not yet set",
-      "cost": null, "budget": null, "raised": 0,
+      "lat": null,
+      "lng": null,
+      "people": null,
+      "peopleNote": "not yet set",
+      "cost": null,
+      "budget": null,
+      "raised": 0,
       "summary": "One school rebuilt or equipped in 2027. We ask the teachers what they need most, then provide as much of that list as we can.",
       "story": [
         "Our approach to schools is simple: we ask the community what they need the most, and we find a way to provide as much of that list as we can. Sometimes that is roof repairs or safe walkways. Sometimes it is desks, a first bathroom, or a laboratory."
@@ -311,9 +491,13 @@
       "name": "2027 medical facility",
       "place": "To be selected with the community",
       "country": "Nigeria",
-      "lat": null, "lng": null,
-      "people": null, "peopleNote": "not yet set",
-      "cost": null, "budget": null, "raised": 0,
+      "lat": null,
+      "lng": null,
+      "people": null,
+      "peopleNote": "not yet set",
+      "cost": null,
+      "budget": null,
+      "raised": 0,
       "summary": "Just Help's first healthcare project. Clean water cut the illness; a clinic closes the loop.",
       "story": [
         "Water came first because it changes health, time and school attendance at once. Schools came next because the time freed goes to learning. Healthcare is the third leg: a community facility so the illnesses that water alone cannot prevent are treated close to home. Scope is being defined with the community and the Nigeria team."
@@ -325,8 +509,23 @@
     }
   ],
   "rates": [
-    { "label": "people with clean water", "perPerson": 4, "area": "water", "placeholder": true },
-    { "label": "pupils with school supplies", "perPerson": 25, "area": "education", "placeholder": true },
-    { "label": "students in a renovated classroom", "perPerson": 60, "area": "education", "placeholder": true }
+    {
+      "label": "people with clean water",
+      "perPerson": 4,
+      "area": "water",
+      "placeholder": true
+    },
+    {
+      "label": "pupils with school supplies",
+      "perPerson": 25,
+      "area": "education",
+      "placeholder": true
+    },
+    {
+      "label": "students in a renovated classroom",
+      "perPerson": 60,
+      "area": "education",
+      "placeholder": true
+    }
   ]
 }
