@@ -4,7 +4,7 @@
 
 ## 1. What we are building, in one paragraph
 
-Just Help Africa (JHA) is a 501(c)(3) founded by two children of Africa: Tunji, who grew up in the Nigerian communities the first projects serve, and a co-founder from Kenya. Since 2023 JHA has put solar boreholes, renovated classrooms and school supplies into communities around Ibadan, Nigeria, with the founders on the ground at every launch. The new justhelpafrica.org turns that record into the organisation's core asset: a public, running ledger that shows every project funded, what it cost, who it reached, and whether it is still working, and that lets a donor fund the *next* well, school or clinic directly and watch it happen. The site replaces Squarespace, keeps the black-and-white identity and the Squarespace typefaces, and lets photography carry the colour.
+Just Help Africa (JHA) is a 501(c)(3) founded by two children of Africa: Tunji Soroye, who grew up in Ibadan, Nigeria and played his way from a local tournament to the University of Virginia, and Zikki Munyao, who came to the US from Kenya, served in the US Army and has built teams and nonprofits since. Since 2021 JHA has run the Dreams basketball tournament in Ibadan; since 2023 it has put solar boreholes, renovated classrooms and school supplies into communities around Ibadan, and a science lab into Mbaikini Girls' High School in Wamunyu, Kenya, with the founders on the ground at every launch. The new justhelpafrica.org turns that record into the organisation's core asset: a public, running ledger that shows every project funded, what it cost, who it reached, and whether it is still working, and that lets a donor fund the *next* well, school or clinic directly and watch it happen. The site replaces Squarespace, keeps the black-and-white identity and the Squarespace typefaces, and lets photography carry the colour.
 
 The thesis: **a small nonprofit that shows its work beats a large one that describes it.** Trust is the product. Projects are the proof.
 
@@ -60,24 +60,25 @@ justhelpafrica.org
 ├── Home            Mission, one running total, the three focus areas, the next projects to fund
 ├── Our work
 │   ├── Clean water     Why, how a solar borehole works, every well, the 12-month check-ins
-│   ├── Education       Why, every school, pupils reached
+│   ├── Education       Why, every school in Nigeria and Kenya, pupils reached
 │   └── Healthcare      New for 2027: the case, the plan, the first clinic
 ├── Projects        The ledger. Filter by year (2023 to 2026) and area. One page per project.
 ├── Fund a project  The 2027 marketplace: Well 1, Well 2, a school, a medical facility, each with target, raised, place and plan
 ├── Impact          The dashboard (this repo today), rebuilt in black and white
 ├── Stories         Founders' story, community voices, field notes from launch trips
-├── Events          Basketball tournament, launch trips, donor gatherings
+├── Events          Dreams Tournament, annual golf tournament, donor dinners, launch trips
+├── Store           Merchandise and golf registration, if kept (decision needed)
 ├── About           Team, board, 501(c)(3) documents, financials, policies, FAQ
 └── Donate          One form: one-time or monthly, choose a project or "where most needed", honour gift
 ```
 
-Existing Squarespace URLs (for example `/jah-2024-projects`) get permanent redirects to the new project pages so nothing linked anywhere breaks.
+Every existing Squarespace URL gets a permanent redirect; the full map is in `docs/CONTENT-INVENTORY.md`. There is no blog to migrate. The project write-ups, events, bios, programme pages and 139 photographs are the migration.
 
 ## 5. Design direction
 
 - **Black and white only.** Ink on paper. No brand accent colour. The current dashboard's lime and the four area colours go; area is shown by an icon and a label.
 - **Photography is the colour.** Full-bleed, unretouched field photos (Eze Amos). Every project card leads with a photo.
-- **Squarespace typefaces, kept.** Confirm the exact family names from the current site's CSS (the dashboard currently stands in with Lilita One and Nunito) and self-host the licensed files or their closest open equivalents.
+- **The typefaces, kept.** Cubano for headings, buttons and the wordmark; Fenwick at weight 300 for body. Both are Adobe Fonts served today through Squarespace, so the new site needs its own licence (see `docs/STYLE.md`). The logo is never retyped.
 - **Numbers are large and sourced.** Every statistic carries a footnote link. Where a figure is not published, the page says "not stated" rather than estimating.
 - **Simple, fast, honest.** No carousels, no stock imagery, no pop-ups. One call to action per screen.
 
@@ -107,16 +108,20 @@ Principle: a two-founder organisation should not run servers. Everything below i
 
 ## 8. Decisions and facts needed from the founders
 
-1. Exact Squarespace font names (heading and body) and whether the licence allows self-hosting.
-2. The payment processor behind the current Donate page, and whether 2023 to 2026 donation totals can be exported.
+1. Fonts: Adobe Fonts subscription or buy Cubano and Fenwick web licences outright (see `docs/STYLE.md`).
+2. The processor under the Squarespace donation block (Stripe or PayPal, visible in Squarespace commerce settings), and an export of 2023 to 2026 donations.
 3. EIN, 501(c)(3) determination letter, latest Form 990, board members.
 4. Cost of each completed project (even approximate) so the gift translator uses real rates.
-5. 2026 projects completed or underway, with photos.
+5. 2026 projects completed or underway, with photos. The Kenya lab project: year, cost, pupils, photos.
 6. 2027 targets and budgets: Well 1, Well 2, the school, the medical facility; locations if known.
 7. GPS points for every completed project.
 8. Who owns the domain registration and the Squarespace account.
 9. Newsletter tool in use and roughly how many subscribers.
 10. Photo rights: confirmation that Eze Amos's photographs may be used across the new site.
+11. Arinkinkin: 7,000 or 10,000 people (the site says both).
+12. Zikki's title: Philanthropy Director or Managing Director (the site says both).
+13. Keep the store? Keep golf registration online, and through which processor?
+14. The founding partners list for the home page.
 
 ## 9. What success looks like in twelve months
 

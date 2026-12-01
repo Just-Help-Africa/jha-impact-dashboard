@@ -1,0 +1,76 @@
+---
+source: https://www.justhelpafrica.org/terms-privacy
+fetched: 2026-12-01
+---
+
+## Terms & Privacy
+
+Just Help is committed to protecting your privacy and being transparent about how this website operates. This page explains how we handle information, donations, and your use of our site.
+
+###
+
+Donations and Payments
+
+All donations made through this website are voluntary and non-refundable.
+
+Donations are processed securely through third-party payment providers. Just Help does not store or have access to your full payment details.
+
+Funds contributed are used to support our programs, including clean water access, education, and community development. When you select a specific fund, we make every effort to allocate your donation accordingly. If needs change, funds may be redirected to similar impact areas to ensure effective use.
+
+###
+
+Privacy and Personal Information
+
+We collect only the information necessary to process donations and communicate with supporters. This may include your name, email address, donation amount, and payment confirmation details.
+
+We do not sell, rent, or trade your personal information.
+
+Your information is used only to:
+
+Process your donation
+
+Send receipts or confirmations
+
+Share updates if you choose to receive them
+
+You may unsubscribe from communications at any time.
+
+###
+
+Cookies and Website Analytics
+
+This website may use cookies or basic analytics tools to understand site usage and improve performance.
+
+These tools do not collect personally identifiable information and are used solely to improve the donor experience.
+
+###
+
+Third-Party Services
+
+We use trusted third-party services for payments, forms, and website hosting. These providers have their own privacy policies and security practices.
+
+Just Help is not responsible for the privacy practices of external websites linked from this site.
+
+###
+
+Intellectual Property
+
+All content on this website, including text, images, and branding, belongs to Just Help unless otherwise stated.
+
+You may not reuse or reproduce content without written permission.
+
+###
+
+Changes to These Terms
+
+We may update this page occasionally to reflect operational or legal changes.
+
+The most current version will always be available on this website.
+
+###
+
+Contact
+
+If you have questions about donations, privacy, or how your information is used, please contact us through the website.
+
+## See Your Impact
