@@ -1,34 +1,26 @@
 ---
 import Base from '../layouts/Base.astro';
-import { org, proposed, areas } from '../lib/data';
+import DonateWidget from '../components/DonateWidget';
+import { org, giving, stripeLinks, stripeReady } from '../lib/data';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 <Base title="Donate">
   <section class="wrap-narrow">
     <div class="kicker">Donate</div>
     <h1>Turn your gift into clean water, a classroom, a clinic.</h1>
-    <p class="lead">Your donation funds clean water systems, school support and long-term solutions in communities that need them most. Secure donations. Full transparency. Real impact.</p>
+    <p class="lead">Pick the project, pick the amount, and watch it move from proposed to verified on this site. Secure donations. Full transparency. Real impact.</p>
   </section>
 
   <section class="wrap-narrow" style="padding-top:0">
-    <div class="card">
-      <h3>Where should your gift go?</h3>
-      <div class="choices" id="choices">
-        <label><input type="radio" name="project" value="" checked /> Where it is needed most</label>
-        {proposed.map((p) => <label><input type="radio" name="project" value={p.slug} /> {areas[p.area].label}: {p.name}</label>)}
-      </div>
-      <h3 style="margin-top:24px">How much?</h3>
-      <div class="amounts">{[25, 50, 100, 250, 500, 1000].map((v) => <button type="button" class="btn ghost" data-v={v}>${v.toLocaleString()}</button>)}</div>
-      <p class="small muted" style="margin:14px 0 0">One-time, monthly, quarterly or annual, with the option to cover the 3% processing fee. Gifts are processed on the existing secure donation page while the new giving platform is being connected; the project you chose is passed along in the note.</p>
-      <p style="margin-top:18px"><a class="btn" id="go" href={org.donateUrl}>Continue to secure donation</a></p>
-    </div>
+    <DonateWidget client:load funds={giving.funds} frequencies={giving.frequencies} presets={giving.presets} links={stripeLinks.links} fallbackUrl={org.donateUrl} contactEmail={org.email} />
+    {stripeReady && stripeLinks.mode === 'test' && <p class="small muted" style="margin-top:10px">Stripe is in test mode: no real charges are made.</p>}
   </section>
 
   <section class="wrap-narrow">
     <h2>What you get back</h2>
     <ul class="back">
       <li><b>A receipt with the EIN</b>, immediately. Just Help is a 501(c)(3); gifts are tax-deductible to the extent allowed by law.</li>
-      <li><b>The project page.</b> Your gift lands on this site as a borehole, a classroom, a child with clean water, and you can watch it move from proposed to verified.</li>
+      <li><b>The project page.</b> Your gift lands on this site as a borehole, a classroom, a child with clean water. Totals update nightly.</li>
       <li><b>Occasional updates.</b> Launch photos, costs and check-ins, sent when there is something real to show.</li>
     </ul>
     <h2 style="margin-top:32px">Other ways to give</h2>
@@ -39,24 +31,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <li><b>Shop.</b> Tees, hats and more at the <a href={org.storeUrl}>Just Help store</a>.</li>
     </ul>
   </section>
-
-  <script>
-    const go = document.getElementById('go') as HTMLAnchorElement;
-    const baseUrl = go.href;
-    const params = new URLSearchParams(location.search);
-    const pre = params.get('project');
-    if (pre) { const r = document.querySelector<HTMLInputElement>(`input[value="${pre}"]`); if (r) r.checked = true; }
-    let amount = 0;
-    const update = () => { const proj = (document.querySelector<HTMLInputElement>('input[name=project]:checked')?.value) || ''; const u = new URL(baseUrl); if (proj) u.hash = `project=${proj}${amount ? `&amount=${amount}` : ''}`; go.href = u.toString(); };
-    document.querySelectorAll<HTMLInputElement>('input[name=project]').forEach((i) => i.addEventListener('change', update));
-    document.querySelectorAll<HTMLButtonElement>('.amounts button').forEach((b) => b.addEventListener('click', () => { amount = +b.dataset.v!; document.querySelectorAll('.amounts button').forEach((x) => x.classList.add('ghost')); b.classList.remove('ghost'); update(); }));
-    update();
-  </script>
 </Base>
 
 <style>
-  .choices { display: grid; gap: 8px; margin-top: 12px; }
-  .choices label { display: flex; gap: 10px; align-items: center; cursor: pointer; }
-  .amounts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
   .back { padding-left: 20px; display: grid; gap: 10px; }
 </style>

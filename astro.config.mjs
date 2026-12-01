@@ -1,4 +1,5 @@
 import { defineConfig } from 'astro/config';
+import react from '@astrojs/react';
 
 // SITE_BASE is '/jha-impact-dashboard' while the site is served from the
 // GitHub Pages project URL, and '/' once the custom domain is attached.
@@ -37,4 +38,5 @@ export default defineConfig({
   trailingSlash: 'ignore',
   redirects: prefixedRedirects,
   build: { format: 'directory' },
+  integrations: [react()],
 });

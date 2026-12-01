@@ -1,0 +1,26 @@
+.dw { background: var(--white); border: 1px solid var(--ink-20); border-radius: var(--radius); padding: 24px; display: grid; gap: 24px; }
+.dw-group { border: 0; padding: 0; margin: 0; min-width: 0; }
+.dw-legend { font-family: var(--font-heading); font-size: 1.05rem; padding: 0; margin-bottom: 12px; }
+.dw-funds { display: grid; gap: 8px; }
+.dw-fund { display: grid; grid-template-columns: 20px 1fr; column-gap: 12px; align-items: start; border: 1px solid var(--ink-20); border-radius: var(--radius); padding: 12px 14px; cursor: pointer; }
+.dw-fund.on { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.dw-fund input { margin: 4px 0 0; accent-color: #000; }
+.dw-fund-label { font-weight: 700; }
+.dw-fund-desc { grid-column: 2; font-size: 0.85rem; color: var(--ink-60); }
+.dw-seg { display: inline-flex; border: 1px solid var(--ink); border-radius: 999px; overflow: hidden; }
+.dw-seg button, .dw-amounts button { font-family: var(--font-body); font-weight: 400; font-size: 0.95rem; background: var(--white); color: var(--ink); border: 0; padding: 10px 18px; cursor: pointer; }
+.dw-seg button.on, .dw-amounts button.on { background: var(--ink); color: var(--white); }
+.dw-seg button:disabled { opacity: 0.35; cursor: not-allowed; }
+.dw-amounts { display: flex; flex-wrap: wrap; gap: 8px; }
+.dw-amounts button { border: 1px solid var(--ink); border-radius: 999px; }
+.dw-custom { display: flex; align-items: center; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.dw-custom span:first-child { font-family: var(--font-heading); font-size: 1.3rem; }
+.dw-custom input { font: inherit; font-size: 1.2rem; width: 140px; padding: 8px 10px; border: 1px solid var(--ink); border-radius: var(--radius); }
+.dw-hint { font-size: 0.8rem; color: var(--ink-60); flex-basis: 100%; }
+.dw-summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; border-top: 2px solid var(--ink); padding-top: 18px; }
+.dw-summary-amt { font-family: var(--font-heading); font-size: 2rem; line-height: 1; }
+.dw-summary-amt small { font-family: var(--font-body); font-size: 0.9rem; color: var(--ink-60); }
+.dw-summary-to { font-size: 0.9rem; color: var(--ink-60); margin-top: 4px; }
+.dw .btn.disabled { opacity: 0.4; pointer-events: none; }
+.dw-fine { font-size: 0.8rem; color: var(--ink-60); margin: 0; }
+@media (max-width: 520px) { .dw { padding: 16px; } .dw-summary .btn { width: 100%; text-align: center; } }

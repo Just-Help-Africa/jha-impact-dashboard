@@ -1,0 +1,31 @@
+name: Sync donation totals from Stripe
+on:
+  schedule:
+    - cron: '23 6 * * *'   # nightly, 06:23 UTC
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: stripe-sync
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Sum gifts per fund
+        env:
+          STRIPE_SYNC_KEY: ${{ secrets.STRIPE_SYNC_KEY }}
+        run: |
+          if [ -z "$STRIPE_SYNC_KEY" ]; then echo "STRIPE_SYNC_KEY secret not set; skipping"; exit 0; fi
+          node scripts/stripe-sync.mjs
+      - name: Commit if totals changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- data/raised.json; then echo "No change"; exit 0; fi
+          git add data/raised.json
+          git commit -m "Update donation totals from Stripe"
+          git push

@@ -2,6 +2,9 @@ import projectsJson from '../../data/projects.json';
 import orgJson from '../../data/org.json';
 import eventsJson from '../../data/events.json';
 import goalsJson from '../../data/goals.json';
+import givingJson from '../../data/giving.json';
+import stripeLinksJson from '../../data/stripe-links.json';
+import raisedJson from '../../data/raised.json';
 import type { ImageMetadata } from 'astro';
 
 export type AreaKey = 'water' | 'education' | 'youth' | 'health';
@@ -36,7 +39,18 @@ export const org = orgJson;
 export const events = eventsJson;
 export const goals = goalsJson;
 export const areas = projectsJson.areas as Record<AreaKey, { label: string; plural: string; icon: string }>;
-export const projects = projectsJson.projects as Project[];
+
+// Giving configuration, Stripe payment links and nightly totals.
+export const giving = givingJson;
+export const stripeLinks = stripeLinksJson as { mode: string | null; generatedAt: string | null; siteUrl: string | null; links: Record<string, string> };
+export const raised = raisedJson as { updatedAt: string | null; mode: string | null; totals: Record<string, { amount: number; gifts: number; donors: number }> };
+export const stripeReady = Object.keys(stripeLinks.links).length > 0;
+
+// Projects, with raised totals merged from the nightly Stripe sync (amounts in dollars).
+export const projects = (projectsJson.projects as Project[]).map((p) => {
+  const t = raised.totals[p.slug];
+  return t ? { ...p, raised: Math.round(t.amount / 100), gifts: t.gifts, donors: t.donors } : p;
+}) as (Project & { gifts?: number; donors?: number })[];
 export const rates = projectsJson.rates;
 export const asOf = projectsJson.asOf;
 export const firstYear: number = projectsJson.firstYear;

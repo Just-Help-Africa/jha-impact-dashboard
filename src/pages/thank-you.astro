@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import { giving, org } from '../lib/data';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Base title="Thank you">
+  <section class="wrap-narrow">
+    <div class="kicker">Thank you</div>
+    <h1>You just helped.</h1>
+    <p class="lead" id="line">Your gift is in. A receipt is on its way to your inbox.</p>
+    <p id="project-line" class="muted" hidden></p>
+    <p style="margin-top:24px">
+      <a class="btn" id="project-btn" href={`${base}/projects`}>See the projects</a>
+      <a class="btn ghost" href={`${base}/`}>Home</a>
+    </p>
+    <p class="small muted" style="margin-top:28px">Totals on this site update nightly. Questions about your gift: <a href={`mailto:${org.email}`}>{org.email}</a>.</p>
+  </section>
+  <script define:vars={{ funds: giving.funds, base }}>
+    const q = new URLSearchParams(location.search);
+    const slug = q.get('project');
+    const fund = funds.find((f) => f.slug === slug);
+    if (fund && fund.project) {
+      const line = document.getElementById('project-line');
+      line.textContent = `Your gift goes to ${fund.label}. It shows on that project's page as the total updates, and you'll get the launch photos when it's built.`;
+      line.hidden = false;
+      const btn = document.getElementById('project-btn');
+      btn.textContent = 'See your project';
+      btn.href = `${base}/projects/${fund.project}`;
+    }
+  </script>
+</Base>
