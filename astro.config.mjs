@@ -27,10 +27,14 @@ const redirects = {
   '/terms-privacy': '/terms',
 };
 
+// Redirect targets need the base prefix too while the site lives under the project URL.
+const prefix = base.replace(/\/$/, '');
+const prefixedRedirects = Object.fromEntries(Object.entries(redirects).map(([from, to]) => [from, prefix + to]));
+
 export default defineConfig({
   site: 'https://www.justhelpafrica.org',
   base,
   trailingSlash: 'ignore',
-  redirects,
+  redirects: prefixedRedirects,
   build: { format: 'directory' },
 });
