@@ -5,6 +5,7 @@ import goalsJson from '../../data/goals.json';
 import givingJson from '../../data/giving.json';
 import stripeLinksJson from '../../data/stripe-links.json';
 import raisedJson from '../../data/raised.json';
+import videosJson from '../../data/videos.json';
 import type { ImageMetadata } from 'astro';
 
 export type AreaKey = 'water' | 'education' | 'youth' | 'health';
@@ -33,6 +34,9 @@ export interface Project {
   photoNote?: string;
   source: string | null;
   checkins: { date: string; note: string; photo?: string }[];
+  needs?: string[];
+  paysFor?: string[];
+  videos?: string[];
 }
 
 export const org = orgJson;
@@ -45,6 +49,15 @@ export const giving = givingJson;
 export const stripeLinks = stripeLinksJson as { mode: string | null; generatedAt: string | null; siteUrl: string | null; links: Record<string, string> };
 export const raised = raisedJson as { updatedAt: string | null; mode: string | null; totals: Record<string, { amount: number; gifts: number; donors: number }> };
 export const stripeReady = Object.keys(stripeLinks.links).length > 0;
+export const videos = videosJson as { intro: string; videos: { title: string; date?: string; url: string; project?: string; note?: string }[] };
+export const social = (org as any).social as Record<string, string | null>;
+export const socialLinks = Object.entries(social).filter(([, v]) => v) as [string, string][];
+
+// Absolute URL for a page, for sharing and link previews.
+// While the site is served from the GitHub Pages project URL the origin is github.io; after cutover it is the custom domain.
+const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
+export const siteUrl: string = import.meta.env.PUBLIC_SITE_URL || (basePath ? 'https://just-help-africa.github.io' : 'https://www.justhelpafrica.org');
+export const absolute = (path: string) => siteUrl + basePath + path;
 
 // Projects, with raised totals merged from the nightly Stripe sync (amounts in dollars).
 export const projects = (projectsJson.projects as Project[]).map((p) => {

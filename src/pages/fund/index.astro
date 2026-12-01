@@ -4,11 +4,11 @@ import Base from '../../layouts/Base.astro';
 import { proposed, goals, areas, photo, money, org } from '../../lib/data';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
-<Base title="Fund a project">
+<Base title="Upcoming projects">
   <section class="wrap">
-    <div class="kicker">Fund a project · {goals.year}</div>
+    <div class="kicker">Upcoming projects · {goals.year}</div>
     <h1>Pick the well. Watch it get built.</h1>
-    <p class="lead">{goals.intro}</p>
+    <p class="lead">{goals.intro} Each project has its own page with photos from the village, what the community needs and what a donation pays for. Send that link to anyone deciding whether to support it.</p>
     <div class="grid-3">
       {goals.areas.map((a) => (
         <div class="stat"><div class="l">{a.label}</div><div class="v">{a.target} <small style="font-family:var(--font-body);font-size:0.9rem;font-weight:400">{a.unit}</small></div><div class="s">{a.note}</div></div>
@@ -29,12 +29,17 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
               <h2 style="margin-top:10px;text-transform:none;font-size:1.5rem">{p.name}</h2>
               <div class="meta">{p.place} · {p.country} · {p.peopleNote}</div>
               <p style="margin-top:12px">{p.summary}</p>
-              <div class="row"><span>Raised</span><span>{p.budget ? `${money(p.raised || 0)} of ${money(p.budget)}` : 'Budget to be published before fundraising opens'}</span></div>
-              <div class="bar"><i style={`width:${pct}%`}></i></div>
+              {p.paysFor?.length ? <p class="small muted" style="margin:0">Pays for: {p.paysFor.slice(0, 3).join(', ').toLowerCase()}{p.paysFor.length > 3 ? ', and more' : ''}.</p> : null}
+              {p.budget ? (
+                <>
+                  <div class="row"><span>Raised</span><span>{money(p.raised || 0)} of {money(p.budget)}</span></div>
+                  <div class="bar"><i style={`width:${pct}%`}></i></div>
+                </>
+              ) : null}
               <div class="actions">
-                <a class="btn" href={`${base}/donate?project=${p.slug}`}>Give toward this</a>
-                <a class="btn ghost" href={`${base}/contact?subject=${encodeURIComponent('Funding ' + p.name)}`}>Fund it whole</a>
-                <a class="small" href={`${base}/projects/${p.slug}`}>Full record →</a>
+                <a class="btn" href={`${base}/projects/${p.slug}`}>See the project</a>
+                <a class="btn ghost" href={`${base}/donate?project=${p.slug}`}>Give toward this</a>
+                <a class="small" href={`${base}/contact?subject=${encodeURIComponent('Funding ' + p.name)}`}>Fund it whole →</a>
               </div>
             </div>
           </article>
@@ -47,7 +52,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <h2>How funding a project works</h2>
     <ol class="how">
       <li><b>Give toward a project</b> at any amount, or <b>fund it whole</b> as a company, a family or a group. Whole-project funders are named on the plaque and on the project page, if they wish.</li>
-      <li><b>Progress shows here.</b> The bar fills as gifts arrive. Once the new payment processor is connected, totals update nightly without anyone touching the site.</li>
+      <li><b>Progress shows here.</b> Once a project's budget is set, a bar fills as gifts arrive, updated nightly without anyone touching the site.</li>
       <li><b>You get the proof.</b> Dated launch photos, the cost breakdown, and the twelve-month check-in, on the project page and in your inbox.</li>
       <li><b>Tax receipt.</b> Just Help is a 501(c)(3). Every gift gets a receipt with the EIN on it.</li>
     </ol>

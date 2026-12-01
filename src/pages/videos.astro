@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import Video from '../components/Video.astro';
+import { videos, projects, fmtDate, social } from '../lib/data';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const list = [...videos.videos].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+const projectName = (slug?: string) => projects.find((p) => p.slug === slug)?.name;
+---
+<Base title="Field videos">
+  <section class="wrap">
+    <div class="kicker">Field videos</div>
+    <h1>See it for yourself</h1>
+    <p class="lead">{videos.intro.split('. Upload')[0]}.</p>
+  </section>
+  <section class="wrap" style="padding-top:0">
+    {list.length === 0 ? (
+      <div class="card">
+        <h3>First videos coming soon</h3>
+        <p class="small muted" style="margin:8px 0 0">Launch-day footage and village visits will appear here. In the meantime, the latest is on <a href={social.instagram}>Instagram</a>.</p>
+      </div>
+    ) : (
+      <div class="grid-2">
+        {list.map((v) => (
+          <figure>
+            <Video url={v.url} title={v.title} />
+            <figcaption>
+              <b>{v.title}</b>{v.date && <span class="meta"> · {fmtDate(v.date)}</span>}
+              {v.project && projectName(v.project) && <span class="meta"> · <a href={`${base}/projects/${v.project}`}>{projectName(v.project)}</a></span>}
+              {v.note && <div class="small muted">{v.note}</div>}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    )}
+  </section>
+</Base>

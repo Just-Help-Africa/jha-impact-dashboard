@@ -22,7 +22,7 @@ const img = photo(p.hero);
     <div class="ppl">{p.people ? fmt(p.people) : '—'}<small>{p.people ? 'people served' : p.peopleNote}</small></div>
     <p class="small" style="margin:0">{p.summary}</p>
     <div class="row small muted" style="margin-top:auto;padding-top:8px">
-      <span>{p.cost ? 'Cost ' + fmt(p.cost) : 'Cost not yet published'}</span>
+      <span>{p.cost ? 'Cost ' + fmt(p.cost) : p.stage === 'proposed' ? 'Looking for funders' : 'Finished and in use'}</span>
       <span class="tag">{stageLabel[p.stage]}</span>
     </div>
   </div>

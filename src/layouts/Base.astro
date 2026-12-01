@@ -2,14 +2,21 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { org } from '../lib/data';
+import { getImage } from 'astro:assets';
+import { org, photo, siteUrl } from '../lib/data';
 
 interface Props {
   title: string;
   description?: string;
   dark?: boolean;
+  /** Photo file name for the link preview (Open Graph) image. */
+  image?: string | null;
 }
-const { title, description = 'Just Help Africa is a 501(c)(3) delivering clean water, safe schools and healthcare in Nigeria and Kenya. Every project, its cost and who it reached, published here.', dark = false } = Astro.props;
+const { title, description = 'Just Help Africa is a 501(c)(3) delivering clean water, safe schools and healthcare in Nigeria and Kenya. Every project and who it reached, published here.', dark = false, image = 'children-clean-water-solar-borehole-lana-village-2025.jpg' } = Astro.props;
+const ogSrc = photo(image);
+const og = ogSrc ? await getImage({ src: ogSrc, width: 1200, height: 630, fit: 'cover', format: 'jpeg' }) : null;
+const ogUrl = og ? siteUrl + og.src : null;
+const canonical = siteUrl + Astro.url.pathname;
 const fullTitle = title === 'Home' ? org.name : `${title} | ${org.name}`;
 // Cubano and Fenwick come from an Adobe Fonts web project. Set PUBLIC_ADOBE_FONTS_KIT to its kit id.
 const kit = import.meta.env.PUBLIC_ADOBE_FONTS_KIT;
@@ -25,6 +32,16 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={org.name} />
+    <meta property="og:url" content={canonical} />
+    <link rel="canonical" href={canonical} />
+    {ogUrl && <meta property="og:image" content={ogUrl} />}
+    {ogUrl && <meta property="og:image:width" content="1200" />}
+    {ogUrl && <meta property="og:image:height" content="630" />}
+    <meta name="twitter:card" content={ogUrl ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    {ogUrl && <meta name="twitter:image" content={ogUrl} />}
     <link rel="icon" href={`${base}/favicon.png`} />
     {kit ? (
       <link rel="stylesheet" href={`https://use.typekit.net/${kit}.css`} />

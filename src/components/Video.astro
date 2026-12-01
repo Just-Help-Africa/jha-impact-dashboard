@@ -1,0 +1,21 @@
+---
+// Embeds a video by URL: YouTube, Vimeo, a direct .mp4, or a link card for anything else (Instagram, Facebook).
+interface Props { url: string; title: string; }
+const { url, title } = Astro.props;
+const yt = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|live\/)|youtu\.be\/)([\w-]{6,})/);
+const vimeo = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+const mp4 = /\.(mp4|webm|mov)(\?|$)/i.test(url);
+const embed = yt ? `https://www.youtube-nocookie.com/embed/${yt[1]}` : vimeo ? `https://player.vimeo.com/video/${vimeo[1]}` : null;
+---
+{embed ? (
+  <div class="video"><iframe src={embed} title={title} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+) : mp4 ? (
+  <div class="video"><video src={url} controls preload="metadata" title={title}></video></div>
+) : (
+  <a class="card linkcard" href={url} target="_blank" rel="noopener"><span class="tag">Video</span><h3 style="margin-top:8px">{title}</h3><span class="meta">{url.replace(/^https?:\/\/(www\.)?/, '').split('/')[0]} ↗</span></a>
+)}
+<style>
+  .video { aspect-ratio: 16 / 9; background: var(--ink); border-radius: var(--radius); overflow: hidden; }
+  .video iframe, .video video { width: 100%; height: 100%; border: 0; display: block; }
+  .linkcard { display: block; text-decoration: none; }
+</style>

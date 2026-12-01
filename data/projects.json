@@ -72,7 +72,8 @@
         "photo-2023-01-12-07-55-12.jpg"
       ],
       "source": "https://www.justhelpafrica.org/jah-2023-projects",
-      "checkins": []
+      "checkins": [],
+      "videos": []
     },
     {
       "slug": "eleta-school-supplies-2023",
@@ -104,7 +105,8 @@
       ],
       "photoNote": "Gallery split between the two 2023 projects by hand; re-sort as needed.",
       "source": "https://www.justhelpafrica.org/jah-2023-projects",
-      "checkins": []
+      "checkins": [],
+      "videos": []
     },
     {
       "slug": "amurire-borehole-2024",
@@ -144,7 +146,8 @@
         "xt5f9377.jpg"
       ],
       "source": "https://www.justhelpafrica.org/jah-2024-projects",
-      "checkins": []
+      "checkins": [],
+      "videos": []
     },
     {
       "slug": "araromi-aperin-classrooms-2024",
@@ -178,7 +181,8 @@
         "xt5f8009.jpg"
       ],
       "source": "https://www.justhelpafrica.org/jah-2024-projects",
-      "checkins": []
+      "checkins": [],
+      "videos": []
     },
     {
       "slug": "dreams-tournament-2024",
@@ -210,7 +214,8 @@
       ],
       "source": "https://www.justhelpafrica.org/jah-2024-projects",
       "checkins": [],
-      "photoNote": "Photos from the Dreams Tournament gallery; the year of each photo is not stated."
+      "photoNote": "Photos from the Dreams Tournament gallery; the year of each photo is not stated.",
+      "videos": []
     },
     {
       "slug": "mbaikini-girls-lab-2024",
@@ -238,7 +243,8 @@
         "screen-shot-2025-03-10-at-7-21-00-pm.jpg"
       ],
       "source": "https://www.justhelpafrica.org/projects",
-      "checkins": []
+      "checkins": [],
+      "videos": []
     },
     {
       "slug": "araromi-aperin-renovation-2025",
@@ -274,7 +280,8 @@
         "photo-img-3575.jpg"
       ],
       "source": "https://www.justhelpafrica.org/jah-2025-projects",
-      "checkins": []
+      "checkins": [],
+      "videos": []
     },
     {
       "slug": "lana-borehole-2025",
@@ -315,7 +322,8 @@
         "dscf8795.jpg"
       ],
       "source": "https://www.justhelpafrica.org/jah-2025-projects",
-      "checkins": []
+      "checkins": [],
+      "videos": []
     },
     {
       "slug": "dreams-tournament-2025",
@@ -337,7 +345,8 @@
       "hero": "mg-5154.jpg",
       "photos": [],
       "source": "https://www.justhelpafrica.org/jah-2025-projects",
-      "checkins": []
+      "checkins": [],
+      "videos": []
     },
     {
       "slug": "mbaikini-girls-dining-2025",
@@ -362,7 +371,8 @@
       "photos": [],
       "source": null,
       "checkins": [],
-      "completedOn": "2025-08"
+      "completedOn": "2025-08",
+      "videos": []
     },
     {
       "slug": "well-one-2027",
@@ -386,7 +396,21 @@
       "hero": "solar-borehole-water-flow-lana-village-2025.jpg",
       "photos": [],
       "source": null,
-      "checkins": []
+      "checkins": [],
+      "videos": [],
+      "needs": [
+        "A reliable source of clean water within the village; families currently walk to a seasonal stream",
+        "Fewer cases of water-borne illness among children",
+        "A water point the community can maintain itself"
+      ],
+      "paysFor": [
+        "Borehole drilling and casing",
+        "Solar panels, pump and storage tank",
+        "Tap stand and handwashing station",
+        "Caretaker training and a first-year repair fund",
+        "The twelve-month check-in visit"
+      ],
+      "note": "Draft, to be confirmed with the community before fundraising opens. Photos from the village will be added as they arrive."
     },
     {
       "slug": "well-two-2027",
@@ -410,7 +434,21 @@
       "hero": "clean-drinking-water-lana-village-solar-borehole-impact-2025.jpg",
       "photos": [],
       "source": null,
-      "checkins": []
+      "checkins": [],
+      "videos": [],
+      "needs": [
+        "Clean water close to homes so children, especially girls, can get to school on time",
+        "An end to buying water from vendors in the dry season",
+        "Local ownership of the water point"
+      ],
+      "paysFor": [
+        "Borehole drilling and casing",
+        "Solar panels, pump and storage tank",
+        "Tap stand and handwashing station",
+        "Caretaker training and a first-year repair fund",
+        "A plaque naming the funder, if wished"
+      ],
+      "note": "Draft, to be confirmed with the community before fundraising opens. Photos from the village will be added as they arrive."
     },
     {
       "slug": "school-2027",
@@ -434,7 +472,21 @@
       "hero": "aerial-view-community-grammar-school-renovation-araromi-aperin-2025.jpg",
       "photos": [],
       "source": null,
-      "checkins": []
+      "checkins": [],
+      "videos": [],
+      "needs": [
+        "Classrooms that are safe in the rainy season",
+        "Desks and benches for every pupil",
+        "Toilets and a water point on the school grounds",
+        "Textbooks, exercise books and shoes for the walk to school"
+      ],
+      "paysFor": [
+        "Roofing, walls and floors for the classrooms the school names first",
+        "Desks and benches",
+        "Toilet block",
+        "Supplies for every pupil at opening"
+      ],
+      "note": "Draft, to be confirmed with the community before fundraising opens. Photos from the village will be added as they arrive."
     },
     {
       "slug": "medical-facility-2027",
@@ -458,7 +510,20 @@
       "hero": "xt5f6698.jpg",
       "photos": [],
       "source": null,
-      "checkins": []
+      "checkins": [],
+      "videos": [],
+      "needs": [
+        "Basic care close to home: today the nearest clinic is hours away",
+        "Safe maternal and child health services",
+        "Treatment for the illnesses clean water alone cannot prevent"
+      ],
+      "paysFor": [
+        "Construction or renovation of the facility building",
+        "Basic equipment and furnishings",
+        "Initial medicines and supplies",
+        "Training and a hand-over plan with the local health authority"
+      ],
+      "note": "Draft, to be confirmed with the community before fundraising opens. Photos from the village will be added as they arrive."
     }
   ],
   "rates": [

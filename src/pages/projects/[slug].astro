@@ -3,7 +3,9 @@ import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Gallery from '../../components/Gallery.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
-import { projects, completed, areas, photo, photoCredit, fmt, money, stageLabel, years, type Project } from '../../lib/data';
+import Share from '../../components/Share.astro';
+import Video from '../../components/Video.astro';
+import { projects, completed, areas, photo, photoCredit, fmt, money, stageLabel, years, absolute, type Project } from '../../lib/data';
 
 export function getStaticPaths() {
   const yearPages = years.map((y) => ({ params: { slug: String(y) }, props: { year: y } }));
@@ -18,6 +20,8 @@ const hero = p ? photo(p.hero) : undefined;
 const stages = ['proposed', 'funding', 'in-progress', 'launched', 'verified'] as const;
 const stageIdx = p ? stages.indexOf(p.stage) : -1;
 const related = p ? completed.filter((q) => q.slug !== p.slug && (q.place === p.place || q.area === p.area)).slice(0, 3) : [];
+const upcoming = p ? p.stage === 'proposed' || p.stage === 'funding' : false;
+const pageUrl = p ? absolute(`/projects/${p.slug}`) : '';
 ---
 {year && (
   <Base title={`${year} projects`}>
@@ -31,17 +35,27 @@ const related = p ? completed.filter((q) => q.slug !== p.slug && (q.place === p.
 )}
 
 {p && (
-  <Base title={p.name} description={p.summary}>
+  <Base title={p.name} description={p.summary} image={p.hero}>
     <section class="wrap head">
-      <div class="crumbs meta"><a href={`${base}/projects`}>Projects</a> / <a href={`${base}/projects/${p.year}`}>{p.year}</a> / {areas[p.area].label}</div>
+      <div class="crumbs meta">{upcoming ? <a href={`${base}/fund`}>Upcoming projects</a> : <><a href={`${base}/projects`}>Projects</a> / <a href={`${base}/projects/${p.year}`}>{p.year}</a></>} / {areas[p.area].label}</div>
       <h1>{p.name}</h1>
       <p class="lead">{p.summary}</p>
       <div class="facts">
         <div class="stat"><div class="l">Where</div><div class="v" style="font-size:1.3rem">{p.place}</div><div class="s">{p.country}</div></div>
-        <div class="stat"><div class="l">People served</div><div class="v">{p.people ? fmt(p.people) : '—'}</div><div class="s">{p.peopleNote}</div></div>
-        <div class="stat"><div class="l">Cost</div><div class="v">{p.cost ? money(p.cost) : '—'}</div><div class="s">{p.cost ? 'Total project cost' : 'Not yet published'}</div></div>
-        <div class="stat"><div class="l">Year</div><div class="v">{p.year}</div><div class="s">{areas[p.area].label}</div></div>
+        <div class="stat"><div class="l">{upcoming ? 'Who it serves' : 'People served'}</div><div class="v">{p.people ? fmt(p.people) : '—'}</div><div class="s">{p.peopleNote}</div></div>
+        {p.cost ? (
+          <div class="stat"><div class="l">Cost</div><div class="v">{money(p.cost)}</div><div class="s">Total project cost</div></div>
+        ) : (
+          <div class="stat"><div class="l">Stage</div><div class="v" style="font-size:1.3rem">{stageLabel[p.stage]}</div><div class="s">{upcoming ? 'Looking for funders' : 'Finished and in use'}</div></div>
+        )}
+        <div class="stat"><div class="l">{upcoming ? 'Planned for' : 'Year'}</div><div class="v">{p.year}</div><div class="s">{areas[p.area].label}</div></div>
       </div>
+      {upcoming && (
+        <p class="actions">
+          <a class="btn" href={`${base}/donate?project=${p.slug}`}>Give toward this project</a>
+          <a class="btn ghost" href={`${base}/contact?subject=${encodeURIComponent('Funding ' + p.name)}`}>Fund it whole</a>
+        </p>
+      )}
     </section>
 
     {hero && (
@@ -62,10 +76,36 @@ const related = p ? completed.filter((q) => q.slug !== p.slug && (q.place === p.
     </section>
 
     <section class="wrap-narrow story">
-      <div class="kicker">The story</div>
+      <div class="kicker">{upcoming ? 'The plan' : 'The story'}</div>
       {p.story.map((para) => <p>{para}</p>)}
-      {p.note && <p class="small muted"><b>Note:</b> {p.note}</p>}
+      {p.note && <p class="small muted"><b>Note:</b>{" "}{p.note}</p>}
     </section>
+
+    {(p.needs?.length || p.paysFor?.length) ? (
+      <section class="wrap">
+        <div class="grid-2">
+          {p.needs?.length ? (
+            <div class="card">
+              <div class="kicker">What the community needs</div>
+              <ul class="list">{p.needs.map((n) => <li>{n}</li>)}</ul>
+            </div>
+          ) : null}
+          {p.paysFor?.length ? (
+            <div class="card">
+              <div class="kicker">What your donation pays for</div>
+              <ul class="list">{p.paysFor.map((n) => <li>{n}</li>)}</ul>
+            </div>
+          ) : null}
+        </div>
+      </section>
+    ) : null}
+
+    {p.videos?.length ? (
+      <section class="wrap">
+        <div class="kicker">Video</div>
+        <div class="grid-2">{p.videos.map((v) => <Video url={v} title={p.name} />)}</div>
+      </section>
+    ) : null}
 
     {p.photos.length > 0 && (
       <section class="wrap">
@@ -83,6 +123,11 @@ const related = p ? completed.filter((q) => q.slug !== p.slug && (q.place === p.
       ) : (
         <ul>{p.checkins.map((c) => <li><b>{c.date}</b> {c.note}</li>)}</ul>
       )}
+    </section>
+
+    <section class="wrap-narrow">
+      <div class="kicker">Send this to someone</div>
+      <Share url={pageUrl} title={`${p.name} · Just Help Africa`} text={p.summary} />
     </section>
 
     <section class="wrap-narrow">
@@ -114,5 +159,7 @@ const related = p ? completed.filter((q) => q.slug !== p.slug && (q.place === p.
   .stages li.done { border-color: var(--ink); color: var(--ink); }
   .stages li.now { font-weight: 700; }
   .story p { font-size: 1.05rem; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; margin: 0 0 8px; }
+  .list { padding-left: 20px; display: grid; gap: 8px; margin: 8px 0 0; }
   @media (max-width: 520px) { .stages li { font-size: 10px; } }
 </style>

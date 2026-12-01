@@ -1,7 +1,8 @@
 ---
 import { Image } from 'astro:assets';
 import logo from '../../brand/logo-white.png';
-import { org, asOf } from '../lib/data';
+import { org, asOf, socialLinks } from '../lib/data';
+const socialLabel: Record<string, string> = { instagram: 'Instagram', linkedin: 'LinkedIn', facebook: 'Facebook', youtube: 'YouTube', x: 'X' };
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 <footer class="on-ink">
@@ -10,7 +11,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <h2>When a little goes a long way, you just help.</h2>
       <div class="actions">
         <a href={`${base}/donate`} class="btn">Donate</a>
-        <a href={`${base}/fund`} class="btn ghost">Fund a project</a>
+        <a href={`${base}/fund`} class="btn ghost">Upcoming projects</a>
       </div>
     </div>
     <hr class="rule" />
@@ -25,7 +26,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <ul>
           <li><a href={`${base}/our-work`}>Our work</a></li>
           <li><a href={`${base}/projects`}>Every project</a></li>
+          <li><a href={`${base}/fund`}>Upcoming projects</a></li>
           <li><a href={`${base}/impact`}>Impact dashboard</a></li>
+          <li><a href={`${base}/videos`}>Field videos</a></li>
           <li><a href={`${base}/events`}>Events</a></li>
           <li><a href={org.storeUrl}>Just Help store</a></li>
         </ul>
@@ -42,7 +45,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <div>
         <h4>Follow</h4>
         <ul>
-          <li><a href={org.instagram}>Instagram</a></li>
+          {socialLinks.map(([k, url]) => <li><a href={url} rel="me noopener">{socialLabel[k] || k}</a></li>)}
           <li><a href={`mailto:${org.email}`}>{org.email}</a></li>
         </ul>
         <p class="small muted">Data on this site as of {asOf}. Every number links to its source or says "not stated".</p>

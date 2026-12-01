@@ -26,6 +26,8 @@ const redirects = {
   '/events/common-house-happy-hour': '/events/2025-common-house',
   '/events/donor-appreciation-dinner': '/events/2025-donor-dinner',
   '/terms-privacy': '/terms',
+  '/upcoming': '/fund',
+  '/upcoming-projects': '/fund',
 };
 
 // Redirect targets need the base prefix too while the site lives under the project URL.

@@ -1,0 +1,30 @@
+---
+// Share buttons for a page: LinkedIn, Facebook, X, WhatsApp, email, copy link.
+interface Props { url: string; title: string; text?: string; }
+const { url, title, text = '' } = Astro.props;
+const u = encodeURIComponent(url), t = encodeURIComponent(title), body = encodeURIComponent(`${text}\n\n${url}`);
+const items = [
+  ['LinkedIn', `https://www.linkedin.com/sharing/share-offsite/?url=${u}`],
+  ['Facebook', `https://www.facebook.com/sharer/sharer.php?u=${u}`],
+  ['X', `https://twitter.com/intent/tweet?url=${u}&text=${t}`],
+  ['WhatsApp', `https://wa.me/?text=${t}%20${u}`],
+  ['Email', `mailto:?subject=${t}&body=${body}`],
+];
+---
+<div class="share">
+  <span class="meta">Share</span>
+  {items.map(([label, href]) => <a href={href} target="_blank" rel="noopener">{label}</a>)}
+  <button type="button" data-copy={url}>Copy link</button>
+</div>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.share button[data-copy]').forEach((b) =>
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(b.dataset.copy!); b.textContent = 'Copied'; setTimeout(() => (b.textContent = 'Copy link'), 1500); } catch { prompt('Copy this link', b.dataset.copy); }
+    }),
+  );
+</script>
+<style>
+  .share { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .share a, .share button { font-family: var(--font-body); font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; border: 1px solid var(--ink); border-radius: 999px; padding: 6px 12px; background: var(--white); color: var(--ink); cursor: pointer; }
+  .share a:hover, .share button:hover { background: var(--ink); color: var(--white); }
+</style>

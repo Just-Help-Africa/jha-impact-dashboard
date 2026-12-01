@@ -120,8 +120,14 @@ const srcRows = [...completed].sort((a, b) => a.year - b.year);
         <a class="card goal" href={`${base}/fund#${p.slug}`}>
           <span class="tag">{areas[p.area].label}</span>
           <h3 style="margin-top:10px;text-transform:none">{p.name}</h3>
-          <div class="row small"><span>Raised</span><span>{p.budget ? `${money(p.raised || 0)} of ${money(p.budget)}` : 'Budget not yet set'}</span></div>
-          <div class="bar"><i style={`width:${p.budget ? Math.min(100, Math.round(((p.raised || 0) / p.budget) * 100)) : 0}%`}></i></div>
+          {p.budget ? (
+            <>
+              <div class="row small"><span>Raised</span><span>{money(p.raised || 0)} of {money(p.budget)}</span></div>
+              <div class="bar"><i style={`width:${Math.min(100, Math.round(((p.raised || 0) / p.budget) * 100))}%`}></i></div>
+            </>
+          ) : (
+            <div class="row small muted"><span>{p.place}</span></div>
+          )}
         </a>
       ))}
     </div>
@@ -133,9 +139,9 @@ const srcRows = [...completed].sort((a, b) => a.year - b.year);
     <p class="lead">Nothing on this page is estimated. If a figure is not published, it shows as "not stated" rather than a guess.</p>
     <div class="card" style="overflow:auto">
       <table>
-        <tr><th>Year</th><th>Project</th><th>People served</th><th>Cost</th><th>Source</th></tr>
+        <tr><th>Year</th><th>Project</th><th>People served</th><th>Source</th></tr>
         {srcRows.map((p) => (
-          <tr><td>{p.year}</td><td><a href={`${base}/projects/${p.slug}`}>{p.name}</a></td><td>{p.peopleNote}</td><td>{p.cost ? money(p.cost) : 'not stated'}</td><td>{p.source ? <a href={p.source}>{p.source.replace('https://www.', '')}</a> : '—'}</td></tr>
+          <tr><td>{p.year}</td><td><a href={`${base}/projects/${p.slug}`}>{p.name}</a></td><td>{p.peopleNote}</td><td>{p.source ? <a href={p.source}>{p.source.replace('https://www.', '')}</a> : '—'}</td></tr>
         ))}
       </table>
     </div>

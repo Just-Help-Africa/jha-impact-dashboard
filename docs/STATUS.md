@@ -1,6 +1,6 @@
 # Where things stand
 
-*Updated 1 December 2026, end of the first build session.*
+*Updated 1 December 2026, after the first round of feedback.*
 
 ## Live
 
@@ -16,6 +16,7 @@ https://just-help-africa.github.io/jha-impact-dashboard/ deploys from `main` on 
 - The former team member is removed everywhere; photographs are credited per image (`credit` field in `src/assets/photos/index.json`).
 - Mbaikini Girls' High School, Wamunyu: lab 2024, dining facility August 2025.
 - Stripe is the processor. Per-project giving is built and deployed in fallback mode.
+- Feedback round one: "Fund a project" is now "Upcoming projects"; each upcoming project has a shareable page with photos, what the community needs and what donations pay for (`needs`, `paysFor` in `data/projects.json`, drafted, to be confirmed). Cost lines removed everywhere unless a real figure exists. Field videos page plus per-project video embeds (`data/videos.json`, YouTube or Vimeo links). Social links in the footer (Instagram and LinkedIn set; Facebook, YouTube, X slots empty), share buttons on every project page, link previews with the project photo. How to add content: `docs/CONTENT.md`.
 
 ## Paused here
 
@@ -31,6 +32,8 @@ The Stripe setup script has not been run. It needs a restricted key created in S
 6. Arinkinkin: 7,000 or 10,000 people.
 7. Confirm the per-photo credit list (95 credited to the photographer; the rest uncredited).
 8. Whether any 2027 project is in Kenya rather than Nigeria.
+9. Village photos and confirmed needs for each 2027 project, so the drafted lists can be replaced.
+10. Facebook, YouTube or X links, if any; the first field videos (YouTube or Vimeo links).
 
 ## Next build steps, in order
 
