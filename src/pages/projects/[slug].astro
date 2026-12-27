@@ -138,6 +138,7 @@ const pageUrl = p ? absolute(`/projects/${p.slug}`) : '';
       <Share url={pageUrl} title={`${p.name} · Just Help Africa`} text={p.summary} />
     </section>
 
+    {(p.source || p.sourceNote || upcoming) && (
     <section class="wrap-narrow">
       <div class="kicker">Sources</div>
       {p.source ? (
@@ -148,6 +149,7 @@ const pageUrl = p ? absolute(`/projects/${p.slug}`) : '';
         <p class="small muted">Proposed project. Targets and budget will be published here before fundraising begins.</p>
       )}
     </section>
+    )}
 
     {related.length > 0 && (
       <section class="wrap">
