@@ -1,125 +1,231 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import ProjectCard from '../components/ProjectCard.astro';
 import Newsletter from '../components/Newsletter.astro';
-import { org, completed, proposed, totals, photo, fmt, areas } from '../lib/data';
+import { org, completed, proposed, totals, photo, fmt, areas, milestones } from '../lib/data';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const hero = photo('children-clean-water-solar-borehole-lana-village-2025.jpg');
-const recent = [...completed].sort((a, b) => b.year - a.year).filter((p) => p.hero).slice(0, 3);
+const hero = photo('solar-borehole-water-flow-lana-village-2025.jpg');
+const duo = photo('community-engagement-clean-water-project-lana-village-2025.jpg');
+const trophy = photo('xt5f8002.jpg');
+const before = photo('araromi-aperin-school-aerial-before-renovation-2024.jpg');
+const after = photo('aerial-view-community-grammar-school-renovation-araromi-aperin-2025.jpg');
+// The Mbaikini dining facility, 2025.
+const build = photo('mbaikini-dining-facility-front-2025.jpg');
+const ramp = photo('mbaikini-dining-facility-ramp-2025.jpg');
+const grounds = photo('mbaikini-dining-facility-grounds-2025.jpg');
 const work = [
-  { key: 'water', title: 'Clean water', text: 'Solar-powered boreholes that give whole communities safe water, with the people trained to keep them running.', href: '/our-work/clean-water', img: 'solar-borehole-water-flow-lana-village-2025.jpg' },
-  { key: 'education', title: 'Education', text: 'Classrooms rebuilt, laboratories equipped, and pupils outfitted with what they need for the walk to school and the day inside it.', href: '/our-work/education', img: 'community-grammar-school-students-staff-renovation-completion-2025.jpg' },
-  { key: 'health', title: 'Healthcare', text: 'New for 2027: a community medical facility, so the illnesses water alone cannot prevent are treated close to home.', href: '/our-work/healthcare', img: 'xt5f6698.jpg' },
+  { word: 'Water', line: 'Solar wells the whole village can use, and the training to look after them.', href: '/our-work/clean-water', img: 'clean-drinking-water-lana-village-solar-borehole-impact-2025.jpg', alt: 'A man drinks from cupped hands at the new solar well in Lana Village, Nigeria, 2025', pos: '50% 40%' },
+  { word: 'School', line: 'Roofs, classrooms, labs and desks. The teachers tell us what comes first.', href: '/our-work/education', img: 'xt5f5822.jpg', alt: 'New wooden desks stamped JHA 2025 in a rebuilt classroom in Araromi Aperin, Nigeria', pos: '35% 60%' },
+  { word: 'Ball', line: 'The Dreams Tournament in Ibadan. It is how all of this began.', href: '/events/dreams-tournament', img: 'xt5f5973-enhanced-nr.jpg', alt: 'Two players meet at the rim during the Dreams Tournament in Ibadan, Nigeria, 2024', pos: '58% 50%' },
+];
+// Year by year. 2026 is written out below, because the golf tournament is listed with its projects.
+const list = (y: number) => completed.filter((p) => p.year === y);
+const years = [2025, 2024, 2023];
+const doors = [
+  { title: 'Give', text: 'Pick a project, or give any amount. Then see what it built.', href: '/donate', label: 'Donate', img: 'xt5f9204.jpg', alt: 'The Just Help team washing hands at the new well in Amurire Village, Nigeria, 2024' },
+  { title: 'Come out', text: 'Golf and dinners in Virginia. Basketball in Ibadan. Bring a friend.', href: '/events', label: 'See events', img: 'xt5f8674.jpg', alt: 'A golfer tees off at the 2024 Just Help Africa golf tournament in Virginia' },
+  { title: 'Join in', text: 'Bring a skill, a contact or a company. Tell us how you want to help.', href: '/contact', label: 'Talk to us', img: 'clean-water-solar-borehole-lana-village-community-address-2025.jpg', alt: 'Tunji Soroye speaks to the community at the launch of the Lana Village well, Nigeria, 2025' },
 ];
 ---
-<Base title="Home">
+<Base title="Home" image="solar-borehole-water-flow-lana-village-2025.jpg">
   <section class="hero on-ink">
-    {hero && <Image src={hero} alt="Children drinking clean water at the Lana Village solar borehole, Nigeria, 2025" class="hero-img" width={1800} height={1200} loading="eager" />}
+    {hero && <Image src={hero} alt="Zikki Munyao and Tunji Soroye open the taps at the new solar well in Lana Village, Nigeria, 2025" class="hero-img" width={1800} height={1200} loading="eager" />}
     <div class="hero-shade"></div>
     <div class="wrap hero-body">
-      <div class="kicker">{org.tagline}</div>
-      <h1>We show you the well.<br />Then we show you it still works.</h1>
-      <p class="lead">Just Help Africa is a 501(c)(3) run by two founders from Ibadan and Nairobi. Every project we have built since we formed in May 2022 is on this site with its photos, its people and its cost. Fund the next one and watch it happen.</p>
-      <div class="actions">
-        <a href={`${base}/fund`} class="btn">See the 2027 projects</a>
-        <a href={`${base}/projects`} class="btn ghost">See every project</a>
+      <h1 class="mega"><span>Every drop.</span> <span>Every brick.</span> <span>Every child.</span></h1>
+      <div class="hero-foot">
+        <p>Wells, schools and basketball in Nigeria, Kenya and Uganda. Built with the people who live there, by two friends who grew up there.</p>
+        <a href={`${base}/donate`} class="btn">Donate</a>
       </div>
     </div>
   </section>
 
-  <div class="wrap">
-    <div class="grid-4 stats">
-      <div class="stat"><div class="l">People reached</div><div class="v">{fmt(totals.people)}+</div><div class="s">Sum of figures stated per project</div></div>
-      <div class="stat"><div class="l">Solar boreholes</div><div class="v">{totals.boreholes}</div><div class="s">Clean water, running today</div></div>
-      <div class="stat"><div class="l">School projects</div><div class="v">{totals.schools}</div><div class="s">Nigeria, Kenya and Uganda</div></div>
-      <div class="stat"><div class="l">Years on the ground</div><div class="v">{totals.lastYear - totals.firstYear + 1}</div><div class="s">Formed May 2022, founders at every launch</div></div>
-    </div>
-  </div>
-
-  <section class="wrap">
-    <div class="kicker">What your support makes possible</div>
-    <h2>Three things that unlock everything else</h2>
-    <p class="lead">Millions of families still walk long distances for unsafe water. Children learn in damaged classrooms or not at all. We work directly with communities in Nigeria and Kenya on practical solutions that last.</p>
-    <div class="grid-3">
-      {work.map((w) => {
-        const img = photo(w.img);
-        return (
-          <a class="work card" href={`${base}${w.href}`}>
-            {img && <Image src={img} alt={w.title} class="photo" width={720} height={480} />}
-            <h3 style="margin-top:14px">{w.title}</h3>
-            <p class="small" style="margin:8px 0 0">{w.text}</p>
-          </a>
-        );
-      })}
-    </div>
-  </section>
-
-  <section class="wrap">
-    <div class="kicker">Proof, not promises</div>
-    <h2>The latest projects</h2>
-    <p class="lead">Each card links to the full record: the story, the gallery, the source of every number, and the check-ins as they come in.</p>
-    <div class="grid-3">{recent.map((p) => <ProjectCard p={p} />)}</div>
-    <p style="margin-top:20px"><a href={`${base}/projects`} class="btn ghost">All projects since 2022</a></p>
-  </section>
-
-  <section class="on-ink next">
+  <section class="on-ink nums">
     <div class="wrap">
-      <div class="kicker">2027</div>
-      <h2>Upcoming projects looking for funders</h2>
-      <p class="lead">Two wells, a school and Just Help's first medical facility. Each has a place, a plan and a target. Fund one whole or give toward it, and it moves across this site from proposed to verified.</p>
+      <div><b>{fmt(totals.people)}+</b><span>people reached, adding up each project</span></div>
+      <div><b>{totals.boreholes}</b><span>solar wells in Nigeria</span></div>
+      <div><b>{totals.schools}</b><span>school projects in Nigeria, Kenya and Uganda</span></div>
+    </div>
+  </section>
+
+  <section class="panels" aria-label="What we do">
+    {work.map((w) => {
+      const img = photo(w.img);
+      return (
+        <a class="panel" href={`${base}${w.href}`}>
+          {img && <Image src={img} alt={w.alt} width={1100} height={Math.round((1100 * img.height) / img.width)} style={`object-position:${w.pos}`} />}
+          <div class="ptext"><h2 class="big">{w.word}</h2><p>{w.line}</p></div>
+        </a>
+      );
+    })}
+  </section>
+
+  <section class="wrap band">
+    <h2 class="big">We said we would come back.</h2>
+    <p class="lead">In 2024 the roofs at Community Grammar School in Araromi Aperin were gone and trees grew in the classrooms. We fixed two rooms and made a promise. In 2025 we did the whole school.</p>
+    <div class="ba">
+      <figure>{before && <Image src={before} alt="Araromi Aperin school from the air in 2024, with missing roofs and plants growing inside" width={1100} height={825} />}<figcaption><b>2024</b></figcaption></figure>
+      <figure>{after && <Image src={after} alt="The same school from the air in 2025, with new roofs on every building" width={1100} height={825} />}<figcaption><b>2025</b></figcaption></figure>
+    </div>
+    <p><a class="btn" href={`${base}/projects/araromi-aperin-renovation-2025`}>See the whole school</a></p>
+  </section>
+
+  {trophy && <Image src={trophy} alt="Just Help hands the trophy to the winning team at the Dreams Tournament in Ibadan, Nigeria, 2024" class="bleed-img trophy" width={1800} height={1200} />}
+
+  <section class="wrap band">
+    <h2 class="big">The work, year by year</h2>
+    <ol class="years">
+      <li>
+        <div class="y">2026</div>
+        <div>
+          <ul>{list(2026).map((p) => <li><a href={`${base}/projects/${p.slug}`}>{p.name}</a><span>{p.place}, {p.country}</span></li>)}<li><a href={`${base}/events/2026-golf-tournament`}>Charity golf tournament</a><span>Crozet, Virginia</span></li></ul>
+        </div>
+      </li>
+      {years.map((y) => (
+        <li>
+          <div class="y">{y}</div>
+          <ul>{list(y).map((p) => <li><a href={`${base}/projects/${p.slug}`}>{p.name}</a><span>{p.place}, {p.country}</span></li>)}</ul>
+        </li>
+      ))}
+      <li>
+        <div class="y">2022</div>
+        <ul><li>{milestones[0].title}<span>Charlottesville, Virginia</span></li></ul>
+      </li>
+    </ol>
+    <p style="margin-top:32px"><a href={`${base}/projects`} class="btn">See every project</a></p>
+  </section>
+
+  {build && ramp && grounds && (
+    <Fragment>
+      <Image src={build} alt="The dining facility at Mbaikini Girls’ High School in Wamunyu, Kenya, with blue doors, cream and stone walls and a ramp" class="bleed-img build" width={1800} height={1350} />
+      <section class="wrap band">
+        <h2 class="big">Lunch has a home.</h2>
+        <p class="lead">The dining facility at Mbaikini Girls’ High School in Wamunyu, Kenya. Finished in August 2025.</p>
+        <div class="ba">
+          <figure><Image src={ramp} alt="The dining facility from the corner, with the ramp up to the porch" width={1100} height={825} /></figure>
+          <figure><Image src={grounds} alt="The dining facility from across the grass, with young trees and a flagpole in front" width={1100} height={825} /></figure>
+        </div>
+        <p><a class="btn" href={`${base}/projects/mbaikini-girls-dining-2025`}>See the project</a></p>
+      </section>
+    </Fragment>
+  )}
+
+  <section class="on-ink band next">
+    <div class="wrap">
+      <h2 class="big">Next up: 2027</h2>
+      <p class="lead">Two wells, a school and our first medical facility. Help us build them.</p>
       <div class="grid-4">
         {proposed.map((p) => (
           <a class="next-card" href={`${base}/fund#${p.slug}`}>
             <span class="tag">{areas[p.area].label}</span>
-            <h3 style="margin-top:10px">{p.name}</h3>
-            <p class="small muted" style="margin:8px 0 0">{p.summary}</p>
+            <h3>{p.name.replace(/^2027 /, '').replace(/^./, (c) => c.toUpperCase())}</h3>
           </a>
         ))}
       </div>
-      <p style="margin-top:28px"><a href={`${base}/fund`} class="btn">See upcoming projects</a></p>
+      <p style="margin-top:28px"><a href={`${base}/fund`} class="btn">See the 2027 plans</a></p>
     </div>
   </section>
 
-  <section class="wrap founders">
-    <div class="kicker">Who we are</div>
-    <h2>Children of Africa, with a circle of friends in Virginia</h2>
-    <div class="grid-2">
-      {org.founders.map((f) => {
-        const img = photo(f.photo);
+  <section class="band doors-wrap">
+    <div class="wrap"><h2 class="big">Get in on it</h2></div>
+    <div class="doors wrap">
+      {doors.map((d) => {
+        const img = photo(d.img);
         return (
-          <a class="founder" href={`${base}/stories/${f.slug}`}>
-            {img && <Image src={img} alt={f.name} width={600} height={800} class="portrait" />}
-            <div>
-              <h3>{f.name}</h3>
-              <div class="meta">{f.title} · from {f.from}</div>
-              <p class="small" style="margin:10px 0 0">{f.short}</p>
-            </div>
+          <a class="door" href={`${base}${d.href}`}>
+            {img && <Image src={img} alt={d.alt} class="photo" width={900} height={600} />}
+            <h3>{d.title}</h3>
+            <p>{d.text}</p>
+            <span class="more">{d.label}</span>
           </a>
         );
       })}
     </div>
+    <div class="wrap">
+    </div>
+  </section>
+
+  <section class="on-ink band founders">
+    <div class="wrap">
+      <h2 class="big">Ibadan. Nairobi. Charlottesville.</h2>
+    </div>
+    {duo && <Image src={duo} alt="Zikki Munyao and Tunji Soroye at the Lana Village well launch, Nigeria, 2025" class="bleed-img duo" width={1800} height={1200} />}
+    <div class="wrap">
+      <div class="f-grid">
+        {org.founders.map((f) => (
+          <a class="founder" href={`${base}/stories/${f.slug}`}>
+            <h3>{f.name}</h3>
+            <div class="meta">{f.title} · from {f.from}</div>
+            <p>{f.short}</p>
+          </a>
+        ))}
+      </div>
+    </div>
   </section>
 
   <Newsletter />
+  <p class="credit wrap">Field and event photos by Eze Amos, unless a project page says otherwise.</p>
 </Base>
 
 <style>
-  .hero { position: relative; min-height: 78vh; display: flex; align-items: flex-end; overflow: hidden; }
-  .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.6; }
-  .hero-shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.85) 0%, rgba(0,0,0,.45) 45%, rgba(0,0,0,.1) 100%); }
-  .hero-body { position: relative; padding-top: 80px; padding-bottom: 72px; max-width: var(--max); width: 100%; }
-  .hero h1 { max-width: 820px; }
-  .hero .lead { max-width: 640px; }
-  .actions { display: flex; gap: 12px; flex-wrap: wrap; }
-  .stats { margin-top: 48px; }
-  .work { text-decoration: none; display: block; }
-  .work h3 { text-transform: none; }
-  .next { margin-top: 64px; padding: 72px 0; }
-  .next-card { display: block; text-decoration: none; border-top: 1px solid var(--paper-20); padding-top: 18px; }
-  .next-card h3 { text-transform: none; font-size: 1.05rem; }
-  .founder { display: grid; grid-template-columns: 140px 1fr; gap: 20px; text-decoration: none; align-items: start; }
-  .founder h3 { text-transform: none; }
-  .portrait { width: 140px; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--radius); }
-  @media (max-width: 640px) { .hero { min-height: 70vh; } .founder { grid-template-columns: 100px 1fr; } .portrait { width: 100px; } }
+  section:not(.band) { padding-top: 0; padding-bottom: 0; }
+  .hero { position: relative; min-height: min(calc(100vh - 72px), 980px); display: flex; align-items: flex-end; overflow: hidden; }
+  .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+  .hero-shade { position: absolute; inset: 0; background: linear-gradient(to top, #000 0%, rgba(0,0,0,.85) 16%, rgba(0,0,0,.45) 30%, rgba(0,0,0,0) 48%); }
+  .hero-body { position: relative; width: 100%; padding-top: 280px; padding-bottom: 32px; }
+  .hero .mega { font-size: min(5.15vw, 4.6rem); white-space: nowrap; }
+  .hero .hero-body { max-width: 1520px; padding-left: max(var(--gutter), 2.5vw); padding-right: max(var(--gutter), 2.5vw); }
+  .hero-foot { display: flex; justify-content: space-between; align-items: center; gap: 20px 40px; flex-wrap: wrap; margin-top: 16px; }
+  .hero-foot p { margin: 0; max-width: 620px; font-size: clamp(1.05rem, 1.6vw, 1.25rem); font-weight: 400; flex: 1 1 320px; }
+  .nums .wrap:first-child { padding-top: 40px; } .nums .one { padding-bottom: 28px; }
+  .nums .wrap { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 24px 40px; }
+  .nums .wrap.one { display: block; }
+  .nums b { display: block; font-family: var(--font-heading); font-weight: 400; font-size: clamp(3.2rem, 8vw, 6.4rem); line-height: 1; }
+  .nums span { display: block; margin-top: 6px; max-width: 260px; }
+  .panels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+  .panel { position: relative; height: clamp(440px, 56vw, 760px); overflow: hidden; color: var(--white); text-decoration: none; background: var(--ink); }
+  .panel img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+  .panel:hover img { transform: scale(1.05); }
+  .panel::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.88), rgba(0,0,0,.35) 42%, rgba(0,0,0,0) 62%); }
+  .ptext { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; padding: 28px 24px; }
+  .ptext p { margin: 10px 0 0; font-weight: 400; max-width: 320px; }
+  .ba { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 8px 0 28px; }
+  .ba figure { position: relative; }
+  .ba img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .ba figcaption { position: absolute; left: 0; bottom: 0; background: var(--ink); color: var(--white); padding: 8px 16px; }
+  .ba b { font-family: var(--font-heading); font-weight: 400; font-size: clamp(1.4rem, 3vw, 2.4rem); line-height: 1; }
+  .trophy { height: clamp(280px, 50vw, 760px); object-position: 50% 30%; }
+  .build { height: clamp(300px, 56vw, 860px); object-position: 50% 70%; }
+  .years { list-style: none; margin: 32px 0 0; padding: 0; }
+  .years > li { display: grid; grid-template-columns: minmax(150px, 280px) minmax(0, 1fr); gap: 12px 32px; border-top: 3px solid var(--ink); padding: 22px 0 26px; }
+  .y { font-family: var(--font-heading); font-size: clamp(3rem, 7vw, 5.4rem); line-height: 0.95; }
+  .years ul { list-style: none; margin: 0; padding: 0; }
+  .years ul li { padding: 8px 0; font-family: var(--font-heading); font-size: clamp(1.05rem, 1.8vw, 1.35rem); line-height: 1.2; }
+  .years ul a { text-decoration: none; }
+  .years ul a:hover { text-decoration: underline; text-underline-offset: 5px; }
+  .years ul span { display: block; font-family: var(--font-body); font-size: 0.85rem; color: var(--ink-60); margin-top: 3px; font-weight: 400; }
+  .next-card { display: block; text-decoration: none; border: 2px solid var(--white); border-radius: var(--radius); padding: 20px; min-height: 170px; }
+  .next-card:hover { background: var(--white); color: var(--ink); }
+  .next-card:hover .tag { border-color: var(--ink); }
+  .next-card h3 { font-size: 1.35rem; margin-top: 16px; line-height: 1.15; }
+  .doors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 32px; }
+  .door { text-decoration: none; }
+  .door h3 { font-size: 1.8rem; margin-top: 16px; text-transform: uppercase; }
+  .door p { margin: 8px 0 12px; }
+  .more { font-family: var(--font-heading); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; letter-spacing: 0.03em; }
+  .f-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 36px; }
+  .founder { text-decoration: none; }
+  .duo { height: clamp(300px, 56vw, 780px); object-position: 50% 25%; margin-top: 36px; }
+  .founder h3 { font-size: clamp(1.4rem, 3vw, 2.2rem); margin-top: 16px; }
+  .founder p { margin: 10px 0 0; }
+  @media (max-width: 760px) {
+    .hero-body { padding-top: 300px; } .hero .mega { font-size: clamp(2.6rem, 13vw, 5rem); white-space: normal; } .hero .mega span { display: block; }
+    .hero-img { object-position: 46% 0; height: 74%; }
+    .hero-shade { background: linear-gradient(to top, #000 0%, #000 30%, rgba(0,0,0,.55) 50%, rgba(0,0,0,0) 72%); }
+    .nums .wrap { grid-template-columns: 1fr 1fr; } .nums .wrap > div:first-child:not(.gap) { grid-column: 1 / -1; }
+    .panels { grid-template-columns: 1fr; } .panel { height: 118vw; max-height: 560px; }
+    .ba, .doors, .f-grid { grid-template-columns: minmax(0, 1fr); }
+    .years > li { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) { .panel img { transition: none; } .panel:hover img { transform: none; } }
 </style>

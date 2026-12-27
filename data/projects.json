@@ -419,6 +419,33 @@
       ]
     },
     {
+      "slug": "apesin-well-2026",
+      "year": 2026,
+      "area": "water",
+      "stage": "launched",
+      "name": "Apesin Village well",
+      "place": "Apesin Village, Abeokuta",
+      "country": "Nigeria",
+      "lat": null,
+      "lng": null,
+      "people": null,
+      "peopleNote": "not stated",
+      "cost": null,
+      "summary": "A new well for Apesin Village, launched in 2026.",
+      "story": [
+        "In 2026 Just Help launched a new well in Apesin Village, in Abeokuta, Nigeria.",
+        "The full story, the photos and the number of people it serves will be published here once the team has confirmed them."
+      ],
+      "hero": null,
+      "photos": [],
+      "source": null,
+      "checkins": [],
+      "videos": [],
+      "stageNote": "Launched in 2026",
+      "sourceNote": "From the Just Help team. Where a figure is not confirmed it is shown as \"not stated\".",
+      "detailsPending": true
+    },
+    {
       "slug": "well-one-2027",
       "year": 2027,
       "area": "water",

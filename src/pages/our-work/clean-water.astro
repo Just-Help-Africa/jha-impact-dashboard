@@ -20,7 +20,7 @@ const hero = photo('clean-water-solar-borehole-amurire-village-community-celebra
 
   <section class="wrap">
     <div class="grid-4">
-      <div class="stat"><div class="l">Boreholes running</div><div class="v">{wells.length}</div><div class="s">Arinkinkin, Amurire, Lana</div></div>
+      <div class="stat"><div class="l">Boreholes running</div><div class="v">{wells.filter((p) => !p.detailsPending).length}</div><div class="s">Arinkinkin, Amurire, Lana</div></div>
       <div class="stat"><div class="l">People with clean water</div><div class="v">{fmt(people)}+</div><div class="s">As stated per project</div></div>
       <div class="stat"><div class="l">Planned for 2027</div><div class="v">{next.length}</div><div class="s">Looking for funders</div></div>
       <div class="stat"><div class="l">Grid power needed</div><div class="v">0</div><div class="s">Every pump is solar</div></div>
@@ -41,7 +41,7 @@ const hero = photo('clean-water-solar-borehole-amurire-village-community-celebra
 
   <section class="wrap">
     <div class="kicker">Every well</div>
-    <h2>Three communities, three boreholes</h2>
+    <h2>Our wells in Nigeria</h2>
     <div class="grid-3" style="margin-top:20px">{wells.map((p) => <ProjectCard p={p} />)}</div>
   </section>
 

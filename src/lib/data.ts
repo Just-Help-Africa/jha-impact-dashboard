@@ -38,6 +38,8 @@ export interface Project {
   paysFor?: string[];
   videos?: string[];
   stageNote?: string;
+  /** Listed, but left out of the totals until the team confirms the details. */
+  detailsPending?: boolean;
   sourceNote?: string;
   figures?: { file: string; alt: string; caption: string }[];
 }
@@ -80,15 +82,16 @@ export const completed = projects.filter((p) => p.stage !== 'proposed' && p.stag
 export const proposed = projects.filter((p) => p.stage === 'proposed' || p.stage === 'funding');
 export const years = [...new Set(completed.map((p) => p.year))].sort();
 
+const counted = completed.filter((p) => !p.detailsPending);
 export const totals = {
-  people: completed.reduce((a, p) => a + (p.people || 0), 0),
-  boreholes: completed.filter((p) => p.area === 'water').length,
-  schools: completed.filter((p) => p.area === 'education').length,
-  tournaments: completed.filter((p) => p.area === 'youth').length,
-  communities: new Set(completed.filter((p) => p.area !== 'youth').map((p) => p.place)).size,
-  countries: new Set(completed.map((p) => p.country)).size,
+  people: counted.reduce((a, p) => a + (p.people || 0), 0),
+  boreholes: counted.filter((p) => p.area === 'water').length,
+  schools: counted.filter((p) => p.area === 'education').length,
+  tournaments: counted.filter((p) => p.area === 'youth').length,
+  communities: new Set(counted.filter((p) => p.area !== 'youth').map((p) => p.place)).size,
+  countries: new Set(counted.map((p) => p.country)).size,
   firstYear: projectsJson.firstYear as number,
-  lastYear: Math.max(...completed.map((p) => p.year)),
+  lastYear: Math.max(...counted.map((p) => p.year)),
 };
 
 // Every photo in src/assets/photos, keyed by file name, as Astro image metadata.
