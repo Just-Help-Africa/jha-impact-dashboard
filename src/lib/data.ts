@@ -24,6 +24,10 @@ export interface Project {
   people: number | null;
   peopleNote: string;
   cost: number | null;
+  /** True when the cost is a round figure; the page then says "About". */
+  costApprox?: boolean;
+  /** Replaces "Total project cost" under the figure, e.g. to say whose figure it is. */
+  costNote?: string;
   budget?: number | null;
   raised?: number;
   summary: string;

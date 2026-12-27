@@ -45,7 +45,7 @@ const pageUrl = p ? absolute(`/projects/${p.slug}`) : '';
         <div class="stat"><div class="l">Where</div><div class="v" style="font-size:1.3rem">{p.place}</div><div class="s">{p.country}</div></div>
         <div class="stat"><div class="l">{upcoming ? 'Who it serves' : 'People served'}</div><div class="v">{p.people ? fmt(p.people) : '—'}</div><div class="s">{p.peopleNote}</div></div>
         {p.cost ? (
-          <div class="stat"><div class="l">Cost</div><div class="v">{money(p.cost)}</div><div class="s">Total project cost</div></div>
+          <div class="stat"><div class="l">Cost</div><div class="v">{p.costApprox && <span style="font-size:1.3rem">About </span>}{money(p.cost)}</div><div class="s">{p.costNote ?? 'Total project cost'}</div></div>
         ) : (
           <div class="stat"><div class="l">Stage</div><div class="v" style="font-size:1.3rem">{stageLabel[p.stage]}</div><div class="s">{upcoming ? 'Looking for funders' : (p.stageNote ?? 'Finished and in use')}</div></div>
         )}

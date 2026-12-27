@@ -360,13 +360,14 @@
       "lng": 37.53,
       "people": 120,
       "peopleNote": "120 students, by the founders’ count",
-      "cost": null,
+      "cost": 15000,
+      "costApprox": true,
+      "costNote": "Total project cost, by the founders’ count",
       "summary": "Completed in August 2025: a dining facility for the school where Just Help built its first Kenyan project, the science lab, the year before.",
       "story": [
         "A year after the science lab, Just Help came back to Mbaikini Girls' High School. The next need on the school's list was somewhere for the students to eat: a dining facility, completed in August 2025.",
         "Returning to the same school is the Just Help model. A first project earns trust; the second is built on what the school already knows we will deliver. Wamunyu is close to Zikki's family home, which is why Kenya's first two projects are here."
       ],
-      "note": "Cost to be added by the founders.",
       "hero": "mbaikini-dining-facility-front-2025.jpg",
       "photos": [],
       "source": null,
