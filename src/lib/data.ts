@@ -37,6 +37,9 @@ export interface Project {
   needs?: string[];
   paysFor?: string[];
   videos?: string[];
+  stageNote?: string;
+  sourceNote?: string;
+  figures?: { file: string; alt: string; caption: string }[];
 }
 
 export const org = orgJson;

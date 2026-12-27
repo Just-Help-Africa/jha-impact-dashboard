@@ -30,6 +30,7 @@ const outline = pts.map((_, i) => { const [x, y] = proj(coords[i]); return `${i 
 const ibadan = proj([3.947, 7.3775]);
 const nigeriaPins = completed.filter((p) => p.country === 'Nigeria' && p.lat != null && p.area !== 'youth');
 const kenyaPins = completed.filter((p) => p.country === 'Kenya');
+const ugandaPins = completed.filter((p) => p.country === 'Uganda');
 const spread = nigeriaPins.map((p, i) => { const a = (i / nigeriaPins.length) * Math.PI * 2 - Math.PI / 2; return { p, x: ibadan[0] + Math.cos(a) * 34, y: ibadan[1] + Math.sin(a) * 34 }; });
 
 const srcRows = [...completed].sort((a, b) => a.year - b.year);
@@ -88,7 +89,7 @@ const srcRows = [...completed].sort((a, b) => a.year - b.year);
       <div class="card">
         <h3>Communities served</h3>
         <div class="pins">
-          {[...nigeriaPins, ...kenyaPins].map((p) => (
+          {[...nigeriaPins, ...kenyaPins, ...ugandaPins].map((p) => (
             <a href={`${base}/projects/${p.slug}`}><b>{p.place}, {p.country}</b><span class="meta">{p.name} · {p.year} · {p.peopleNote}</span></a>
           ))}
         </div>

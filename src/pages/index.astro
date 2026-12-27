@@ -32,7 +32,7 @@ const work = [
     <div class="grid-4 stats">
       <div class="stat"><div class="l">People reached</div><div class="v">{fmt(totals.people)}+</div><div class="s">Sum of figures stated per project</div></div>
       <div class="stat"><div class="l">Solar boreholes</div><div class="v">{totals.boreholes}</div><div class="s">Clean water, running today</div></div>
-      <div class="stat"><div class="l">School projects</div><div class="v">{totals.schools}</div><div class="s">Nigeria and Kenya</div></div>
+      <div class="stat"><div class="l">School projects</div><div class="v">{totals.schools}</div><div class="s">Nigeria, Kenya and Uganda</div></div>
       <div class="stat"><div class="l">Years on the ground</div><div class="v">{totals.lastYear - totals.firstYear + 1}</div><div class="s">Formed May 2022, founders at every launch</div></div>
     </div>
   </div>
@@ -57,7 +57,7 @@ const work = [
 
   <section class="wrap">
     <div class="kicker">Proof, not promises</div>
-    <h2>The latest projects, finished and in use</h2>
+    <h2>The latest projects</h2>
     <p class="lead">Each card links to the full record: the story, the gallery, the source of every number, and the check-ins as they come in.</p>
     <div class="grid-3">{recent.map((p) => <ProjectCard p={p} />)}</div>
     <p style="margin-top:20px"><a href={`${base}/projects`} class="btn ghost">All projects since 2022</a></p>

@@ -21,6 +21,7 @@ const stages = ['proposed', 'funding', 'in-progress', 'launched', 'verified'] as
 const stageIdx = p ? stages.indexOf(p.stage) : -1;
 const related = p ? completed.filter((q) => q.slug !== p.slug && (q.place === p.place || q.area === p.area)).slice(0, 3) : [];
 const upcoming = p ? p.stage === 'proposed' || p.stage === 'funding' : false;
+const figs = (p?.figures ?? []).filter((f) => photo(f.file));
 const pageUrl = p ? absolute(`/projects/${p.slug}`) : '';
 ---
 {year && (
@@ -46,7 +47,7 @@ const pageUrl = p ? absolute(`/projects/${p.slug}`) : '';
         {p.cost ? (
           <div class="stat"><div class="l">Cost</div><div class="v">{money(p.cost)}</div><div class="s">Total project cost</div></div>
         ) : (
-          <div class="stat"><div class="l">Stage</div><div class="v" style="font-size:1.3rem">{stageLabel[p.stage]}</div><div class="s">{upcoming ? 'Looking for funders' : 'Finished and in use'}</div></div>
+          <div class="stat"><div class="l">Stage</div><div class="v" style="font-size:1.3rem">{stageLabel[p.stage]}</div><div class="s">{upcoming ? 'Looking for funders' : (p.stageNote ?? 'Finished and in use')}</div></div>
         )}
         <div class="stat"><div class="l">{upcoming ? 'Planned for' : 'Year'}</div><div class="v">{p.year}</div><div class="s">{areas[p.area].label}</div></div>
       </div>
@@ -58,7 +59,14 @@ const pageUrl = p ? absolute(`/projects/${p.slug}`) : '';
       )}
     </section>
 
-    {hero && (
+    {figs.length > 0 && (
+      <section class="wrap">
+        <figure><Image src={photo(figs[0].file)!} alt={figs[0].alt} width={1800} loading="eager" style="width:100%" /><figcaption>{figs[0].caption}</figcaption></figure>
+        <div class="figs">{figs.slice(1).map((f) => <figure><Image src={photo(f.file)!} alt={f.alt} width={1400} style="width:100%" /><figcaption>{f.caption}</figcaption></figure>)}</div>
+      </section>
+    )}
+
+    {hero && figs.length === 0 && (
       <figure class="wrap">
         <Image src={hero} alt={`${p.name}, ${p.place}, ${p.year}`} class="photo-wide" width={1800} height={1012} loading="eager" />
         {photoCredit(p.hero) && <figcaption>Photo: {photoCredit(p.hero)}</figcaption>}
@@ -134,6 +142,8 @@ const pageUrl = p ? absolute(`/projects/${p.slug}`) : '';
       <div class="kicker">Sources</div>
       {p.source ? (
         <p class="small">Figures and story from <a href={p.source}>{p.source.replace('https://www.', '')}</a>. Where a figure was not published it is shown as "not stated".</p>
+      ) : p.sourceNote ? (
+        <p class="small muted">{p.sourceNote}</p>
       ) : (
         <p class="small muted">Proposed project. Targets and budget will be published here before fundraising begins.</p>
       )}
@@ -150,6 +160,7 @@ const pageUrl = p ? absolute(`/projects/${p.slug}`) : '';
 )}
 
 <style>
+  .figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px 16px; margin-top: 12px; }
   .head h1 { text-transform: none; font-size: clamp(2rem, 5vw, 3rem); }
   .crumbs { margin-bottom: 14px; }
   .crumbs a { text-decoration: none; }

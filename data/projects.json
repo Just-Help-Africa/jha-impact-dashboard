@@ -375,6 +375,50 @@
       "videos": []
     },
     {
+      "slug": "trey-junior-school-2026",
+      "year": 2026,
+      "area": "education",
+      "stage": "launched",
+      "name": "Trey Junior School",
+      "place": "Najjemba, Wakiso District",
+      "country": "Uganda",
+      "lat": null,
+      "lng": null,
+      "people": 400,
+      "peopleNote": "children at the school in February 2026, by our partner’s count",
+      "cost": null,
+      "summary": "New classrooms for a school of about 400 children in Uganda. Built in 2026.",
+      "story": [
+        "Trey Junior School is a primary school in Najjemba, in Wakiso District, Uganda. In early 2026 about 400 children learned there, and the rooms were too full. Some children stood while others sat.",
+        "The school grew out of its first site. So we built new classrooms on a new piece of land, together with the team that runs the school, NMF Global Hearts. It was called NMF Uganda until this year.",
+        "The wall of the new school carries Just Help’s name and the date August 2026. In November 2026 the classrooms still needed desks, chairs and tables."
+      ],
+      "hero": "trey-junior-school-classrooms-2026.jpg",
+      "photos": [],
+      "source": null,
+      "checkins": [],
+      "videos": [],
+      "stageNote": "Classrooms built in 2026",
+      "sourceNote": "Figures and story from the Just Help team and NMF Global Hearts.",
+      "figures": [
+        {
+          "file": "trey-junior-school-classrooms-2026.jpg",
+          "alt": "New white and blue classrooms with an orange-red roof and a long arched veranda",
+          "caption": "The new classrooms at Trey Junior School."
+        },
+        {
+          "file": "trey-junior-school-wall-2026.jpg",
+          "alt": "Three adults in Just Help shirts beside the school wall. It is painted with the school’s name, Just Help, a map of Africa, In the memory of Trey Wykle, and August 2026",
+          "caption": "The school wall, with Just Help’s name and the date August 2026."
+        },
+        {
+          "file": "trey-junior-school-classrooms-side-2026.jpg",
+          "alt": "A second white and blue classroom building with an orange-red roof, a veranda and a black water tank",
+          "caption": "The classrooms across the yard."
+        }
+      ]
+    },
+    {
       "slug": "well-one-2027",
       "year": 2027,
       "area": "water",
