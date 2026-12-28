@@ -6,7 +6,7 @@ import { org, completed, proposed, totals, photo, fmt, areas, milestones } from 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const hero = photo('solar-borehole-water-flow-lana-village-2025.jpg');
 const duo = photo('community-engagement-clean-water-project-lana-village-2025.jpg');
-const trophy = photo('xt5f8002.jpg');
+const atWell = photo('tunji-soroye-arinkinkin-village-well-2023.jpg');
 const before = photo('araromi-aperin-school-aerial-before-renovation-2024.jpg');
 const after = photo('aerial-view-community-grammar-school-renovation-araromi-aperin-2025.jpg');
 // The Mbaikini dining facility, 2025.
@@ -70,7 +70,7 @@ const doors = [
     <p><a class="btn" href={`${base}/projects/araromi-aperin-renovation-2025`}>See the whole school</a></p>
   </section>
 
-  {trophy && <Image src={trophy} alt="Just Help hands the trophy to the winning team at the Dreams Tournament in Ibadan, Nigeria, 2024" class="bleed-img trophy" width={1800} height={1200} />}
+  {atWell && <Image src={atWell} alt="Tunji Soroye with the community at the new well in Arinkinkin Village, Nigeria, 2023" class="bleed-img at-well" width={1312} height={875} />}
 
   <section class="wrap band">
     <h2 class="big">The work, year by year</h2>
@@ -194,8 +194,8 @@ const doors = [
   .ba img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
   .ba figcaption { position: absolute; left: 0; bottom: 0; background: var(--ink); color: var(--white); padding: 8px 16px; }
   .ba b { font-family: var(--font-heading); font-weight: 400; font-size: clamp(1.4rem, 3vw, 2.4rem); line-height: 1; }
-  /* Kept at the top: his cap touches the upper edge of the photo. */
-  .trophy { height: clamp(280px, 50vw, 900px); object-position: 50% 0; }
+  /* Kept at the top, so his whole head shows at every width. */
+  .at-well { height: clamp(280px, 50vw, 900px); object-position: 35% 0; }
   .build { height: clamp(300px, 56vw, 860px); object-position: 50% 70%; }
   .years { list-style: none; margin: 32px 0 0; padding: 0; }
   .years > li { display: grid; grid-template-columns: minmax(150px, 280px) minmax(0, 1fr); gap: 12px 32px; border-top: 3px solid var(--ink); padding: 22px 0 26px; }
