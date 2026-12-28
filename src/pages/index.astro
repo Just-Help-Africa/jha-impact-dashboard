@@ -194,7 +194,8 @@ const doors = [
   .ba img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
   .ba figcaption { position: absolute; left: 0; bottom: 0; background: var(--ink); color: var(--white); padding: 8px 16px; }
   .ba b { font-family: var(--font-heading); font-weight: 400; font-size: clamp(1.4rem, 3vw, 2.4rem); line-height: 1; }
-  .trophy { height: clamp(280px, 50vw, 760px); object-position: 50% 30%; }
+  /* Kept at the top: his cap touches the upper edge of the photo. */
+  .trophy { height: clamp(280px, 50vw, 900px); object-position: 50% 0; }
   .build { height: clamp(300px, 56vw, 860px); object-position: 50% 70%; }
   .years { list-style: none; margin: 32px 0 0; padding: 0; }
   .years > li { display: grid; grid-template-columns: minmax(150px, 280px) minmax(0, 1fr); gap: 12px 32px; border-top: 3px solid var(--ink); padding: 22px 0 26px; }
