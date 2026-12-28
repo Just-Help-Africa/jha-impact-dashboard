@@ -19,8 +19,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   <section class="wrap-narrow">
     <h2>What you get back</h2>
     <ul class="back">
-      <li><b>A receipt with the EIN</b>, immediately. Just Help is a 501(c)(3); gifts are tax-deductible to the extent allowed by law.</li>
-      <li><b>The project page.</b> Your gift lands on this site as a borehole, a classroom, a child with clean water. Totals update nightly.</li>
+      <li><b>A receipt for your taxes.</b> Just Help is a 501(c)(3){org.ein ? `, EIN ${org.ein}` : ''}; gifts are tax-deductible to the extent allowed by law. If you receive something in return, such as a round of golf or a dinner, only the amount above its value is deductible.</li>
+      <li><b>The project page.</b> Your gift lands on this site as a borehole, a classroom, a child with clean water.{stripeReady ? ' Totals update nightly.' : ''}</li>
       <li><b>Occasional updates.</b> Launch photos, costs and check-ins, sent when there is something real to show.</li>
     </ul>
     <h2 style="margin-top:32px">Other ways to give</h2>

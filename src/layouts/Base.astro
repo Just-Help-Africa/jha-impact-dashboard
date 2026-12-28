@@ -12,7 +12,7 @@ interface Props {
   /** Photo file name for the link preview (Open Graph) image. */
   image?: string | null;
 }
-const { title, description = 'Just Help Africa is a 501(c)(3) delivering clean water, safe schools and healthcare in Nigeria and Kenya. Every project and who it reached, published here.', dark = false, image = 'children-clean-water-solar-borehole-lana-village-2025.jpg' } = Astro.props;
+const { title, description = 'Just Help Africa is a 501(c)(3) delivering clean water and safe schools in Nigeria, Kenya and Uganda. Every project and who it reached, published here.', dark = false, image = 'children-clean-water-solar-borehole-lana-village-2025.jpg' } = Astro.props;
 const ogSrc = photo(image);
 const og = ogSrc ? await getImage({ src: ogSrc, width: 1200, height: 630, fit: 'cover', format: 'jpeg' }) : null;
 const ogUrl = og ? siteUrl + og.src : null;

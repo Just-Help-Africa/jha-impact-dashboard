@@ -18,7 +18,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <div class="cols">
       <div>
         <Image src={logo} alt="Just Help Africa" width={160} height={50} />
-        <p class="small muted" style="margin-top:14px">{org.legalLine}</p>
+        <p class="small muted" style="margin-top:14px">{org.legalLine}{org.ein ? ` EIN ${org.ein}.` : ''}</p>
         <p class="small muted">© {new Date().getFullYear()} {org.legalName}. All rights reserved. Formed {org.foundedLabel}. {org.photoCreditNote}</p>
       </div>
       <div>

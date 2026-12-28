@@ -94,7 +94,7 @@ const pageUrl = p ? absolute(`/projects/${p.slug}`) : '';
         <div class="grid-2">
           {p.needs?.length ? (
             <div class="card">
-              <div class="kicker">What the community needs</div>
+              <div class="kicker">{p.place.startsWith('To be selected') ? 'What this project aims to provide' : 'What the community needs'}</div>
               <ul class="list">{p.needs.map((n) => <li>{n}</li>)}</ul>
             </div>
           ) : null}

@@ -1,11 +1,14 @@
 ---
 source: https://www.justhelpafrica.org/terms-privacy
 fetched: 2026-12-01
+edited: 2026-12-28
 ---
 
 ## Terms and privacy
 
 Just Help is committed to protecting your privacy and being transparent about how this website operates. This page explains how we handle information, donations, and your use of our site.
+
+Last updated: December 28, 2026.
 
 ### Donations and Payments
 
@@ -31,15 +34,21 @@ Share updates if you choose to receive them
 
 You may unsubscribe from communications at any time.
 
+To see, correct or delete the information we hold about you, email [contact@justhelpafrica.org](mailto:contact@justhelpafrica.org). We may need to keep donation records for tax and accounting purposes.
+
+### Photographs of People and Children
+
+Our pages show the communities we work with, including children. If you or your child appear in a photograph and you would like it taken down, email [contact@justhelpafrica.org](mailto:contact@justhelpafrica.org) with the page it is on.
+
 ### Cookies and Website Analytics
 
-This website may use cookies or basic analytics tools to understand site usage and improve performance.
+This website does not set advertising or analytics cookies.
 
-These tools do not collect personally identifiable information and are used solely to improve the donor experience.
+It loads its lettering from Google Fonts, and may play videos from YouTube or Vimeo, so those companies receive your internet address when a page uses them. Our donation and store pages run on separate services that set their own cookies.
 
 ### Third-Party Services
 
-We use trusted third-party services for payments, forms, and website hosting. These providers have their own privacy policies and security practices.
+We use trusted third-party services for payments, our store and website hosting. These include Stripe, Squarespace and GitHub. These providers have their own privacy policies and security practices.
 
 Just Help is not responsible for the privacy practices of external websites linked from this site.
 
@@ -57,6 +66,4 @@ The most current version will always be available on this website.
 
 ### Contact
 
-If you have questions about donations, privacy, or how your information is used, please contact us through the website.
-
-## See Your Impact
+If you have questions about donations, privacy, or how your information is used, please email [contact@justhelpafrica.org](mailto:contact@justhelpafrica.org).
