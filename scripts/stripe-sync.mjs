@@ -15,7 +15,8 @@ import { stripeClient, isTestKey } from './stripe-api.mjs';
 const key = process.env.STRIPE_SYNC_KEY;
 if (!key) { console.error('Set STRIPE_SYNC_KEY (restricted, read-only: Charges, Checkout Sessions, Subscriptions).'); process.exit(1); }
 const giving = JSON.parse(readFileSync(new URL('../data/giving.json', import.meta.url)));
-const fundSlugs = new Set(giving.funds.map((f) => f.slug));
+// Golf keeps its own totals, so fees never count as gifts to a project or the general fund.
+const fundSlugs = new Set([...giving.funds, ...giving.golf.options].map((f) => f.slug));
 const stripe = stripeClient(key);
 
 const totals = {};

@@ -11,5 +11,12 @@
     { "slug": "well-two-2027", "label": "2027 solar borehole, community two", "project": "well-two-2027", "description": "The second 2027 well. Fund it whole and it carries your name." },
     { "slug": "school-2027", "label": "2027 school project", "project": "school-2027", "description": "One school rebuilt or equipped, scope set with its teachers." },
     { "slug": "medical-facility-2027", "label": "2027 medical facility", "project": "medical-facility-2027", "description": "Just Help's first healthcare project." }
-  ]
+  ],
+  "golf": {
+    "title": "2027 Charity Golf Tournament",
+    "options": [
+      { "slug": "golf-2027-sponsor", "label": "Sponsor the tournament", "description": "Put your name, or your company's name, behind the day.", "price": null, "fairValue": null, "maxQuantity": 1 },
+      { "slug": "golf-2027-player", "label": "Play in the tournament", "description": "Join the field in 2027.", "price": null, "fairValue": null, "maxQuantity": 4 }
+    ]
+  }
 }

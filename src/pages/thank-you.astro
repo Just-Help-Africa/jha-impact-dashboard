@@ -15,10 +15,16 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     </p>
     <p class="small muted" style="margin-top:28px">Totals on this site update nightly. Questions about your gift: <a href={`mailto:${org.email}`}>{org.email}</a>.</p>
   </section>
-  <script define:vars={{ funds: giving.funds, base }}>
+  <script define:vars={{ funds: giving.funds, golf: giving.golf, base }}>
     const q = new URLSearchParams(location.search);
     const slug = q.get('project');
     const fund = funds.find((f) => f.slug === slug);
+    if (golf.options.some((o) => o.slug === slug)) {
+      document.getElementById('line').textContent = `Thank you for joining the ${golf.title}. A receipt is on its way to your inbox.`;
+      const btn = document.getElementById('project-btn');
+      btn.textContent = 'See our events';
+      btn.href = `${base}/events`;
+    }
     if (fund && fund.project) {
       const line = document.getElementById('project-line');
       line.textContent = `Your gift goes to ${fund.label}. It shows on that project's page as the total updates, and you'll get the launch photos when it's built.`;

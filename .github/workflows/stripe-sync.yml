@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  actions: write   # to start the deploy below
 concurrency:
   group: stripe-sync
 jobs:
@@ -22,6 +23,8 @@ jobs:
           if [ -z "$STRIPE_SYNC_KEY" ]; then echo "STRIPE_SYNC_KEY secret not set; skipping"; exit 0; fi
           node scripts/stripe-sync.mjs
       - name: Commit if totals changed
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -29,3 +32,5 @@ jobs:
           git add data/raised.json
           git commit -m "Update donation totals from Stripe"
           git push
+          # A push made by this workflow does not start the deploy on its own.
+          gh workflow run pages.yml
