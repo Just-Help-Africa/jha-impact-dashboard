@@ -19,8 +19,6 @@ export interface Project {
   name: string;
   place: string;
   country: string;
-  lat: number | null;
-  lng: number | null;
   people: number | null;
   peopleNote: string;
   cost: number | null;

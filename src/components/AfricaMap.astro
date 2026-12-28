@@ -1,0 +1,92 @@
+---
+// Africa with a pin for each place the work is. Pins mark the general area only:
+// the two positions below are rounded, and the Ibadan pins are spread out by hand.
+// Never put the coordinates of a school or a village here.
+import africa from '../../data/geo/africa.json';
+import { completed } from '../lib/data';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const W = 640, H = 648;
+const merc = (lat: number) => (Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360)) * 180) / Math.PI;
+const S = 8.1, X0 = -19.5, Y0 = merc(38.6);
+const at = (lng: number, lat: number) => [(lng - X0) * S, (Y0 - merc(lat)) * S];
+const path = (rings: number[][][]) =>
+  rings.map((r) => r.map(([lng, lat], i) => { const [x, y] = at(lng, lat); return `${i ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)}`; }).join('') + 'Z').join('');
+
+const countries = africa.countries as Record<string, number[][][]>;
+const active = ['Nigeria', 'Uganda', 'Kenya'];
+const rest = Object.entries(countries).filter(([n]) => !active.includes(n)).map(([, r]) => path(r)).join('');
+
+// The latest project at each place. The tournaments are events, not places served.
+const places = completed.filter((p) => p.area !== 'youth').reduce((m, p) => m.set(p.place, p), new Map<string, (typeof completed)[number]>());
+const all = [...places.values()];
+const kenya = all.filter((p) => p.country === 'Kenya');
+const uganda = all.filter((p) => p.country === 'Uganda');
+const nigeria = all.filter((p) => p.country === 'Nigeria');
+const abeokuta = nigeria.filter((p) => p.place.includes('Abeokuta'));
+const ibadan = nigeria.filter((p) => !abeokuta.includes(p));
+
+const kenyaAt = at(37.5, -1.5), ugandaAt = at(32.5, 0.5), ibadanAt = at(4, 7.5);
+// Close-up circle in the empty Atlantic.
+const C = { x: 118, y: 468, r: 112 };
+const fan = ibadan.map((p, i) => {
+  const a = Math.PI * (1.08 - (1.16 * i) / Math.max(1, ibadan.length - 1));
+  return { p, x: C.x + Math.cos(a) * 74, y: C.y + 2 - Math.sin(a) * 62 };
+});
+const pin = 'M0,0C-3,-9 -11,-14 -11,-23A11,11 0 1 1 11,-23C11,-14 3,-9 0,0Z';
+const marks = [
+  ...fan,
+  ...abeokuta.map((p, i) => ({ p, x: C.x - 40 + i * 26, y: C.y + 82 })),
+  ...uganda.map((p) => ({ p, x: ugandaAt[0], y: ugandaAt[1] })),
+  ...kenya.map((p) => ({ p, x: kenyaAt[0], y: kenyaAt[1] })),
+];
+const leader = [ibadanAt[0] - C.x, ibadanAt[1] - C.y];
+const len = Math.hypot(leader[0], leader[1]);
+---
+<div class="africa">
+  <svg viewBox={`0 0 ${W} ${H}`} role="group" aria-label={`Map of Africa: ${nigeria.length} places in Nigeria around Ibadan and Abeokuta, Wakiso district in Uganda, and Wamunyu in Kenya`}>
+    <path d={rest} class="land" />
+    {active.map((n) => <path d={path(countries[n])} class="active" />)}
+
+    <line x1={ibadanAt[0]} y1={ibadanAt[1]} x2={C.x + (leader[0] / len) * C.r} y2={C.y + (leader[1] / len) * C.r} class="lead" />
+    <circle cx={ibadanAt[0]} cy={ibadanAt[1]} r="7" class="spot" />
+    <circle cx={C.x} cy={C.y} r={C.r} class="zoom" />
+    <text x={C.x} y={C.y + 22} text-anchor="middle">Ibadan</text>
+    {abeokuta.length > 0 && <text x={C.x - 22} y={C.y + 74} class="minor">Abeokuta</text>}
+    <text x={C.x} y={C.y + C.r + 28} text-anchor="middle">Nigeria</text>
+
+    <text x={ugandaAt[0] - 27} y={ugandaAt[1] - 14} text-anchor="end">Wakiso district</text>
+    <text x={ugandaAt[0] - 27} y={ugandaAt[1] + 10} text-anchor="end" class="minor">Uganda</text>
+    <text x={kenyaAt[0] + 42} y={kenyaAt[1] + 22}>Wamunyu</text>
+    <text x={kenyaAt[0] + 42} y={kenyaAt[1] + 46} class="minor">Kenya</text>
+
+    {marks.map(({ p, x, y }) => (
+      <a href={`${base}/projects/${p.slug}`} aria-label={`${p.place}, ${p.country}`}>
+        <g transform={`translate(${x.toFixed(1)} ${y.toFixed(1)})`} class={p.area === 'water' ? 'water' : 'school'}>
+          <title>{`${p.place}, ${p.country}`}</title>
+          <path d={pin} /><circle cy="-23" r="4" />
+        </g>
+      </a>
+    ))}
+  </svg>
+  <p class="key"><span><i class="w"></i>Clean water</span><span><i class="s"></i>School</span></p>
+</div>
+
+<style>
+  .africa svg { width: 100%; height: auto; display: block; }
+  .land { fill: #dfe2e5; stroke: #dfe2e5; stroke-width: 1.2; stroke-linejoin: round; }
+  .active { fill: #a9afb5; stroke: var(--white); stroke-width: 1.2; stroke-linejoin: round; }
+  .lead { stroke: var(--ink); stroke-width: 1.6; }
+  .spot { fill: var(--ink); }
+  .zoom { fill: var(--white); stroke: var(--ink); stroke-width: 2; }
+  text { font-family: var(--font-body); font-size: 23px; font-weight: 700; fill: var(--ink); }
+  .minor { font-size: 20px; font-weight: 400; }
+  a g path { stroke: var(--ink); stroke-width: 2.4; }
+  .water path { fill: var(--ink); } .water circle { fill: var(--white); }
+  .school path { fill: var(--white); } .school circle { fill: var(--ink); }
+  a:hover g path, a:focus-visible g path { stroke-width: 4.5; }
+  .key { display: flex; gap: 20px; margin: 12px 0 0; font-size: 0.85rem; }
+  .key span { display: inline-flex; align-items: center; gap: 8px; }
+  .key i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--ink); }
+  .key .w { background: var(--ink); }
+</style>
